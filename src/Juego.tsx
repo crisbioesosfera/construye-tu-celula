@@ -1,0 +1,718 @@
+// Une todo: bandeja, célula, barras y mensajes. Aquí se traducen los gestos del
+// alumno en acciones del motor y las respuestas del motor en mensajes.
+// Hay tres modos: libre (montar sin objetivo), misiones y célula averiada.
+// Cada modo tiene su propia célula, así que cambiar de modo no estropea nada.
+import { useCallback, useEffect, useRef, useState, type FC } from "react";
+import { cambiarNivel, estadoInicial, mensajeRechazo, poner, quitar, reiniciar, type Nombrar } from "./motor/acciones";
+import { barrasVisibles, calcularBarras, calcularIndicador, calcularRitmo } from "./motor/barras";
+import { cargar, descubiertosDe, guardar, type Partida } from "./motor/guardado";
+import {
+  comprobarMision, crearAveria, elegirMision, estadoDeMision, estrellas, reponer, restar, unidadesModelo, vaEnLaCelula,
+} from "./motor/misiones";
+import { cargarProgreso, guardarProgreso, RECORDAR, type Modo, type Progreso } from "./motor/progreso";
+import {
+  buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas,
+} from "./motor/reglas";
+import { aMinuscula, conArticulo, juntar, rellenar, unirLista, valoresDe } from "./motor/textos";
+import type { Datos, EstadoCelula, Mision } from "./motor/tipos";
+import { aspecto, buscarVista, enOtrasVistas, equivalente, esVistaReal, vistaReal } from "./motor/vistas";
+import { useArrastrar, type Origen } from "./hooks/useArrastrar";
+import { Bandeja, type MarcaBandeja } from "./componentes/Bandeja";
+import { Celula, duracionRevelacion } from "./componentes/Celula";
+import { IconoOrganulo } from "./componentes/dibujos";
+import { FichaInfo } from "./componentes/FichaInfo";
+import { PanelAveria } from "./componentes/PanelAveria";
+import { PanelMision } from "./componentes/PanelMision";
+import { Parejas } from "./componentes/Parejas";
+import { BarrasEstado, Indicador } from "./componentes/PanelEstado";
+import { Pildoras } from "./componentes/Pildoras";
+import { SelectorCelula } from "./componentes/SelectorCelula";
+import { Tarjeta } from "./componentes/Tarjeta";
+
+type TipoMensaje = "bien" | "error" | "aviso" | "info";
+interface Mensaje { texto: string; tipo: TipoMensaje; clave: number }
+
+/** Una misión en curso. */
+interface EnMision {
+  mision: Mision;
+  estado: EstadoCelula;
+  puntos: number;
+  pistas: number;
+  /** Orgánulos rechazados (para la futura insignia «Cero errores»). */
+  rechazos: number;
+  /** «vista»: cumplida, con la tarjeta de éxito ya cerrada. */
+  fase: "intro" | "jugando" | "exito" | "vista";
+}
+
+/** Una célula averiada en curso. */
+interface EnAveria {
+  tipo: string;
+  faltan: string[];
+  marcas: Record<string, MarcaBandeja>;
+  errores: number;
+  estado: EstadoCelula;
+  fin: null | "reparada" | "rendida";
+}
+
+/** Cuánto dura la animación de la célula rota antes de empezar de nuevo. */
+const DURACION_ROTURA = 2800;
+const nada = () => {};
+
+export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
+  const t = datos.juego.textos;
+  // Nivel: el elegido, sin pasar del desbloqueado ni del último que hay en los datos.
+  // Con «?nivel=2» en la dirección se abre (y desbloquea) directamente ese nivel, para clase.
+  const [progreso, setProgreso] = useState<Progreso>(() => {
+    const p = cargarProgreso();
+    const pedido = Number(new URLSearchParams(window.location.search).get("nivel"));
+    return pedido >= 1 ? { ...p, nivel: pedido, nivelMax: Math.max(p.nivelMax, pedido) } : p;
+  });
+  const ultimoNivel = Math.max(...datos.organelos.map((o) => o.nivel));
+  const nivel = Math.max(datos.juego.nivelInicial, Math.min(progreso.nivel, progreso.nivelMax, ultimoNivel));
+  const [partida, setPartida] = useState<Partida>(() => {
+    const p = cargar(datos, Date.now());
+    return { ...p, porTipo: Object.fromEntries(Object.entries(p.porTipo).map(([k, e]) => [k, cambiarNivel(datos, e, nivel)])) };
+  });
+  const modo = progreso.modo;
+  const vista = datos.vistas.vistas.some((v) => v.id === progreso.vista) ? progreso.vista : vistaReal(datos);
+  const real = esVistaReal(datos, vista);
+  /** Revelación en marcha (la ciudad se convierte en célula) y, al terminar, de qué vista venía. */
+  const [revelacion, setRevelacion] = useState<{ desde: number; de: string } | null>(null);
+  const [revelada, setRevelada] = useState<string | null>(null);
+  const [enMision, setEnMision] = useState<EnMision | null>(null);
+  const [enAveria, setEnAveria] = useState<EnAveria | null>(null);
+
+  // La célula que se ve depende del modo.
+  const estado =
+    (modo === "misiones" && enMision?.estado) ||
+    (modo === "averiada" && enAveria?.estado) ||
+    partida.porTipo[partida.actual];
+
+  /** Cambia la célula del modo actual. */
+  const setEstado = useCallback(
+    (cambio: EstadoCelula | ((e: EstadoCelula) => EstadoCelula)) => {
+      const aplicar = (e: EstadoCelula) => (typeof cambio === "function" ? cambio(e) : cambio);
+      if (modo === "misiones") setEnMision((m) => m && { ...m, estado: aplicar(m.estado) });
+      else if (modo === "averiada") setEnAveria((a) => a && { ...a, estado: aplicar(a.estado) });
+      else setPartida((p) => ({ ...p, porTipo: { ...p.porTipo, [p.actual]: aplicar(p.porTipo[p.actual]) } }));
+    },
+    [modo],
+  );
+
+  const [ahora, setAhora] = useState(Date.now());
+  const [mensaje, setMensaje] = useState<Mensaje | null>(null);
+  const [seleccionado, setSeleccionado] = useState<string | null>(null);
+  const [sacudida, setSacudida] = useState(false);
+  const [infoDe, setInfoDe] = useState<string | null>(null);
+
+  // Las barras cambian con el tiempo (p. ej. sin núcleo los orgánulos se van parando).
+  useEffect(() => {
+    const id = setInterval(() => setAhora(Date.now()), 250);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => guardar(partida), [partida]);
+  useEffect(() => guardarProgreso(progreso), [progreso]);
+
+  const mostrar = useCallback((texto: string, tipo: TipoMensaje) => {
+    if (texto) setMensaje({ texto, tipo, clave: Date.now() });
+  }, []);
+
+  const presentar = useCallback(
+    (tipo: string) => {
+      const c = buscarCelula(datos, tipo);
+      mostrar(juntar(c.intro, c.nota), "info");
+    },
+    [datos, mostrar],
+  );
+
+  const sacudir = () => {
+    setSacudida(true);
+    setTimeout(() => setSacudida(false), 450);
+  };
+
+  // ---------- Vistas ----------
+  /** En la ciudad o la fábrica, los mensajes hablan de edificios y máquinas. */
+  const nombrar: Nombrar | undefined = real
+    ? undefined
+    : (o) => {
+        const a = aspecto(datos, o.id, vista, estado.tipoCelula);
+        return { articulo: a.articulo, nombre: aMinuscula(a.nombre) };
+      };
+
+  const elegirVista = (id: string) => {
+    if (revelacion || id === vista) return;
+    setProgreso((p) => ({ ...p, vista: id }));
+  };
+
+  const revelar = () => {
+    const piezas = datos.organelos.filter((o) => o.capa === "pieza").reduce((n, o) => n + unidades(estado, o.id), 0);
+    const de = vista;
+    setRevelacion({ desde: Date.now(), de });
+    setSeleccionado(null);
+    setTimeout(() => {
+      setRevelacion(null);
+      setProgreso((p) => ({ ...p, vista: vistaReal(datos) }));
+      setRevelada(de);
+    }, duracionRevelacion(piezas));
+  };
+
+  // ---------- Misiones ----------
+  const nuevaMision = () => {
+    const m = elegirMision(datos, nivel, progreso.recientes);
+    setEnMision({
+      mision: m,
+      estado: estadoDeMision(datos, m, nivel, Date.now(), descubiertosDe(partida)),
+      puntos: datos.misiones.puntuacion.inicial,
+      pistas: 0,
+      rechazos: 0,
+      fase: "intro",
+    });
+    setProgreso((p) => ({ ...p, recientes: [...p.recientes.filter((r) => r !== m.id), m.id].slice(-RECORDAR) }));
+    setSeleccionado(null);
+    setMensaje(null);
+  };
+
+  const empezarMision = () => {
+    setEnMision((m) => m && { ...m, fase: "jugando" });
+    const c = enMision && buscarCelula(datos, enMision.mision.celula);
+    if (c) mostrar(`${c.icono} ${c.nombre}`, "info");
+  };
+
+  const pedirPista = () => {
+    if (!enMision || enMision.pistas >= 3) return;
+    setEnMision({
+      ...enMision,
+      pistas: enMision.pistas + 1,
+      puntos: restar(datos, enMision.puntos, datos.misiones.puntuacion.pista),
+    });
+  };
+
+  const comprobar = () => {
+    if (!enMision) return;
+    const r = comprobarMision(datos, enMision.mision, enMision.estado, Date.now());
+    if (r.cumplida) {
+      setEnMision({ ...enMision, fase: "exito" });
+      const id = enMision.mision.id;
+      const n = estrellas(datos, enMision.puntos);
+      setProgreso((p) => ({ ...p, estrellas: { ...p.estrellas, [id]: Math.max(n, p.estrellas[id] ?? 0) } }));
+      mostrar(t.misionCumplida, "bien");
+    } else {
+      const cuanto = datos.misiones.puntuacion.comprobarMal;
+      setEnMision({ ...enMision, puntos: restar(datos, enMision.puntos, cuanto) });
+      mostrar(juntar(r.fallos[0], rellenar(t.restaPuntos, { n: cuanto })), "aviso");
+      sacudir();
+    }
+  };
+
+  // ---------- Célula averiada ----------
+  const nuevaAveria = () => {
+    const a = crearAveria(datos, nivel, progreso.racha, Date.now());
+    setEnAveria({ ...a, marcas: {}, errores: 0, fin: null });
+    setSeleccionado(null);
+    setMensaje(null);
+  };
+
+  const adivinar = (id: string) => {
+    if (!enAveria || enAveria.fin) return;
+    const { faltan, marcas, tipo } = enAveria;
+    const o = buscar(datos, id);
+    if (faltan.includes(id) && marcas[id] !== "acierto") {
+      const nuevasMarcas: Record<string, MarcaBandeja> = { ...marcas, [id]: "acierto" };
+      const reparada = faltan.every((f) => nuevasMarcas[f] === "acierto");
+      setEnAveria({
+        ...enAveria,
+        marcas: nuevasMarcas,
+        estado: reponer(datos, enAveria.estado, id, Date.now()),
+        fin: reparada ? "reparada" : null,
+      });
+      if (reparada) {
+        // La racha solo sube si se ha acertado sin fallar ninguna vez.
+        const aLaPrimera = enAveria.errores === 0;
+        setProgreso((p) => {
+          const racha = aLaPrimera ? p.racha + 1 : 0;
+          return { ...p, racha, mejorRacha: Math.max(p.mejorRacha, racha) };
+        });
+      }
+      const acierto = rellenar(t.averiaAcierto, { ...valoresDe(o), texto: o.texto });
+      mostrar(juntar(acierto, reparada ? t.averiaResuelta : t.averiaOtroMas), "bien");
+      return;
+    }
+    if (marcas[id]) return; // ya lo había intentado
+    const aviso = !vaEnLaCelula(datos, id, tipo)
+      ? mensajeRechazo(datos, { motivo: "celulaIncorrecta", organulo: o, celula: tipo })
+      : rellenar(o.articulo.endsWith("s") ? t.averiaYaEstaPlural : t.averiaYaEsta, valoresDe(o));
+    setEnAveria({ ...enAveria, marcas: { ...marcas, [id]: "fallo" }, errores: enAveria.errores + 1 });
+    mostrar(aviso, "error");
+    sacudir();
+  };
+
+  const rendirse = () => {
+    if (!enAveria || enAveria.fin) return;
+    let e = enAveria.estado;
+    const marcas = { ...enAveria.marcas };
+    for (const id of enAveria.faltan) {
+      if (marcas[id] !== "acierto") e = reponer(datos, e, id, Date.now());
+      marcas[id] = "acierto";
+    }
+    setEnAveria({ ...enAveria, estado: e, marcas, fin: "rendida" });
+    setProgreso((p) => ({ ...p, racha: 0 }));
+    const lista = unirLista(enAveria.faltan.map((id) => conArticulo(buscar(datos, id))));
+    mostrar(rellenar(t.averiaRendida, { lista }), "info");
+  };
+
+  // ---------- Cambiar de modo ----------
+  const elegirModo = (m: string) => {
+    if (estado.rota || revelacion || m === modo) return;
+    setProgreso((p) => ({ ...p, modo: m as Modo }));
+    setSeleccionado(null);
+    setMensaje(null);
+  };
+
+  // Al entrar en un modo (también al abrir el juego) se prepara su célula.
+  useEffect(() => {
+    if (modo === "misiones" && !enMision) nuevaMision();
+    else if (modo === "averiada" && !enAveria) nuevaAveria();
+    else if (modo === "libre") presentar(partida.actual);
+    else if (modo === "parejas")
+      mostrar(rellenar(t.parejasInstrucciones, { vista: aMinuscula(buscarVista(datos, real ? datos.vistas.vistas[1].id : vista).nombre) }), "info");
+  }, [modo]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Tras romperse, se vacía la célula (en una misión, la misión vuelve a empezar).
+  useEffect(() => {
+    if (!estado.rota) return;
+    const id = setTimeout(() => {
+      if (modo === "misiones") {
+        setEnMision(
+          (m) => m && { ...m, estado: estadoDeMision(datos, m.mision, nivel, Date.now(), m.estado.descubiertos) },
+        );
+        mostrar(t.misionReinicia, "info");
+      } else setEstado((e) => reiniciar(datos, e, Date.now()));
+    }, DURACION_ROTURA);
+    return () => clearTimeout(id);
+  }, [estado.rota]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const elegirCelula = (tipo: string) => {
+    if (estado.rota || tipo === partida.actual) return;
+    setPartida((p) => {
+      const descubiertos = descubiertosDe(p);
+      return { actual: tipo, porTipo: { ...p.porTipo, [tipo]: { ...p.porTipo[tipo], descubiertos } } };
+    });
+    setSeleccionado(null);
+    presentar(tipo);
+  };
+
+  // Aviso cuando los orgánulos empiezan a pararse porque les falta algo (p. ej. el núcleo).
+  // En la célula averiada no: delataría lo que falta.
+  const parados = datos.organelos.reduce(
+    (suma, o) =>
+      suma + (cadenaCompleta(datos, estado, o.id) ? unidades(estado, o.id) - unidadesActivas(datos, estado, o.id, ahora) : 0),
+    0,
+  );
+  const paradosAntes = useRef(0);
+  useEffect(() => {
+    if (modo !== "averiada" && parados > 0 && paradosAntes.current === 0) {
+      const aviso = necesarioQueFalta(datos, estado)?.siFalta;
+      if (aviso) setMensaje((m) => (m?.texto === aviso ? m : { texto: aviso, tipo: "aviso", clave: Date.now() }));
+    }
+    paradosAntes.current = parados;
+  }, [parados, datos, estado, modo]);
+
+  const intentarPoner = (id: string) => {
+    const r = poner(datos, estado, id, Date.now());
+    if (r.ok) {
+      setEstado(r.estado);
+      // En la ciudad o la fábrica, el primer mensaje habla de su edificio o máquina.
+      const enLaVista = !real && unidades(estado, id) === 0 ? equivalente(datos, id, vista, estado.tipoCelula)?.alPoner : undefined;
+      mostrar(enLaVista ?? r.mensaje, "bien");
+      if (comprobarColocacion(datos, r.estado, id)) setSeleccionado(null);
+      return;
+    }
+    const motivo = r.rechazo.motivo;
+    const texto = nombrar && (motivo === "requisito" || motivo === "maximo") ? mensajeRechazo(datos, r.rechazo, nombrar) : r.mensaje;
+    // En las misiones, poner algo que no va en esa célula resta un poco.
+    if (modo === "misiones" && enMision && motivo === "celulaIncorrecta") {
+      const cuanto = datos.misiones.puntuacion.rechazo;
+      setEnMision({ ...enMision, puntos: restar(datos, enMision.puntos, cuanto), rechazos: enMision.rechazos + 1 });
+      mostrar(juntar(texto, rellenar(t.restaPuntos, { n: cuanto })), "error");
+    } else mostrar(texto, "error");
+    sacudir();
+  };
+
+  const quitarUno = (id: string) => {
+    const r = quitar(datos, estado, id, Date.now());
+    setEstado(r.estado);
+    mostrar(r.mensaje, r.rompe ? "error" : "aviso");
+    setSeleccionado(null);
+  };
+
+  const alTocar = (id: string, origen: Origen) => {
+    if (estado.rota || revelacion) return;
+    if (modo === "averiada") {
+      if (origen === "bandeja") adivinar(id);
+      return;
+    }
+    if (origen === "celula") {
+      if (seleccionado) intentarPoner(seleccionado);
+      else {
+        const a = aspecto(datos, id, vista, estado.tipoCelula);
+        mostrar(`${a.nombre}: ${a.texto} (${enOtrasVistas(datos, id, vista, estado.tipoCelula)})`, "info");
+      }
+      return;
+    }
+    const rechazo = comprobarColocacion(datos, estado, id);
+    // Si solo es que no va en esta célula, se deja seleccionar: el rechazo llega al ponerlo.
+    if (rechazo && rechazo.motivo !== "celulaIncorrecta") {
+      intentarPoner(id); // muestra el motivo del rechazo
+      setSeleccionado(null);
+    } else if (seleccionado === id) {
+      setSeleccionado(null);
+    } else {
+      setSeleccionado(id);
+      const o = buscar(datos, id);
+      mostrar(rellenar(t.tocaLaCelula, { ...valoresDe(o), ...nombrar?.(o) }), "info");
+    }
+  };
+
+  const alSoltar = (id: string, origen: Origen, sobreCelula: boolean) => {
+    if (estado.rota || revelacion || modo === "averiada") return;
+    if (origen === "bandeja" && sobreCelula) {
+      setSeleccionado(null);
+      intentarPoner(id);
+    } else if (origen === "celula" && !sobreCelula) {
+      quitarUno(id);
+    }
+  };
+
+  const { arrastre, empezar } = useArrastrar({ alSoltar, alTocar });
+
+  const celula = buscarCelula(datos, estado.tipoCelula);
+
+  const empezarDeNuevo = () => {
+    if (modo === "misiones" && enMision) {
+      if (!window.confirm(t.confirmarMision)) return;
+      setEnMision({ ...enMision, estado: estadoDeMision(datos, enMision.mision, nivel, Date.now(), estado.descubiertos) });
+      setSeleccionado(null);
+      setMensaje(null);
+      return;
+    }
+    if (!window.confirm(`¿Seguro que quieres vaciar la ${celula.nombre.toLocaleLowerCase("es")} y empezar de nuevo?`)) return;
+    setEstado(estadoInicial(datos, Date.now(), estado.descubiertos, estado.tipoCelula, estado.nivel));
+    setSeleccionado(null);
+    presentar(partida.actual);
+  };
+
+  const aportes = modo === "misiones" ? enMision?.mision.aportes : undefined;
+  const valores = calcularBarras(datos, estado, ahora, aportes);
+  const indicador = calcularIndicador(datos, estado, valores);
+  const arrastrado = arrastre && buscar(datos, arrastre.id);
+  const misionActiva = modo === "misiones" ? enMision : null;
+  const averiaActiva = modo === "averiada" ? enAveria : null;
+  const nEstrellas = misionActiva ? estrellas(datos, misionActiva.puntos) : 0;
+
+  // ---------- Niveles ----------
+  // Al cambiar de nivel, las células del modo libre pasan a ese nivel, y la misión o la
+  // célula averiada se cambian por una nueva.
+  const primeraVez = useRef(true);
+  useEffect(() => {
+    if (primeraVez.current) {
+      primeraVez.current = false;
+      return;
+    }
+    setPartida((p) => ({
+      ...p,
+      porTipo: Object.fromEntries(Object.entries(p.porTipo).map(([k, e]) => [k, cambiarNivel(datos, e, nivel)])),
+    }));
+    setSeleccionado(null);
+    if (modo === "misiones") nuevaMision();
+    else if (modo === "averiada") nuevaAveria();
+  }, [nivel]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const elegirNivel = (id: string) => {
+    if (estado.rota || revelacion) return;
+    setProgreso((p) => ({ ...p, nivel: Number(id) }));
+    setMensaje(null);
+  };
+
+  // Desbloqueo: en el modo libre, con la célula del nivel completa y funcionando bien
+  // (si viene de la ciudad o la fábrica, después de revelarla).
+  const nuevosDelSiguiente = datos.organelos.filter((o) => o.nivel === nivel + 1 && o.celulas.includes(estado.tipoCelula));
+  const desbloquea =
+    modo === "libre" && real && !revelacion && !revelada && !estado.rota &&
+    nivel === progreso.nivelMax && nuevosDelSiguiente.length > 0 && indicador === "bien" &&
+    Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
+  const [nivelNuevo, setNivelNuevo] = useState<{ n: number; nuevos: string[] } | null>(null);
+  useEffect(() => {
+    if (!desbloquea) return;
+    setProgreso((p) => ({ ...p, nivelMax: Math.max(p.nivelMax, nivel + 1) }));
+    setNivelNuevo({ n: nivel + 1, nuevos: nuevosDelSiguiente.map((o) => o.id) });
+  }, [desbloquea]); // eslint-disable-line react-hooks/exhaustive-deps
+  const niveles = Array.from({ length: Math.min(progreso.nivelMax, ultimoNivel) - datos.juego.nivelInicial + 1 }, (_, i) => {
+    const n = datos.juego.nivelInicial + i;
+    return { id: String(n), icono: "⭐".repeat(n), nombre: rellenar(t.nivel, { n }) };
+  });
+
+  const modos = [
+    { id: "libre", icono: "🧱", nombre: t.modoLibre },
+    { id: "misiones", icono: "🎯", nombre: t.modoMisiones },
+    { id: "averiada", icono: "🔧", nombre: t.modoAveriada },
+    { id: "parejas", icono: "🧩", nombre: t.modoParejas },
+  ];
+  const vistas = datos.vistas.vistas.map((v) => buscarVista(datos, v.id, estado.tipoCelula));
+  const vistaActual = buscarVista(datos, vista, estado.tipoCelula);
+  const segundaVista = datos.vistas.vistas[1] && buscarVista(datos, datos.vistas.vistas[1].id, estado.tipoCelula);
+  // La revelación: en el modo libre, con la ciudad (o la fábrica) completa y funcionando.
+  const listaParaRevelar =
+    modo === "libre" && !real && !revelacion && indicador === "bien" &&
+    Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
+  const celulaRevelada = buscarCelula(datos, estado.tipoCelula);
+
+  return (
+    <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
+      <header className="cabecera">
+        <h1>{datos.juego.titulo}</h1>
+        <Pildoras
+          opciones={modos}
+          actual={modo}
+          etiqueta={t.elegirModo}
+          bloqueado={!!estado.rota || !!revelacion}
+          alElegir={elegirModo}
+          variante="modos"
+        />
+        {niveles.length > 1 && (
+          <Pildoras
+            opciones={niveles}
+            actual={String(nivel)}
+            etiqueta={t.elegirNivel}
+            bloqueado={!!estado.rota || !!revelacion}
+            alElegir={elegirNivel}
+            variante="niveles"
+          />
+        )}
+        {modo === "libre" && (
+          <SelectorCelula datos={datos} actual={partida.actual} bloqueado={!!estado.rota} alElegir={elegirCelula} />
+        )}
+      </header>
+
+      <div className="mensajes" aria-live="polite">
+        {mensaje && (
+          <p key={mensaje.clave} className={`mensaje ${mensaje.tipo}`}>{mensaje.texto}</p>
+        )}
+      </div>
+
+      <div className="acciones">
+        {modo !== "parejas" && vistas.length > 1 && (
+          <Pildoras
+            opciones={vistas}
+            actual={vista}
+            etiqueta={t.elegirVista}
+            bloqueado={!!revelacion}
+            alElegir={elegirVista}
+            variante="vistas"
+          />
+        )}
+        {(modo === "libre" || modo === "misiones") && (
+          <button className="boton-secundario" onClick={empezarDeNuevo}>{t.empezarDeNuevo}</button>
+        )}
+      </div>
+
+      {modo === "parejas" && (
+        <div className="zona-parejas">
+          <Parejas datos={datos} nivel={nivel} vistaInicial={vista} mostrar={mostrar} />
+        </div>
+      )}
+      {modo !== "parejas" && (<>
+
+      <aside className="zona-bandeja">
+        <Bandeja
+          datos={datos}
+          estado={estado}
+          seleccionado={seleccionado}
+          empezarArrastre={empezar}
+          alTocar={(id) => alTocar(id, "bandeja")}
+          alQuitar={quitarUno}
+          alInfo={datos.juego.botonInfo ? setInfoDe : undefined}
+          modo={averiaActiva ? "adivinar" : "construir"}
+          iluminado={misionActiva && misionActiva.pistas >= 3 ? misionActiva.mision.pistas.ilumina : null}
+          marcas={averiaActiva?.marcas}
+          vista={vista}
+        />
+      </aside>
+
+      <main className="zona-celula">
+        {misionActiva && (
+          <PanelMision
+            datos={datos}
+            mision={misionActiva.mision}
+            puntos={misionActiva.puntos}
+            pistas={misionActiva.pistas}
+            cumplida={misionActiva.fase === "exito" || misionActiva.fase === "vista"}
+            alPista={pedirPista}
+            alComprobar={comprobar}
+            alSiguiente={nuevaMision}
+            verVista={
+              real && segundaVista
+                ? { texto: `${segundaVista.icono} ${rellenar(t.verEnLaVista, { vista: aMinuscula(segundaVista.nombre) })}`, alPulsar: () => elegirVista(segundaVista.id) }
+                : null
+            }
+          />
+        )}
+        {averiaActiva && (
+          <PanelAveria
+            datos={datos}
+            celula={celula}
+            cuantos={averiaActiva.faltan.length}
+            terminada={!!averiaActiva.fin}
+            racha={progreso.racha}
+            mejorRacha={progreso.mejorRacha}
+            alRendirse={rendirse}
+            alOtra={nuevaAveria}
+          />
+        )}
+        {listaParaRevelar && (
+          <section className="panel-modo revelar">
+            <div className="panel-cabecera">
+              <span className="panel-icono" aria-hidden>{vistaActual.icono}</span>
+              <h2>{rellenar(t.revelarTitulo, { vista: aMinuscula(vistaActual.nombre) })}</h2>
+            </div>
+            <p className="panel-texto">{t.revelarTexto}</p>
+            <div className="panel-botones">
+              <button className="boton-principal" onClick={revelar}>🔬 {t.revelar}</button>
+            </div>
+          </section>
+        )}
+        <Celula
+          vista={vista}
+          revelacion={revelacion}
+          datos={datos}
+          estado={estado}
+          ritmo={calcularRitmo(datos, valores)}
+          recibiendo={arrastre?.origen === "bandeja" || seleccionado !== null}
+          sacando={arrastre?.origen === "celula" ? arrastre.id : null}
+          sacudida={sacudida}
+          empezarArrastre={averiaActiva ? nada : empezar}
+          alTocarCelula={() => seleccionado && intentarPoner(seleccionado)}
+        />
+      </main>
+
+      <aside className="zona-estado">
+        <Indicador datos={datos} nivel={indicador} />
+        <BarrasEstado barras={barrasVisibles(datos, estado.tipoCelula, estado.nivel)} valores={valores} />
+      </aside>
+      </>)}
+
+      {infoDe && <FichaInfo datos={datos} id={infoDe} tipoCelula={estado.tipoCelula} alCerrar={() => setInfoDe(null)} />}
+
+      {revelada && (
+        <Tarjeta
+          icono="🔬"
+          titulo={t.revelacionTitulo}
+          variante="exito"
+          textoCerrar={t.cerrar}
+          alCerrar={() => setRevelada(null)}
+          botones={[{ texto: t.verLaCelula, principal: true, alPulsar: () => setRevelada(null) }]}
+        >
+          <p>
+            {rellenar(t.revelacionTexto, {
+              vista: aMinuscula(buscarVista(datos, revelada, estado.tipoCelula).nombre),
+              celula: aMinuscula(celulaRevelada.nombre),
+            })}
+          </p>
+          <ul className="lista-revelacion">
+            {datos.organelos.filter((o) => unidades(estado, o.id) > 0).map((o) => {
+              const de = aspecto(datos, o.id, revelada, estado.tipoCelula);
+              const es = aspecto(datos, o.id, vistaReal(datos), estado.tipoCelula);
+              return (
+                <li key={o.id}>
+                  <IconoOrganulo dibujo={de.dibujo} color={de.color} tamano={40} />
+                  <span>{de.nombre}</span>
+                  <span className="flecha" aria-hidden>→</span>
+                  <IconoOrganulo dibujo={es.dibujo} color={es.color} tamano={40} />
+                  <strong>{es.nombre}</strong>
+                </li>
+              );
+            })}
+          </ul>
+        </Tarjeta>
+      )}
+
+      {nivelNuevo && (
+        <Tarjeta
+          icono="⭐"
+          titulo={rellenar(t.nivelNuevoTitulo, { n: nivelNuevo.n })}
+          variante="exito"
+          textoCerrar={t.cerrar}
+          alCerrar={() => setNivelNuevo(null)}
+          botones={[
+            { texto: t.ahoraNo, alPulsar: () => setNivelNuevo(null) },
+            {
+              texto: t.vamos,
+              principal: true,
+              alPulsar: () => {
+                setProgreso((p) => ({ ...p, nivel: nivelNuevo.n }));
+                setNivelNuevo(null);
+              },
+            },
+          ]}
+        >
+          <p>{rellenar(t.nivelNuevoTexto, { lista: unirLista(nivelNuevo.nuevos.map((id) => conArticulo(buscar(datos, id)))) })}</p>
+          <ul className="lista-revelacion nuevos">
+            {nivelNuevo.nuevos.map((id) => {
+              const o = buscar(datos, id);
+              return (
+                <li key={id}>
+                  <IconoOrganulo dibujo={o.dibujo} color={o.color} tamano={40} />
+                  <strong>{o.nombre}</strong>
+                  <span>{o.texto}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p>{t.nivelNuevoAviso}</p>
+        </Tarjeta>
+      )}
+
+      {misionActiva?.fase === "intro" && (
+        <Tarjeta
+          icono={misionActiva.mision.icono}
+          titulo={misionActiva.mision.titulo}
+          textoCerrar={t.cerrar}
+          alCerrar={empezarMision}
+          botones={[{ texto: t.aPorElla, principal: true, alPulsar: empezarMision }]}
+        >
+          <p className="tarjeta-celula">{celula.icono} {celula.nombre}</p>
+          <p>{misionActiva.mision.entorno}</p>
+        </Tarjeta>
+      )}
+
+      {misionActiva?.fase === "exito" && (
+        <Tarjeta
+          icono="🏆"
+          titulo={t.misionCumplida}
+          variante="exito"
+          textoCerrar={t.cerrar}
+          alCerrar={() => setEnMision((m) => m && { ...m, fase: "vista" })}
+          botones={[
+            { texto: t.seguirMirando, alPulsar: () => setEnMision((m) => m && { ...m, fase: "vista" }) },
+            { texto: t.siguienteMision, principal: true, alPulsar: nuevaMision },
+          ]}
+        >
+          <p className="estrellas" aria-label={`${nEstrellas} de 3 estrellas`}>
+            {[1, 2, 3].map((i) => (
+              <span key={i} className={i <= nEstrellas ? "llena" : "vacia"}>★</span>
+            ))}
+          </p>
+          <p className="tarjeta-puntos">🎯 {rellenar(t.puntos, { n: misionActiva.puntos })}</p>
+          <p>{misionActiva.mision.alExito}</p>
+        </Tarjeta>
+      )}
+
+      {arrastre && arrastrado && (
+        <div className="fantasma" style={{ left: arrastre.x, top: arrastre.y }} aria-hidden>
+          <IconoOrganulo dibujo={arrastrado.dibujo} color={arrastrado.color} tamano={88} />
+          {arrastre.origen === "celula" && !arrastre.sobreCelula && <span className="etiqueta-quitar">Quitar</span>}
+        </div>
+      )}
+    </div>
+  );
+};

@@ -1,0 +1,142 @@
+{
+  "titulo": "Construye tu célula",
+  "celulaInicial": "animal",
+  "nivelInicial": 1,
+  "botonInfo": true,
+  "barras": [
+    {
+      "id": "integridad",
+      "nombre": "Integridad",
+      "icono": "🛡️",
+      "color": "#E8743B",
+      "descripcion": "La célula se mantiene entera y controla qué entra y qué sale."
+    },
+    {
+      "id": "control",
+      "nombre": "Control",
+      "icono": "📋",
+      "color": "#7A5AF8",
+      "descripcion": "La célula tiene instrucciones para funcionar."
+    },
+    {
+      "id": "energia",
+      "nombre": "Energía",
+      "icono": "⚡",
+      "color": "#F5B82E",
+      "descripcion": "Combustible para que todo funcione."
+    },
+    {
+      "id": "alimento",
+      "nombre": "Alimento",
+      "icono": "🍎",
+      "color": "#1FA971",
+      "descripcion": "Materia prima para obtener energía."
+    },
+    {
+      "id": "produccion",
+      "nombre": "Producción",
+      "icono": "📦",
+      "color": "#2F6FDB",
+      "descripcion": "Proteínas fabricadas."
+    },
+    {
+      "id": "limpieza",
+      "nombre": "Limpieza",
+      "icono": "🧹",
+      "color": "#14B8A6",
+      "descripcion": "Los residuos se guardan o se eliminan."
+    }
+  ],
+  "ritmo": {
+    "barra": "energia",
+    "minimo": 0.2
+  },
+  "indicador": {
+    "peligroPorDebajoDe": 25,
+    "debilPorDebajoDe": 60,
+    "textos": {
+      "sinCelula": "Aún no hay célula",
+      "bien": "Viva y en forma",
+      "debil": "Débil",
+      "peligro": "En peligro"
+    }
+  },
+  "paradas": {
+    "segundosEntreUnidades": 0.8
+  },
+  "textos": {
+    "faltaRequisito": "Primero necesitas {lista}",
+    "maximo": "Ya tienes el máximo de {nombre}: {max}.",
+    "yaPuesto": "Ya has puesto {articulo} {nombre} y solo hace falta una vez.",
+    "celulaIncorrecta": "{Articulo} {nombre} no sirve para esta célula.",
+    "tocaLaCelula": "Ahora toca la célula para poner {articulo} {nombre}.",
+    "quitasUnidad": "Has quitado una unidad de {nombre}. Quedan {n}.",
+    "seApagan": "Se apagan {lista}, que lo necesitaban.",
+    "vuelvenAFuncionar": "Todo lo que dependía de {articulo} {nombre} vuelve a funcionar.",
+    "arrastraAqui": "Arrastra aquí la membrana para empezar",
+    "empezarDeNuevo": "Empezar de nuevo",
+    "verInfo": "Información sobre {articulo} {nombre}",
+    "infoParaQue": "Para qué sirve",
+    "infoMas": "Un poco más",
+    "infoNecesita": "Para ponerlo, antes necesitas {lista}.",
+    "cerrar": "Cerrar",
+    "infoCelulas": "Se encuentra en {lista}.",
+    "cambiarCelula": "Elige célula",
+    "infoCelulasPlural": "Se encuentran en {lista}.",
+    "elegirModo": "Modo de juego",
+    "modoLibre": "Libre",
+    "modoMisiones": "Misiones",
+    "modoAveriada": "Célula averiada",
+    "puntos": "{n} puntos",
+    "restaPuntos": "(−{n} puntos)",
+    "pista": "Pista",
+    "comprobar": "Comprobar",
+    "pistaIlumina": "Mira el orgánulo que brilla en la bandeja.",
+    "aPorElla": "¡A por ella!",
+    "misionCumplida": "¡Misión cumplida!",
+    "siguienteMision": "Siguiente misión",
+    "seguirMirando": "Seguir mirando",
+    "confirmarMision": "¿Seguro que quieres volver a empezar la misión?",
+    "misionReinicia": "La célula se ha roto, así que la misión vuelve a empezar.",
+    "averiadaTitulo": "{celula} averiada",
+    "averiadaUno": "Le falta un orgánulo. Mira el dibujo y las barras, y toca en la bandeja el que falta.",
+    "averiadaDos": "¡Le faltan dos orgánulos! Mira el dibujo y las barras, y toca en la bandeja los que faltan.",
+    "averiaAcierto": "¡Bien visto! Faltaba esto: {articulo} {nombre}. {texto}",
+    "averiaOtroMas": "Pero todavía falta otro.",
+    "averiaYaEsta": "No es eso: {articulo} {nombre} ya está en la célula. Fíjate en qué barra está baja.",
+    "averiaYaEstaPlural": "No es eso: {articulo} {nombre} ya están en la célula. Fíjate en qué barra está baja.",
+    "averiaResuelta": "¡Célula reparada!",
+    "averiaRendida": "Lo que faltaba: {lista}.",
+    "meRindo": "Me rindo",
+    "otraCelula": "Otra célula",
+    "racha": "Racha: {n}",
+    "mejorRacha": "Récord: {n}",
+    "elegirVista": "Cómo se ve",
+    "modoParejas": "Parejas",
+    "verEnLaVista": "Ver como {vista}",
+    "revelarTitulo": "¡Tu {vista} funciona!",
+    "revelarTexto": "¿Sabes qué has construido de verdad?",
+    "revelar": "Descubrirlo",
+    "revelacionTitulo": "¡Era una célula!",
+    "revelacionTexto": "Cada parte de tu {vista} es una parte de la {celula}:",
+    "verLaCelula": "Ver la célula",
+    "parejasInstrucciones": "Toca un orgánulo y luego lo que es en la {vista}.",
+    "parejasBien": "¡Pareja! {Organulo} = {equivalente}. {texto}",
+    "parejasMal": "Esas dos no son pareja. Prueba otra vez.",
+    "parejasFin": "¡Todas las parejas!",
+    "parejasFallos": "Fallos: {n}",
+    "otraRonda": "Otra ronda",
+    "fichaEquivalentes": "Se parece a…",
+    "parejasOrganulos": "Orgánulos",
+    "nivel": "Nivel {n}",
+    "nivelNuevoTitulo": "¡Nivel {n} desbloqueado!",
+    "nivelNuevoTexto": "Tu célula ya funciona. Pero si la miras más de cerca, tiene más orgánulos: {lista}.",
+    "nivelNuevoAviso": "Ahora la célula también produce residuos, y las proteínas tienen que salir de ella. ¡A completarla otra vez!",
+    "vamos": "¡Vamos!",
+    "elegirNivel": "Elige el nivel",
+    "ahoraNo": "Ahora no"
+  },
+  "suciedad": {
+    "barra": "limpieza"
+  }
+}

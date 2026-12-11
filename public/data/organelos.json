@@ -1,0 +1,697 @@
+{
+  "organelos": [
+    {
+      "id": "membrana",
+      "nombre": "Membrana",
+      "articulo": "la",
+      "texto": "Envuelve la célula y decide qué entra y qué sale.",
+      "explicacion": "También se llama membrana plasmática. Es una capa muy fina y flexible que rodea toda la célula. Deja entrar lo que la célula necesita, como el alimento y el oxígeno, y deja salir los residuos. Todas las células tienen membrana.",
+      "alPoner": "¡Ya hay célula! La membrana la envuelve y deja pasar el alimento hacia dentro.",
+      "porQueAntes": "sin ella no hay nada que guarde el interior de la célula",
+      "requisitos": [],
+      "celulas": [
+        "animal",
+        "vegetal",
+        "bacteria"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {
+        "integridad": 100,
+        "alimento": 100
+      },
+      "dibujo": "membrana",
+      "color": "#F08A5D",
+      "capa": "contorno",
+      "particulas": "nutrientes",
+      "alQuitar": {
+        "efecto": "celulaRota",
+        "mensaje": "¡La célula se ha roto! Sin membrana, todo se desparrama. Vuelve a empezar."
+      },
+      "porCelula": {
+        "vegetal": {
+          "barras": {
+            "integridad": 70
+          }
+        },
+        "bacteria": {
+          "barras": {
+            "integridad": 70,
+            "alimento": 100,
+            "energia": 100
+          },
+          "alPoner": "¡Ya hay bacteria! En las bacterias la membrana también se encarga de sacar energía del alimento."
+        }
+      }
+    },
+    {
+      "id": "pared",
+      "nombre": "Pared celular",
+      "articulo": "la",
+      "texto": "Capa rígida por fuera de la membrana que protege y da forma.",
+      "explicacion": "Es una capa gruesa y rígida que rodea la membrana por fuera. En las plantas está hecha sobre todo de celulosa. Protege la célula y le da una forma fija: por eso las células vegetales parecen pequeñas cajas. Las bacterias también tienen pared, aunque de otro material.",
+      "alPoner": "Con la pared, la célula se vuelve rígida y toma una forma fija.",
+      "requisitos": [
+        "membrana"
+      ],
+      "celulas": [
+        "vegetal",
+        "bacteria"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {
+        "integridad": 30
+      },
+      "dibujo": "pared",
+      "color": "#6E9F45",
+      "capa": "exterior",
+      "alQuitar": {
+        "mensaje": "Sin pared, la célula pierde su forma fija y queda menos protegida."
+      }
+    },
+    {
+      "id": "citoplasma",
+      "nombre": "Citoplasma",
+      "articulo": "el",
+      "texto": "Líquido del interior donde flotan los orgánulos.",
+      "explicacion": "Es todo el interior de la célula, entre la membrana y el núcleo. Está formado por un líquido con mucha agua en el que flotan los orgánulos. En él ocurren muchas de las reacciones químicas de la célula.",
+      "alPoner": "La célula ya está llena de citoplasma: los orgánulos tienen dónde flotar.",
+      "porQueAntes": "los orgánulos tienen que flotar en algo",
+      "requisitos": [
+        "membrana"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal",
+        "bacteria"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {},
+      "dibujo": "citoplasma",
+      "color": "#CFE8F5",
+      "capa": "fondo",
+      "alQuitar": {
+        "mensaje": "Sin citoplasma, los orgánulos no tienen dónde flotar y dejan de funcionar."
+      }
+    },
+    {
+      "id": "nucleo",
+      "nombre": "Núcleo",
+      "articulo": "el",
+      "texto": "Guarda el ADN y dirige la célula.",
+      "explicacion": "Es el centro de control de la célula. Dentro guarda el ADN, que contiene las instrucciones para fabricar todo lo que la célula necesita y para dividirse. Está rodeado por una envoltura con poros por donde entran y salen sustancias. Las bacterias no tienen núcleo.",
+      "alPoner": "Ya tienes núcleo: la célula tiene instrucciones para funcionar.",
+      "siFalta": "Sin núcleo nadie da instrucciones: los orgánulos se van parando.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {
+        "control": 100
+      },
+      "dibujo": "nucleo",
+      "color": "#7A5AF8",
+      "capa": "pieza",
+      "tamano": 0.9,
+      "posiciones": [
+        {
+          "x": 450,
+          "y": 370
+        }
+      ],
+      "alQuitar": {
+        "mensaje": "Sin núcleo nadie da instrucciones: los orgánulos se van parando."
+      },
+      "porCelula": {
+        "vegetal": {
+          "tamano": 0.66,
+          "posiciones": [
+            {
+              "x": 284,
+              "y": 337
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adnLibre",
+      "nombre": "ADN libre",
+      "articulo": "el",
+      "texto": "Las instrucciones de la célula, sueltas en el citoplasma.",
+      "explicacion": "Las bacterias no tienen núcleo: su ADN está suelto en el citoplasma, casi siempre en forma de una gran molécula cerrada como un anillo. Igual que el núcleo en las demás células, contiene las instrucciones para que la bacteria funcione y se divida. Las células sin núcleo se llaman procariotas, y las que tienen núcleo, eucariotas.",
+      "alPoner": "Ya tienes ADN: la bacteria tiene instrucciones, aunque no tenga núcleo.",
+      "siFalta": "Sin ADN nadie da instrucciones: los orgánulos se van parando.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "bacteria"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {
+        "control": 100
+      },
+      "dibujo": "adn",
+      "color": "#7A5AF8",
+      "capa": "pieza",
+      "tamano": 1,
+      "posiciones": [
+        {
+          "x": 500,
+          "y": 375
+        }
+      ],
+      "alQuitar": {
+        "mensaje": "Sin ADN nadie da instrucciones: los orgánulos se van parando."
+      }
+    },
+    {
+      "id": "ribosomas",
+      "nombre": "Ribosomas",
+      "articulo": "los",
+      "texto": "Fabrican proteínas siguiendo las instrucciones del ADN.",
+      "explicacion": "Son tan pequeños que en los dibujos se ven como puntitos. Leen las instrucciones que llegan del ADN y con ellas fabrican las proteínas, que la célula usa para crecer, repararse y funcionar. Todas las células tienen ribosomas, también las bacterias.",
+      "alPoner": "Los ribosomas ya fabrican proteínas: mira las bolitas azules que salen.",
+      "alPonerOtra": "Más ribosomas, más proteínas.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal",
+        "bacteria"
+      ],
+      "nivel": 1,
+      "maxUnidades": 5,
+      "barras": {
+        "produccion": 20
+      },
+      "dibujo": "ribosoma",
+      "color": "#2F5FC4",
+      "capa": "pieza",
+      "tamano": 0.8,
+      "posiciones": [
+        {
+          "x": 354,
+          "y": 210,
+          "giro": 8
+        },
+        {
+          "x": 594,
+          "y": 195,
+          "giro": 37
+        },
+        {
+          "x": 459,
+          "y": 566,
+          "giro": -27
+        },
+        {
+          "x": 476,
+          "y": 183,
+          "giro": 38
+        },
+        {
+          "x": 678,
+          "y": 386,
+          "giro": -34
+        }
+      ],
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo",
+            "adnLibre"
+          ],
+          "aguante": 4
+        }
+      ],
+      "particulas": "proteinas",
+      "alQuitar": {
+        "mensaje": "Sin ribosomas ya no se fabrican proteínas: se acabaron las bolitas azules."
+      },
+      "porCelula": {
+        "vegetal": {
+          "maxUnidades": 3,
+          "barras": {
+            "produccion": 34
+          },
+          "tamano": 0.58,
+          "posiciones": [
+            {
+              "x": 519,
+              "y": 398,
+              "giro": 31
+            },
+            {
+              "x": 586,
+              "y": 556,
+              "giro": -10
+            },
+            {
+              "x": 379,
+              "y": 552,
+              "giro": 7
+            }
+          ]
+        },
+        "bacteria": {
+          "tamano": 0.6,
+          "posiciones": [
+            {
+              "x": 253,
+              "y": 358
+            },
+            {
+              "x": 748,
+              "y": 355
+            },
+            {
+              "x": 335,
+              "y": 287
+            },
+            {
+              "x": 307,
+              "y": 463
+            },
+            {
+              "x": 687,
+              "y": 457
+            }
+          ]
+        }
+      },
+      "rutaHacia": "reticulo",
+      "porNivel": {
+        "2": {
+          "animal": {
+            "barras": {
+              "produccion": 8
+            }
+          },
+          "vegetal": {
+            "barras": {
+              "produccion": 14
+            }
+          }
+        }
+      },
+      "siFalta": "Sin ribosomas no se fabrican proteínas, y el retículo se queda sin nada que transportar."
+    },
+    {
+      "id": "mitocondrias",
+      "nombre": "Mitocondrias",
+      "articulo": "las",
+      "texto": "Sacan energía del alimento (respiración celular).",
+      "explicacion": "Son las centrales de energía de la célula. Usan el oxígeno para sacar la energía de los alimentos: es la respiración celular. Las células que gastan mucha energía, como las de los músculos, tienen muchísimas mitocondrias.",
+      "alPoner": "Ya tienes mitocondrias: tu célula tiene energía para moverse.",
+      "alPonerOtra": "Más mitocondrias, más energía: la célula se mueve con más ganas.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 1,
+      "maxUnidades": 5,
+      "barras": {
+        "energia": 20
+      },
+      "dibujo": "mitocondria",
+      "color": "#E8743B",
+      "capa": "pieza",
+      "tamano": 0.8,
+      "posiciones": [
+        {
+          "x": 221,
+          "y": 330,
+          "giro": -29
+        },
+        {
+          "x": 777,
+          "y": 350,
+          "giro": 33
+        },
+        {
+          "x": 752,
+          "y": 466,
+          "giro": -12
+        },
+        {
+          "x": 645,
+          "y": 544,
+          "giro": -40
+        },
+        {
+          "x": 707,
+          "y": 243,
+          "giro": 9
+        }
+      ],
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo",
+            "adnLibre"
+          ],
+          "aguante": 4
+        }
+      ],
+      "particulas": "energia",
+      "alQuitar": {
+        "mensaje": "Sin mitocondrias no hay energía: todo va lento y pierde color.",
+        "mensajeSi": [
+          {
+            "hay": "cloroplastos",
+            "mensaje": "¡Cuidado! Las plantas también necesitan mitocondrias. Los cloroplastos fabrican el alimento y las mitocondrias sacan la energía de él."
+          }
+        ]
+      },
+      "porCelula": {
+        "vegetal": {
+          "maxUnidades": 3,
+          "barras": {
+            "energia": 34
+          },
+          "tamano": 0.62,
+          "posiciones": [
+            {
+              "x": 571,
+              "y": 465,
+              "giro": -22
+            },
+            {
+              "x": 408,
+              "y": 387,
+              "giro": -25
+            },
+            {
+              "x": 570,
+              "y": 193,
+              "giro": 25
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cloroplastos",
+      "nombre": "Cloroplastos",
+      "articulo": "los",
+      "texto": "Fabrican alimento con la luz del sol (fotosíntesis).",
+      "explicacion": "Son los orgánulos verdes de las plantas y las algas. Tienen clorofila, un pigmento verde que capta la luz del sol. Con esa energía, el agua y el dióxido de carbono, fabrican glucosa, que es el alimento de la planta: es la fotosíntesis. Además, en la fotosíntesis se libera oxígeno.",
+      "alPoner": "Ya tienes cloroplastos: la célula fabrica su propio alimento con la luz. Mira los hexágonos amarillos: es glucosa.",
+      "alPonerOtra": "Más cloroplastos, más alimento.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "vegetal"
+      ],
+      "nivel": 1,
+      "maxUnidades": 5,
+      "barras": {
+        "alimento": 20
+      },
+      "dibujo": "cloroplasto",
+      "color": "#3FA34D",
+      "capa": "pieza",
+      "tamano": 0.72,
+      "posiciones": [
+        {
+          "x": 667,
+          "y": 511,
+          "giro": -1
+        },
+        {
+          "x": 485,
+          "y": 558,
+          "giro": 8
+        },
+        {
+          "x": 457,
+          "y": 196,
+          "giro": -1
+        },
+        {
+          "x": 438,
+          "y": 476,
+          "giro": -19
+        },
+        {
+          "x": 442,
+          "y": 294,
+          "giro": 23
+        }
+      ],
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo",
+            "adnLibre"
+          ],
+          "aguante": 4
+        }
+      ],
+      "particulas": "glucosa",
+      "alQuitar": {
+        "mensaje": "Sin cloroplastos no se fabrica alimento: la reserva se va gastando poco a poco.",
+        "reserva": 12
+      }
+    },
+    {
+      "id": "vacuola",
+      "nombre": "Vacuola grande",
+      "articulo": "la",
+      "texto": "Almacena agua y sustancias y mantiene la célula hinchada.",
+      "explicacion": "Es como una bolsa llena de agua con sustancias disueltas, rodeada por una membrana. En las células vegetales puede ocupar casi todo el interior. Cuando está llena, empuja la membrana contra la pared y la célula queda firme. Si a la planta le falta agua, las vacuolas se vacían, las células se arrugan y la planta se pone mustia. También guarda sustancias de desecho. Las células animales tienen vacuolas, pero pequeñas.",
+      "alPoner": "La vacuola se llena de agua: la célula queda hinchada y firme.",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "vegetal"
+      ],
+      "nivel": 1,
+      "maxUnidades": 1,
+      "barras": {
+        "limpieza": 100
+      },
+      "dibujo": "vacuola",
+      "color": "#7FC4E8",
+      "capa": "pieza",
+      "tamano": 0.78,
+      "posiciones": [
+        {
+          "x": 695,
+          "y": 344,
+          "giro": 28
+        }
+      ],
+      "alQuitar": {
+        "mensaje": "Sin vacuola, la célula pierde agua y se arruga, como una planta mustia."
+      }
+    },
+    {
+      "id": "reticulo",
+      "nombre": "Retículo endoplasmático",
+      "articulo": "el",
+      "texto": "Red de canales que transporta las proteínas por la célula.",
+      "explicacion": "Es una red de tubos y sacos aplanados que sale del núcleo. Una parte está cubierta de ribosomas, y por eso se ve rugosa: las proteínas que fabrican entran en el retículo y viajan por dentro hasta el aparato de Golgi.",
+      "alPoner": "Ya tienes retículo: las proteínas de los ribosomas viajan por sus canales.",
+      "porQueAntes": "por él viajan las proteínas que fabrican los ribosomas hasta el aparato de Golgi",
+      "requisitos": [
+        "nucleo",
+        "ribosomas"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 2,
+      "maxUnidades": 1,
+      "barras": {
+        "produccion": 16
+      },
+      "dibujo": "reticulo",
+      "color": "#E58CB4",
+      "capa": "pieza",
+      "tamano": 0.8,
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo"
+          ],
+          "aguante": 4
+        },
+        {
+          "unoDe": [
+            "ribosomas"
+          ],
+          "aguante": 4
+        }
+      ],
+      "particulas": "transporte",
+      "rutaHacia": "golgi",
+      "alQuitar": {
+        "mensaje": "Sin retículo, las proteínas no tienen por dónde viajar y el aparato de Golgi se queda sin trabajo."
+      },
+      "posiciones": [
+        {
+          "x": 320,
+          "y": 503,
+          "giro": 32
+        }
+      ],
+      "porCelula": {
+        "vegetal": {
+          "tamano": 0.6,
+          "posiciones": [
+            {
+              "x": 308,
+              "y": 481,
+              "giro": -14
+            }
+          ]
+        }
+      },
+      "siFalta": "Sin retículo, al aparato de Golgi no le llegan proteínas: se va parando."
+    },
+    {
+      "id": "golgi",
+      "nombre": "Aparato de Golgi",
+      "articulo": "el",
+      "texto": "Empaqueta las proteínas y las envía a su destino.",
+      "explicacion": "Es un montón de sacos aplanados, como una pila de tortitas. Recibe las proteínas que llegan por el retículo, las retoca y las empaqueta en bolsitas (vesículas). Unas viajan hasta la membrana y salen de la célula; otras se quedan dentro, como los lisosomas.",
+      "alPoner": "Ya tienes aparato de Golgi: mira las vesículas que salen hacia la membrana.",
+      "alPonerOtra": "Otro aparato de Golgi: más paquetes enviados.",
+      "porQueAntes": "en él se empaquetan las proteínas y se forman los lisosomas",
+      "requisitos": [
+        "reticulo"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 2,
+      "maxUnidades": 2,
+      "barras": {
+        "produccion": 22
+      },
+      "dibujo": "golgi",
+      "color": "#E0A526",
+      "capa": "pieza",
+      "tamano": 0.7,
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo"
+          ],
+          "aguante": 4
+        },
+        {
+          "unoDe": [
+            "reticulo"
+          ],
+          "aguante": 4
+        }
+      ],
+      "particulas": "envio",
+      "alQuitar": {
+        "mensaje": "Sin aparato de Golgi, las proteínas se fabrican, pero se quedan atascadas dentro y se amontonan."
+      },
+      "posiciones": [
+        {
+          "x": 607,
+          "y": 298,
+          "giro": 37
+        },
+        {
+          "x": 612,
+          "y": 454,
+          "giro": 26
+        }
+      ],
+      "porCelula": {
+        "vegetal": {
+          "tamano": 0.55,
+          "maxUnidades": 1,
+          "barras": {
+            "produccion": 44
+          },
+          "posiciones": [
+            {
+              "x": 350,
+              "y": 227,
+              "giro": 22
+            }
+          ]
+        }
+      },
+      "siFalta": "Sin aparato de Golgi no se forman lisosomas nuevos, y los que había se van gastando."
+    },
+    {
+      "id": "lisosomas",
+      "nombre": "Lisosomas",
+      "articulo": "los",
+      "texto": "Digieren los residuos y las piezas viejas de la célula.",
+      "explicacion": "Son bolsitas pequeñas que salen del aparato de Golgi, llenas de sustancias que digieren (enzimas). Deshacen los residuos y las piezas gastadas de la célula, y lo que se puede aprovechar se recicla.",
+      "alPoner": "Ya tienes lisosomas: la basura de la célula empieza a desaparecer.",
+      "alPonerOtra": "Más lisosomas, más limpieza.",
+      "requisitos": [
+        "golgi"
+      ],
+      "celulas": [
+        "animal"
+      ],
+      "nivel": 2,
+      "maxUnidades": 4,
+      "barras": {
+        "limpieza": 25
+      },
+      "dibujo": "lisosoma",
+      "color": "#C2455D",
+      "capa": "pieza",
+      "tamano": 0.85,
+      "alQuitar": {
+        "mensaje": "Sin lisosomas, los residuos se van acumulando dentro de la célula."
+      },
+      "posiciones": [
+        {
+          "x": 210,
+          "y": 420
+        },
+        {
+          "x": 545,
+          "y": 536
+        },
+        {
+          "x": 285,
+          "y": 399
+        },
+        {
+          "x": 269,
+          "y": 239
+        }
+      ],
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "golgi"
+          ],
+          "aguante": 15
+        }
+      ]
+    }
+  ]
+}

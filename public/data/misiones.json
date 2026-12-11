@@ -1,0 +1,302 @@
+{
+  "puntuacion": {
+    "inicial": 100,
+    "rechazo": 10,
+    "pista": 5,
+    "comprobarMal": 5,
+    "minimo": 10,
+    "estrellas": [
+      50,
+      75,
+      95
+    ]
+  },
+  "averiada": {
+    "celulas": [
+      "animal",
+      "vegetal",
+      "bacteria"
+    ],
+    "candidatos": [
+      "nucleo",
+      "adnLibre",
+      "ribosomas",
+      "mitocondrias",
+      "cloroplastos",
+      "vacuola",
+      "pared",
+      "reticulo",
+      "golgi",
+      "lisosomas"
+    ],
+    "dosDesdeRacha": 3
+  },
+  "misiones": [
+    {
+      "id": "alSol",
+      "titulo": "Al sol en una hoja",
+      "icono": "☀️",
+      "celula": "vegetal",
+      "nivel": 1,
+      "entorno": "Una semilla ha germinado y su primera hoja ya recibe el sol. Construye una célula de esa hoja que fabrique su propio alimento.",
+      "inicio": {
+        "base": "vacia"
+      },
+      "objetivo": [
+        {
+          "tipo": "barraMinima",
+          "barra": "alimento",
+          "valor": 60,
+          "siFalla": "Todavía fabrica poco alimento. Aquí hay mucha luz: aprovéchala."
+        },
+        {
+          "tipo": "tiene",
+          "organulo": "mitocondrias",
+          "siFalla": "Ya fabrica alimento, pero ¿quién saca la energía de ese alimento? Las plantas también la necesitan."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "debil",
+          "siFalla": "La célula aún no está viva del todo: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Falta alimento, y aquí lo que sobra es luz.",
+        "ciudad": "Si fuera una ciudad: le faltan las placas solares.",
+        "ilumina": "cloroplastos"
+      },
+      "alExito": "Los cloroplastos fabrican alimento con la luz (fotosíntesis) y las mitocondrias sacan energía de ese alimento. Las plantas tienen las dos cosas: no solo fabrican alimento, también lo usan."
+    },
+    {
+      "id": "atleta",
+      "titulo": "Atleta",
+      "icono": "🏃",
+      "celula": "animal",
+      "nivel": 1,
+      "entorno": "Eres una célula del músculo de la pierna de una atleta que mañana corre una maratón. Ahora mismo vas muy justa de energía.",
+      "inicio": {
+        "base": "modelo",
+        "cambios": {
+          "mitocondrias": 1
+        }
+      },
+      "objetivo": [
+        {
+          "tipo": "barraMinima",
+          "barra": "energia",
+          "valor": 100,
+          "siFalla": "Con esta energía no aguanta ni el primer kilómetro. Necesita mucha más."
+        }
+      ],
+      "pistas": {
+        "vaga": "Falta energía. Mucha energía.",
+        "ciudad": "Si fuera una ciudad: necesita más centrales eléctricas.",
+        "ilumina": "mitocondrias"
+      },
+      "alExito": "Las células del músculo tienen muchísimas mitocondrias, porque moverse gasta mucha energía. Con el entrenamiento, ¡llegan a fabricar todavía más!"
+    },
+    {
+      "id": "sequia",
+      "titulo": "Sequía",
+      "icono": "🥀",
+      "celula": "vegetal",
+      "nivel": 1,
+      "entorno": "La planta del aula lleva una semana sin regar y está mustia. Esta célula de una de sus hojas se ha arrugado como un globo desinflado.",
+      "inicio": {
+        "base": "modelo",
+        "cambios": {
+          "vacuola": 0
+        }
+      },
+      "objetivo": [
+        {
+          "tipo": "tiene",
+          "organulo": "vacuola",
+          "siFalla": "Sigue arrugada: le falta lo que guarda el agua."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "bien",
+          "siFalla": "Ya no está tan mal, pero todavía no está en forma: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Falta agua dentro de la célula.",
+        "ciudad": "Si fuera una ciudad: no tiene depósito de agua.",
+        "ilumina": "vacuola"
+      },
+      "alExito": "La vacuola guarda agua y empuja la membrana contra la pared, y así la célula está firme. Si la planta no tiene agua, las vacuolas se encogen, las células se arrugan y la planta se pone mustia."
+    },
+    {
+      "id": "bajoTierra",
+      "titulo": "Bajo tierra",
+      "icono": "🥕",
+      "celula": "vegetal",
+      "nivel": 1,
+      "entorno": "Eres una célula de la raíz, bajo tierra, donde nunca llega la luz. El alimento te llega desde las hojas por los vasos de la planta. Deja la célula solo con lo que le sirve.",
+      "inicio": {
+        "base": "modelo"
+      },
+      "aportes": {
+        "alimento": 100
+      },
+      "objetivo": [
+        {
+          "tipo": "noTiene",
+          "organulo": "cloroplastos",
+          "siFalla": "Hay algo que aquí abajo no sirve para nada. ¿Qué necesita luz para funcionar?"
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "bien",
+          "siFalla": "Has quitado algo que sí necesitaba: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Aquí no llega la luz. ¿Todo lo que tiene la célula le sirve?",
+        "ciudad": "Si fuera una ciudad: ¿para qué quieres placas solares en un sótano?",
+        "ilumina": "cloroplastos",
+        "textoIlumina": "El que se ilumina es el que sobra."
+      },
+      "alExito": "Las células de la raíz no tienen cloroplastos: sin luz no pueden hacer la fotosíntesis. Su alimento lo fabrican las hojas y les llega por los vasos de la planta. Por eso las raíces no son verdes."
+    },
+    {
+      "id": "microbio",
+      "titulo": "Microbio",
+      "icono": "🦠",
+      "celula": "bacteria",
+      "nivel": 1,
+      "entorno": "Construye la célula más sencilla que pueda vivir: una bacteria. Ojo, que no es una célula animal en pequeño.",
+      "inicio": {
+        "base": "vacia"
+      },
+      "objetivo": [
+        {
+          "tipo": "tiene",
+          "organulo": "adnLibre",
+          "siFalla": "¿Dónde están sus instrucciones? Sin ellas no sabe qué hacer."
+        },
+        {
+          "tipo": "tiene",
+          "organulo": "ribosomas",
+          "siFalla": "Tiene instrucciones, pero nadie las sigue: falta quien fabrique las proteínas."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "debil",
+          "siFalla": "La bacteria aún no está viva del todo: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Las bacterias no tienen núcleo, pero sus instrucciones tienen que estar en algún sitio.",
+        "ciudad": "Si fuera un pueblo: no hay ayuntamiento, y los planos están tirados en la plaza.",
+        "ilumina": "adnLibre"
+      },
+      "alExito": "Las bacterias son células procariotas: no tienen núcleo, y su ADN está suelto en el citoplasma. Tampoco tienen mitocondrias: la energía la obtienen en su propia membrana."
+    },
+    {
+      "id": "inspeccion",
+      "titulo": "Inspección sorpresa",
+      "icono": "🔍",
+      "celula": "animal",
+      "nivel": 1,
+      "entorno": "Un compañero ha montado esta célula de la piel humana, pero se ha equivocado en algo. Encuentra el error y arréglalo.",
+      "inicio": {
+        "base": "modelo",
+        "cambios": {
+          "pared": 1
+        }
+      },
+      "objetivo": [
+        {
+          "tipo": "noTiene",
+          "organulo": "pared",
+          "siFalla": "El error sigue ahí. Fíjate bien en el borde de la célula."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "bien",
+          "siFalla": "Has quitado algo que sí hacía falta: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Fíjate en el borde de la célula.",
+        "ciudad": "Si fuera una ciudad: tiene una muralla de piedra que las células animales no tienen.",
+        "ilumina": "pared",
+        "textoIlumina": "El que se ilumina es el que sobra."
+      },
+      "alExito": "Las células animales no tienen pared celular: solo la membrana, que es flexible. Por eso pueden cambiar de forma y moverse."
+    },
+    {
+      "id": "mensajera",
+      "titulo": "Mensajera",
+      "icono": "✉️",
+      "celula": "animal",
+      "nivel": 2,
+      "entorno": "Eres una célula que fabrica una proteína mensajera: tiene que salir de la célula y viajar por la sangre hasta otras células. Ahora mismo, las proteínas no salen.",
+      "inicio": {
+        "base": "modelo",
+        "cambios": {
+          "reticulo": 0,
+          "golgi": 0,
+          "lisosomas": 0
+        }
+      },
+      "objetivo": [
+        {
+          "tipo": "tiene",
+          "organulo": "reticulo",
+          "siFalla": "Las proteínas se fabrican, pero no tienen por dónde viajar dentro de la célula."
+        },
+        {
+          "tipo": "tiene",
+          "organulo": "golgi",
+          "siFalla": "Ya viajan, pero nadie las empaqueta para enviarlas fuera."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "bien",
+          "siFalla": "Las proteínas ya salen, pero la célula aún no está en forma: mira qué barra está más baja."
+        }
+      ],
+      "pistas": {
+        "vaga": "Las proteínas se fabrican, pero no tienen por dónde salir.",
+        "ciudad": "Si fuera una ciudad: no tiene carreteras ni oficina de correos.",
+        "ilumina": "reticulo"
+      },
+      "alExito": "Las proteínas que salen de la célula siguen siempre el mismo camino: los ribosomas las fabrican, el retículo endoplasmático las transporta, el aparato de Golgi las empaqueta en vesículas y las vesículas las sacan por la membrana."
+    },
+    {
+      "id": "basurero",
+      "titulo": "Basurero",
+      "icono": "🗑️",
+      "celula": "animal",
+      "nivel": 2,
+      "entorno": "Tu célula se está llenando de residuos: piezas viejas y restos que ya no sirven. Si nadie los digiere, la célula enfermará.",
+      "inicio": {
+        "base": "modelo",
+        "cambios": {
+          "lisosomas": 0
+        }
+      },
+      "objetivo": [
+        {
+          "tipo": "tiene",
+          "organulo": "lisosomas",
+          "siFalla": "La basura sigue ahí: falta quien la digiera."
+        },
+        {
+          "tipo": "estadoMinimo",
+          "valor": "bien",
+          "siFalla": "Ya se limpia, pero no lo suficiente: mira la barra de Limpieza."
+        }
+      ],
+      "pistas": {
+        "vaga": "Falta quien digiera los residuos.",
+        "ciudad": "Si fuera una ciudad: no pasan los camiones de la basura.",
+        "ilumina": "lisosomas"
+      },
+      "alExito": "Los lisosomas son bolsitas llenas de sustancias que digieren los residuos y las piezas viejas de la célula. Lo que se puede aprovechar, se recicla."
+    }
+  ]
+}

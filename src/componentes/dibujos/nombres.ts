@@ -1,0 +1,50 @@
+// Catálogo de dibujos que se pueden usar en el campo «dibujo» de organelos.json,
+// con lo que ocupa cada uno a tamaño 1 (una elipse de semiejes rx, ry, contorno incluido,
+// sin girar). Va aparte de index.tsx para que el validador y las pruebas no carguen React.
+export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
+  membrana: { rx: 95, ry: 95 },
+  citoplasma: { rx: 95, ry: 95 },
+  pared: { rx: 95, ry: 95 },
+  nucleo: { rx: 115, ry: 115 },
+  ribosoma: { rx: 50, ry: 50 },
+  mitocondria: { rx: 70, ry: 38 },
+  cloroplasto: { rx: 72, ry: 42 },
+  vacuola: { rx: 188, ry: 128 },
+  adn: { rx: 118, ry: 72 },
+  reticulo: { rx: 96, ry: 48 },
+  golgi: { rx: 72, ry: 44 },
+  lisosoma: { rx: 30, ry: 30 },
+  // Vista ciudad (ciudad.tsx). Estos no se giran dentro de la célula.
+  ayuntamiento: { rx: 112, ry: 106 },
+  planos: { rx: 112, ry: 70 },
+  taller: { rx: 48, ry: 44 },
+  central: { rx: 52, ry: 46 },
+  placasSolares: { rx: 62, ry: 42 },
+  deposito: { rx: 160, ry: 125 },
+  muralla: { rx: 95, ry: 95 },
+  murallaPiedra: { rx: 95, ry: 95 },
+  calles: { rx: 95, ry: 95 },
+  carreteras: { rx: 98, ry: 62 },
+  correos: { rx: 64, ry: 46 },
+  camion: { rx: 32, ry: 22 },
+  // Vista fábrica (fabrica.tsx).
+  despacho: { rx: 112, ry: 100 },
+  manuales: { rx: 110, ry: 64 },
+  montaje: { rx: 48, ry: 44 },
+  generador: { rx: 54, ry: 42 },
+  panelesSolares: { rx: 62, ry: 40 },
+  almacen: { rx: 168, ry: 122 },
+  valla: { rx: 95, ry: 95 },
+  muroReforzado: { rx: 95, ry: 95 },
+  nave: { rx: 95, ry: 95 },
+  cinta: { rx: 96, ry: 44 },
+  empaquetado: { rx: 64, ry: 46 },
+  reciclaje: { rx: 27, ry: 29 },
+};
+
+/** Radio que abarca el dibujo entero (para encajarlo en los iconos). */
+export const radiosDibujo: Record<string, number> = Object.fromEntries(
+  Object.entries(medidasDibujo).map(([n, m]) => [n, Math.max(m.rx, m.ry)]),
+);
+
+export const dibujosDisponibles = Object.keys(medidasDibujo);

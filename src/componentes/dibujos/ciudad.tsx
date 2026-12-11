@@ -1,0 +1,183 @@
+// Dibujos de la vista ciudad: cada orgánulo es un edificio (vistas.json).
+// Mismo estilo que los orgánulos: planos, contorno grueso, una forma propia para cada uno.
+// Centrados en (0, 0) y dentro de las medidas de nombres.ts. No se giran en la célula.
+import type { FC } from "react";
+import { BORDE, TINTA, tono, type PropsDibujo } from "./comun";
+
+/** Núcleo → ayuntamiento: edificio con columnas, frontón, reloj y bandera. */
+const Ayuntamiento: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-104} y={72} width={208} height={22} rx={4} fill={tono(color, 0.45)} stroke={TINTA} strokeWidth={5} />
+    <rect x={-88} y={-18} width={176} height={90} fill={tono(color, 0.75)} stroke={TINTA} strokeWidth={BORDE} />
+    {[-68, -42, 42, 68].map((x) => (
+      <rect key={x} x={x - 8} y={-10} width={16} height={82} fill="#FFFFFF" stroke={TINTA} strokeWidth={3} />
+    ))}
+    <path d="M-20 72 V32 a20 20 0 0 1 40 0 V72 Z" fill={color} stroke={TINTA} strokeWidth={4} />
+    <path d="M-100 -18 L0 -78 L100 -18 Z" fill={color} stroke={TINTA} strokeWidth={BORDE} />
+    <circle cx={0} cy={-40} r={14} fill="#FFFFFF" stroke={TINTA} strokeWidth={4} />
+    <path d="M0 -40 V-50 M0 -40 H8" stroke={TINTA} strokeWidth={3} strokeLinecap="round" />
+    <path d="M0 -78 V-102" stroke={TINTA} strokeWidth={4} />
+    <path d="M0 -102 L28 -95 L0 -88 Z" fill="#E5484D" stroke={TINTA} strokeWidth={3} />
+  </g>
+);
+
+/** ADN libre → planos tirados en la plaza: dos hojas de plano azul y un rollo. */
+const Planos: FC<PropsDibujo> = ({ color }) => {
+  const azul = tono(color, -0.1);
+  return (
+    <g strokeLinejoin="round">
+      <g transform="rotate(-7)">
+        <rect x={-92} y={-56} width={150} height={104} rx={5} fill={azul} stroke={TINTA} strokeWidth={5} />
+        {[-30, -4, 22].map((y) => <path key={y} d={`M-84 ${y} H50`} stroke="#FFFFFF" strokeWidth={1.5} opacity={0.5} />)}
+        {[-55, -20, 15].map((x) => <path key={x} d={`M${x} -48 V40`} stroke="#FFFFFF" strokeWidth={1.5} opacity={0.5} />)}
+        <path d="M-66 28 V-6 L-36 -32 L-6 -6 V28 Z M-44 28 V8 H-28 V28" fill="none" stroke="#FFFFFF" strokeWidth={4} />
+      </g>
+      <g transform="translate(46 18) rotate(12)">
+        <rect x={-34} y={-30} width={64} height={52} rx={4} fill={tono(azul, 0.15)} stroke={TINTA} strokeWidth={4} />
+        <path d="M-22 10 H18 M-22 -2 H8 M-22 -14 H14" stroke="#FFFFFF" strokeWidth={3} strokeLinecap="round" />
+      </g>
+      <rect x={30} y={42} width={78} height={22} rx={11} fill={tono(azul, 0.35)} stroke={TINTA} strokeWidth={4} />
+      <ellipse cx={97} cy={53} rx={6} ry={11} fill={tono(azul, 0.6)} stroke={TINTA} strokeWidth={3} />
+    </g>
+  );
+};
+
+/** Ribosomas → talleres: nave pequeña con tejado de dientes de sierra. */
+const Taller: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-40} y={-6} width={80} height={46} fill={tono(color, 0.6)} stroke={TINTA} strokeWidth={4} />
+    <path d="M-44 -4 V-34 L-17 -4 V-34 L10 -4 V-34 L40 -4 Z" fill={color} stroke={TINTA} strokeWidth={4} />
+    <rect x={-12} y={14} width={24} height={26} fill={color} stroke={TINTA} strokeWidth={3} />
+    <rect x={-33} y={4} width={14} height={12} fill="#FFFFFF" stroke={TINTA} strokeWidth={2.5} />
+    <rect x={19} y={4} width={14} height={12} fill="#FFFFFF" stroke={TINTA} strokeWidth={2.5} />
+  </g>
+);
+
+/** Mitocondrias → central eléctrica: edificio con un rayo y torre de refrigeración. */
+const Central: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-50} y={-4} width={62} height={44} fill={tono(color, 0.55)} stroke={TINTA} strokeWidth={4} />
+    <path d="M-16 2 L-30 22 L-19 22 L-25 37 L-6 14 L-17 14 L-9 2 Z" fill="#F5B82E" stroke={TINTA} strokeWidth={2.5} />
+    <path d="M14 40 C 22 12, 20 -6, 14 -24 L44 -24 C 38 -6, 36 12, 46 40 Z" fill={color} stroke={TINTA} strokeWidth={4} />
+    <circle cx={24} cy={-32} r={7} fill="#FFFFFF" stroke={TINTA} strokeWidth={2} />
+    <circle cx={35} cy={-38} r={6} fill="#FFFFFF" stroke={TINTA} strokeWidth={2} />
+  </g>
+);
+
+/** Cloroplastos → placas solares: un panel inclinado sobre un poste. */
+const PlacasSolares: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-5} y={12} width={10} height={24} fill={TINTA} />
+    <rect x={-24} y={32} width={48} height={8} rx={3} fill={tono(color, -0.3)} stroke={TINTA} strokeWidth={3} />
+    <path d="M-58 14 L-38 -30 L58 -30 L38 14 Z" fill={tono(color, -0.4)} stroke={TINTA} strokeWidth={4} />
+    <path d="M-48 -8 H48 M-6 -30 L-26 14 M26 -30 L6 14" stroke={tono(color, 0.55)} strokeWidth={2.5} />
+    <path d="M-34 -24 L-40 -12" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+  </g>
+);
+
+/** Vacuola → depósito de agua: torre con un gran tanque lleno de agua. */
+const Deposito: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    {[[-90, -112], [90, 112], [-35, -42], [35, 42]].map(([arriba, abajo], i) => (
+      <path key={i} d={`M${arriba} 10 L${abajo} 118`} stroke={TINTA} strokeWidth={9} strokeLinecap="round" />
+    ))}
+    <path d="M-100 60 H100 M-80 100 L40 20 M80 100 L-40 20" stroke={TINTA} strokeWidth={4} />
+    <rect x={-145} y={-95} width={290} height={112} rx={30} fill={tono(color, 0.55)} stroke={TINTA} strokeWidth={BORDE} />
+    <path
+      d="M-138 -40 q 23 -12 46 0 t 46 0 t 46 0 t 46 0 t 46 0 t 46 0 V-8 q 0 18 -24 18 H-114 q -24 0 -24 -18 Z"
+      fill={color}
+    />
+    <rect x={-145} y={-95} width={290} height={112} rx={30} fill="none" stroke={TINTA} strokeWidth={BORDE} />
+    <path d="M-150 -95 L0 -122 L150 -95 Z" fill={tono(color, -0.35)} stroke={TINTA} strokeWidth={5} />
+    <path d="M-115 -78 V-52" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+  </g>
+);
+
+/** Membrana → muralla con puertas (icono; en la célula se dibuja como el borde). */
+const Muralla: FC<PropsDibujo> = ({ color }) => {
+  const almenas = Array.from({ length: 14 }, (_, i) => (i / 14) * 360);
+  return (
+    <g>
+      {almenas.map((a) => (
+        <rect key={a} x={-9} y={-92} width={18} height={18} fill={color} stroke={TINTA} strokeWidth={4} transform={`rotate(${a})`} />
+      ))}
+      <circle r={70} fill="none" stroke={TINTA} strokeWidth={30} />
+      <circle r={70} fill="none" stroke={color} strokeWidth={24} />
+      <path d="M-14 86 V64 a14 14 0 0 1 28 0 V86 Z" fill={TINTA} />
+    </g>
+  );
+};
+
+/** Pared → muralla de piedra (icono): marco grueso con juntas de piedra. */
+const MurallaPiedra: FC<PropsDibujo> = ({ color }) => (
+  <g>
+    <rect x={-78} y={-70} width={156} height={140} rx={10} fill="none" stroke={TINTA} strokeWidth={36} />
+    <rect x={-78} y={-70} width={156} height={140} rx={10} fill="none" stroke={color} strokeWidth={28} />
+    <rect x={-78} y={-70} width={156} height={140} rx={10} fill="none" stroke={tono(color, -0.4)} strokeWidth={24} strokeDasharray="3 20" />
+  </g>
+);
+
+/** Citoplasma → calles y plazas (icono): un cruce de calles con árboles. */
+const Calles: FC<PropsDibujo> = ({ color }) => (
+  <g>
+    <rect x={-82} y={-82} width={164} height={164} rx={22} fill={color} stroke={TINTA} strokeWidth={BORDE} />
+    <path d="M-79 0 H79 M0 -79 V79" stroke="#8A8F99" strokeWidth={34} />
+    <path d="M-79 0 H79 M0 -79 V79" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="12 10" />
+    {[[-45, -45], [45, 45], [45, -45], [-45, 45]].map(([x, y]) => (
+      <circle key={`${x}${y}`} cx={x} cy={y} r={16} fill="#3FA34D" stroke={TINTA} strokeWidth={4} />
+    ))}
+    <rect x={-82} y={-82} width={164} height={164} rx={22} fill="none" stroke={TINTA} strokeWidth={BORDE} />
+  </g>
+);
+
+/** Retículo → red de carreteras: calles grises que se cruzan, con un coche. */
+const Carreteras: FC<PropsDibujo> = ({ color }) => {
+  const d = "M-90 -26 H90 M-90 26 H58 Q84 26 84 0 V-26 M-42 -56 V56 M28 -56 V26";
+  return (
+    <g strokeLinejoin="round">
+      <path d={d} fill="none" stroke={TINTA} strokeWidth={22} />
+      <path d={d} fill="none" stroke="#8A8F99" strokeWidth={15} />
+      <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="8 7" />
+      <rect x={-12} y={-35} width={26} height={16} rx={5} fill={color} stroke={TINTA} strokeWidth={3} />
+      <rect x={-72} y={18} width={22} height={15} rx={5} fill={tono(color, -0.25)} stroke={TINTA} strokeWidth={3} />
+    </g>
+  );
+};
+
+/** Golgi → oficina de correos: edificio con un gran sobre en el cartel. */
+const Correos: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-54} y={-12} width={108} height={56} fill={tono(color, 0.6)} stroke={TINTA} strokeWidth={5} />
+    <rect x={-60} y={-36} width={120} height={26} rx={4} fill={color} stroke={TINTA} strokeWidth={5} />
+    <rect x={-17} y={-31} width={34} height={17} fill="#FFFFFF" stroke={TINTA} strokeWidth={2.5} />
+    <path d="M-17 -31 L0 -20 L17 -31" fill="none" stroke={TINTA} strokeWidth={2.5} />
+    <rect x={-12} y={14} width={24} height={30} fill={color} stroke={TINTA} strokeWidth={3} />
+    <rect x={-44} y={2} width={20} height={16} fill="#DDE9FF" stroke={TINTA} strokeWidth={2.5} />
+    <rect x={24} y={2} width={20} height={16} fill="#DDE9FF" stroke={TINTA} strokeWidth={2.5} />
+  </g>
+);
+
+/** Lisosomas → camión de la basura. */
+const Camion: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-29} y={-17} width={38} height={27} rx={4} fill={color} stroke={TINTA} strokeWidth={3.5} />
+    <path d="M-20 -10 V4 M-10 -10 V4 M0 -10 V4" stroke={tono(color, -0.3)} strokeWidth={2.5} />
+    <path d="M9 -10 H20 L28 0 V10 H9 Z" fill="#FFFFFF" stroke={TINTA} strokeWidth={3.5} />
+    {[-18, 18].map((x) => <circle key={x} cx={x} cy={12} r={6.5} fill={TINTA} />)}
+  </g>
+);
+
+export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
+  ayuntamiento: Ayuntamiento,
+  planos: Planos,
+  taller: Taller,
+  central: Central,
+  placasSolares: PlacasSolares,
+  deposito: Deposito,
+  muralla: Muralla,
+  murallaPiedra: MurallaPiedra,
+  calles: Calles,
+  carreteras: Carreteras,
+  correos: Correos,
+  camion: Camion,
+};

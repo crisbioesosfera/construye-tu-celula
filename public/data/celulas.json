@@ -1,0 +1,35 @@
+{
+  "celulas": [
+    {
+      "id": "animal",
+      "nombre": "Célula animal",
+      "enPlural": "las células animales",
+      "icono": "🐾",
+      "intro": "Construye una célula animal, como las de tu cuerpo."
+    },
+    {
+      "id": "vegetal",
+      "nombre": "Célula vegetal",
+      "enPlural": "las células vegetales",
+      "icono": "🌿",
+      "intro": "Construye una célula vegetal, como las de una hoja.",
+      "formaRigida": {
+        "forma": "poligonal",
+        "laDa": "pared"
+      },
+      "hinchadaPor": "vacuola"
+    },
+    {
+      "id": "bacteria",
+      "nombre": "Bacteria",
+      "enPlural": "las bacterias",
+      "icono": "🦠",
+      "intro": "Construye una bacteria: la célula más sencilla que puede vivir.",
+      "nota": "Ojo: está dibujada muchísimo más grande. Una bacteria suele ser unas 10 veces más pequeña que una célula animal.",
+      "formaRigida": {
+        "forma": "bacilo",
+        "laDa": "pared"
+      }
+    }
+  ]
+}

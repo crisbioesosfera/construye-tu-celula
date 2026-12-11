@@ -1,0 +1,262 @@
+{
+  "vistas": [
+    {
+      "id": "celula",
+      "nombre": "Célula",
+      "icono": "🔬"
+    },
+    {
+      "id": "ciudad",
+      "nombre": "Ciudad",
+      "icono": "🏙️",
+      "porCelula": {
+        "bacteria": {
+          "nombre": "Pueblo",
+          "icono": "🏘️"
+        }
+      }
+    },
+    {
+      "id": "fabrica",
+      "nombre": "Fábrica",
+      "icono": "🏭",
+      "porCelula": {
+        "bacteria": {
+          "nombre": "Taller",
+          "icono": "🛠️"
+        }
+      }
+    }
+  ],
+  "equivalencias": {
+    "membrana": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Muralla con puertas",
+        "dibujo": "muralla",
+        "color": "#D9A066",
+        "texto": "Rodea la ciudad y vigila qué entra y qué sale por sus puertas.",
+        "alPoner": "¡Ya hay ciudad! La muralla la rodea y sus puertas dejan pasar la comida.",
+        "linea": "almenas"
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Valla con control de accesos",
+        "dibujo": "valla",
+        "color": "#F08A5D",
+        "texto": "Rodea la fábrica y decide qué entra y qué sale.",
+        "alPoner": "¡Ya hay fábrica! La valla la rodea y deja pasar la materia prima.",
+        "linea": "postes"
+      }
+    },
+    "pared": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Muralla de piedra",
+        "dibujo": "murallaPiedra",
+        "color": "#9C8F7A",
+        "texto": "Un muro de piedra por fuera de la muralla: protege la ciudad y le da una forma fija.",
+        "alPoner": "Con la muralla de piedra, la ciudad queda protegida y con una forma fija.",
+        "linea": "ladrillos"
+      },
+      "fabrica": {
+        "articulo": "el",
+        "nombre": "Muro reforzado",
+        "dibujo": "muroReforzado",
+        "color": "#8A9099",
+        "texto": "Un muro duro por fuera de la valla: protege la fábrica y le da una forma fija.",
+        "alPoner": "Con el muro reforzado, la fábrica queda protegida y con una forma fija.",
+        "linea": "ladrillos"
+      }
+    },
+    "citoplasma": {
+      "ciudad": {
+        "articulo": "las",
+        "nombre": "Calles y plazas",
+        "dibujo": "calles",
+        "color": "#EDE3C8",
+        "texto": "Por donde se mueve todo, y donde están los edificios.",
+        "alPoner": "Ya hay calles y plazas: los edificios tienen dónde ponerse.",
+        "patron": "calles"
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Nave de trabajo",
+        "dibujo": "nave",
+        "color": "#E3E6EA",
+        "texto": "El gran espacio donde están las máquinas y por donde se mueve todo.",
+        "alPoner": "Ya hay nave: las máquinas tienen dónde ponerse.",
+        "patron": "baldosas"
+      }
+    },
+    "nucleo": {
+      "ciudad": {
+        "articulo": "el",
+        "nombre": "Ayuntamiento",
+        "dibujo": "ayuntamiento",
+        "color": "#7A5AF8",
+        "texto": "Guarda los planos de la ciudad, y desde allí se dirige todo.",
+        "alPoner": "Ya hay ayuntamiento: la ciudad tiene planos y alguien que la dirige."
+      },
+      "fabrica": {
+        "articulo": "el",
+        "nombre": "Despacho de dirección",
+        "dibujo": "despacho",
+        "color": "#7A5AF8",
+        "texto": "Guarda los manuales de instrucciones, y desde allí se dirige la fábrica.",
+        "alPoner": "Ya hay despacho de dirección: la fábrica tiene instrucciones y alguien que la dirige."
+      }
+    },
+    "adnLibre": {
+      "ciudad": {
+        "articulo": "los",
+        "nombre": "Planos en la plaza",
+        "dibujo": "planos",
+        "color": "#7A5AF8",
+        "texto": "Los planos del pueblo, tirados en la plaza porque no hay ayuntamiento.",
+        "alPoner": "Ya hay planos: el pueblo sabe qué hacer, aunque no tenga ayuntamiento."
+      },
+      "fabrica": {
+        "articulo": "los",
+        "nombre": "Manuales sobre la mesa",
+        "dibujo": "manuales",
+        "color": "#7A5AF8",
+        "texto": "Los manuales de instrucciones, encima de la mesa porque no hay despacho.",
+        "alPoner": "Ya hay manuales: el taller sabe qué hacer, aunque no tenga despacho."
+      }
+    },
+    "ribosomas": {
+      "ciudad": {
+        "articulo": "los",
+        "nombre": "Talleres",
+        "dibujo": "taller",
+        "color": "#2F5FC4",
+        "texto": "Sus obreros fabrican lo que dicen los planos.",
+        "alPoner": "Los talleres ya trabajan: mira las piezas azules que fabrican."
+      },
+      "fabrica": {
+        "articulo": "las",
+        "nombre": "Máquinas de montaje",
+        "dibujo": "montaje",
+        "color": "#2F5FC4",
+        "texto": "Montan piezas siguiendo los manuales de instrucciones.",
+        "alPoner": "Las máquinas de montaje ya trabajan: mira las piezas azules que montan."
+      }
+    },
+    "mitocondrias": {
+      "ciudad": {
+        "articulo": "las",
+        "nombre": "Centrales eléctricas",
+        "dibujo": "central",
+        "color": "#E8743B",
+        "texto": "Dan electricidad (energía) a toda la ciudad.",
+        "alPoner": "Ya hay central eléctrica: la ciudad tiene energía."
+      },
+      "fabrica": {
+        "articulo": "los",
+        "nombre": "Generadores",
+        "dibujo": "generador",
+        "color": "#E8743B",
+        "texto": "Dan energía a todas las máquinas.",
+        "alPoner": "Ya hay generador: las máquinas tienen energía."
+      }
+    },
+    "cloroplastos": {
+      "ciudad": {
+        "articulo": "las",
+        "nombre": "Placas solares",
+        "dibujo": "placasSolares",
+        "color": "#3FA34D",
+        "texto": "Con la luz del sol fabrican la comida de la ciudad.",
+        "alPoner": "Ya hay placas solares: la ciudad fabrica su propia comida con la luz."
+      },
+      "fabrica": {
+        "articulo": "los",
+        "nombre": "Paneles solares",
+        "dibujo": "panelesSolares",
+        "color": "#3FA34D",
+        "texto": "Con la luz del sol fabrican lo que la fábrica consume.",
+        "alPoner": "Ya hay paneles solares: la fábrica fabrica lo que consume con la luz."
+      }
+    },
+    "vacuola": {
+      "ciudad": {
+        "articulo": "el",
+        "nombre": "Depósito de agua",
+        "dibujo": "deposito",
+        "color": "#7FC4E8",
+        "texto": "Guarda agua y otras cosas. Lleno, mantiene la ciudad firme.",
+        "alPoner": "El depósito se llena de agua: la ciudad queda firme."
+      },
+      "fabrica": {
+        "articulo": "el",
+        "nombre": "Almacén",
+        "dibujo": "almacen",
+        "color": "#7FC4E8",
+        "texto": "Guarda agua y materiales. Lleno, mantiene la fábrica firme.",
+        "alPoner": "El almacén se llena: la fábrica queda firme."
+      }
+    },
+    "reticulo": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Red de carreteras",
+        "dibujo": "carreteras",
+        "color": "#E58CB4",
+        "texto": "Por sus carreteras viaja todo lo que fabrican los talleres.",
+        "alPoner": "Ya hay carreteras: lo que fabrican los talleres puede viajar por la ciudad."
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Cinta transportadora",
+        "dibujo": "cinta",
+        "color": "#E58CB4",
+        "texto": "Lleva las piezas de las máquinas de montaje a la zona de empaquetado.",
+        "alPoner": "Ya hay cinta transportadora: las piezas viajan por la fábrica."
+      }
+    },
+    "golgi": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Oficina de correos",
+        "dibujo": "correos",
+        "color": "#E0A526",
+        "texto": "Empaqueta lo que llega por las carreteras y lo envía a su destino.",
+        "alPoner": "Ya hay oficina de correos: mira los paquetes que salen de la ciudad."
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Zona de empaquetado y envíos",
+        "dibujo": "empaquetado",
+        "color": "#E0A526",
+        "texto": "Mete las piezas en cajas y las envía fuera de la fábrica.",
+        "alPoner": "Ya hay zona de empaquetado: mira las cajas que salen de la fábrica."
+      }
+    },
+    "lisosomas": {
+      "ciudad": {
+        "articulo": "los",
+        "nombre": "Camiones de basura",
+        "dibujo": "camion",
+        "color": "#C2455D",
+        "texto": "Recogen la basura y llevan lo que sirve al punto limpio.",
+        "alPoner": "Ya pasan los camiones de basura: la ciudad empieza a estar limpia."
+      },
+      "fabrica": {
+        "articulo": "los",
+        "nombre": "Equipos de reciclaje",
+        "dibujo": "reciclaje",
+        "color": "#C2455D",
+        "texto": "Deshacen los restos y las piezas viejas para reciclarlas.",
+        "alPoner": "Ya hay equipo de reciclaje: la fábrica empieza a estar limpia."
+      }
+    }
+  },
+  "parejas": {
+    "porRonda": 6,
+    "estrellasSiFallos": [
+      0,
+      2
+    ]
+  }
+}

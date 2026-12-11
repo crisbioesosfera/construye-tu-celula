@@ -1,0 +1,69 @@
+{
+  "errores": [
+    {
+      "organulo": "cloroplastos",
+      "celula": "animal",
+      "mensaje": "Las células animales no hacen la fotosíntesis. Su alimento llega desde fuera."
+    },
+    {
+      "organulo": "cloroplastos",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias no tienen cloroplastos. Algunas hacen la fotosíntesis, pero sin cloroplastos."
+    },
+    {
+      "organulo": "nucleo",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias no tienen núcleo: su ADN flota libre en el citoplasma."
+    },
+    {
+      "organulo": "pared",
+      "celula": "animal",
+      "mensaje": "Las células animales no tienen pared: por eso pueden cambiar de forma."
+    },
+    {
+      "organulo": "mitocondrias",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias son células sencillas, sin orgánulos con membrana."
+    },
+    {
+      "organulo": "vacuola",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias son células sencillas, sin orgánulos con membrana."
+    },
+    {
+      "organulo": "vacuola",
+      "celula": "animal",
+      "mensaje": "Las células animales no tienen una vacuola grande: solo tienen vacuolas pequeñas."
+    },
+    {
+      "organulo": "adnLibre",
+      "celula": "animal",
+      "mensaje": "En esta célula el ADN no va suelto: está guardado dentro del núcleo."
+    },
+    {
+      "organulo": "adnLibre",
+      "celula": "vegetal",
+      "mensaje": "En esta célula el ADN no va suelto: está guardado dentro del núcleo."
+    },
+    {
+      "organulo": "reticulo",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias son células sencillas, sin orgánulos rodeados de membrana: no tienen retículo. Sus proteínas se quedan en el citoplasma o atraviesan directamente la membrana."
+    },
+    {
+      "organulo": "golgi",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias son células sencillas, sin orgánulos rodeados de membrana: no tienen aparato de Golgi."
+    },
+    {
+      "organulo": "lisosomas",
+      "celula": "bacteria",
+      "mensaje": "Las bacterias son células sencillas, sin orgánulos rodeados de membrana: no tienen lisosomas."
+    },
+    {
+      "organulo": "lisosomas",
+      "celula": "vegetal",
+      "mensaje": "En las células vegetales, los residuos los digiere y los guarda sobre todo la vacuola: hace el trabajo de los lisosomas."
+    }
+  ]
+}

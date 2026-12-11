@@ -1,0 +1,208 @@
+// Partículas que hacen que la célula parezca viva. Cada orgánulo dice en su JSON
+// qué tipo de partículas produce («particulas»); aquí solo está cómo se dibuja cada tipo.
+import type { FC } from "react";
+import type { Organulo, TipoParticulas } from "../motor/tipos";
+import { tono } from "./dibujos/comun";
+import { CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
+
+const TINTA = "#14213D";
+const frac = (x: number) => x - Math.floor(x);
+/** Aparece y desaparece suavemente a lo largo del recorrido (p de 0 a 1). */
+const visibilidad = (p: number) => Math.sin(p * Math.PI);
+
+interface Props {
+  organelos: Organulo[];
+  /** Unidades activas de cada orgánulo. */
+  activas: Record<string, number>;
+  t: number;
+  tipos: TipoParticulas[];
+  /** Forma actual de la célula (para que los nutrientes crucen la membrana donde está). */
+  forma: OpcionesBorde;
+  arrugada: number;
+  /** Proteínas atascadas junto a cada orgánulo de «transporte» sin destino (crece poco a poco). */
+  atasco?: Record<string, number>;
+}
+
+interface PropsTipo { o: Organulo; n: number; t: number; arrugada: number }
+type Punto = { x: number; y: number };
+
+/** Sitios (ya balanceándose) de las unidades activas del orgánulo «id». */
+function sitiosActivos(organelos: Organulo[], activas: Record<string, number>, id: string | undefined, t: number, arrugada: number): Punto[] {
+  const d = id && organelos.find((o) => o.id === id);
+  if (!d || !d.posiciones) return [];
+  return Array.from({ length: Math.min(activas[d.id] ?? 0, d.posiciones.length) }, (_, u) => posicionPieza(d.posiciones![u], u, t, arrugada));
+}
+const masCercano = (p: Punto, sitios: Punto[]) =>
+  sitios.reduce((m, s) => (Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? s : m));
+
+/** Cadenita de tres bolitas (una proteína). */
+const Cadena = ({ x, y, giro, opacidad, escala = 1 }: { x: number; y: number; giro: number; opacidad: number; escala?: number }) => (
+  <g transform={`translate(${x} ${y}) rotate(${giro}) scale(${escala})`} opacity={opacidad}>
+    {[-12, 0, 12].map((dx) => (
+      <circle key={dx} cx={dx} r={6} fill="#5B8DEF" stroke={TINTA} strokeWidth={2.5} />
+    ))}
+  </g>
+);
+
+/** Proteínas que viajan de «desde» a «hasta» (con una pequeña curva), y entran al llegar. */
+function Viaje({ desde, hasta, p, curva }: { desde: Punto; hasta: Punto; p: number; curva: number }) {
+  const dx = hasta.x - desde.x, dy = hasta.y - desde.y;
+  const largo = Math.hypot(dx, dy) || 1;
+  const comba = Math.sin(p * Math.PI) * curva;
+  const x = desde.x + dx * p - (dy / largo) * comba, y = desde.y + dy * p + (dx / largo) * comba;
+  return <Cadena x={x} y={y} giro={(Math.atan2(dy, dx) * 180) / Math.PI} opacidad={Math.min(1, visibilidad(p) * 2)} escala={0.8} />;
+}
+
+/** Nutrientes (rombos verdes) que entran desde fuera atravesando la membrana. */
+function Nutrientes({ t, forma }: { t: number; forma: OpcionesBorde }) {
+  return (
+    <g>
+      {Array.from({ length: 7 }, (_, k) => {
+        const a = (k / 7) * Math.PI * 2 + 0.3;
+        const p = frac(t * 0.18 + k * 0.37);
+        const [x, y] = puntoEnAngulo(a, 1.12 - p * 0.4, forma);
+        return (
+          <rect
+            key={k}
+            x={-9} y={-9} width={18} height={18} rx={3}
+            transform={`translate(${x} ${y}) rotate(45)`}
+            fill="#1FA971" stroke={TINTA} strokeWidth={3}
+            opacity={visibilidad(p)}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+/**
+ * Proteínas: cadenitas de tres bolitas que salen de cada ribosoma activo. Si su destino
+ * («rutaHacia», p. ej. el retículo) está funcionando, viajan hasta él.
+ */
+function Proteinas({ o, n, t, arrugada, destinos }: PropsTipo & { destinos: Punto[] }) {
+  const sale = [];
+  for (let u = 0; u < n; u++) {
+    const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    if (destinos.length) {
+      const hasta = masCercano(base, destinos);
+      for (let j = 0; j < 2; j++)
+        sale.push(<Viaje key={`${u}-${j}`} desde={base} hasta={hasta} p={frac(t * 0.3 + u * 0.29 + j * 0.5)} curva={j ? 18 : -18} />);
+      continue;
+    }
+    for (let j = 0; j < 2; j++) {
+      const a = u * 2.1 + j * 3.3 + 0.5;
+      const p = frac(t * 0.35 + u * 0.29 + j * 0.5);
+      const d = (40 + p * 110) * (o.tamano ?? 1);
+      const x = base.x + Math.cos(a) * d, y = base.y + Math.sin(a) * d;
+      sale.push(<Cadena key={`${u}-${j}`} x={x} y={y} giro={(a * 180) / Math.PI + p * 90} opacidad={visibilidad(p)} />);
+    }
+  }
+  return <g>{sale}</g>;
+}
+
+/**
+ * Transporte (retículo): las proteínas recorren el orgánulo y viajan a su destino
+ * (el Golgi). Si no hay destino, se quedan atascadas y se amontonan a su lado.
+ */
+function Transporte({ o, n, t, arrugada, destinos, atasco }: PropsTipo & { destinos: Punto[]; atasco: number }) {
+  const cosas = [];
+  for (let u = 0; u < n; u++) {
+    const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    const ancho = 70 * (o.tamano ?? 1);
+    // Por dentro del retículo, de un extremo al otro.
+    const g = ((o.posiciones![u].giro ?? 0) * Math.PI) / 180;
+    for (let j = 0; j < 3; j++) {
+      const p = frac(t * 0.25 + j / 3);
+      const d = (p - 0.5) * 2 * ancho, lado = (j - 1) * 22 * (o.tamano ?? 1);
+      cosas.push(
+        <Cadena key={`r${u}-${j}`} x={base.x + Math.cos(g) * d - Math.sin(g) * lado} y={base.y + Math.sin(g) * d + Math.cos(g) * lado}
+          giro={(g * 180) / Math.PI} opacidad={visibilidad(p)} escala={0.7} />,
+      );
+    }
+    if (destinos.length) {
+      const hasta = masCercano(base, destinos);
+      for (let j = 0; j < 3; j++)
+        cosas.push(<Viaje key={`v${u}-${j}`} desde={base} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={(j - 1) * 20} />);
+    } else {
+      // Montón de proteínas atascadas: crece en espiral al lado del retículo y tiembla un poco.
+      for (let k = 0; k < Math.floor(atasco); k++) {
+        const a = k * 2.4 + 1, r = 18 + 7 * Math.sqrt(k);
+        cosas.push(
+          <Cadena key={`a${u}-${k}`} x={base.x + Math.cos(a) * r * 1.4 + Math.sin(t * 3 + k) * 1.5}
+            y={base.y + ancho * 0.75 + Math.sin(a) * r * 0.8} giro={k * 47 + Math.sin(t * 2 + k) * 6} opacidad={1} escala={0.75} />,
+        );
+      }
+    }
+  }
+  return <g>{cosas}</g>;
+}
+
+/** Envío (Golgi): vesículas que viajan hasta la membrana y se funden con ella para salir. */
+function Envio({ o, n, t, arrugada, forma }: PropsTipo & { forma: OpcionesBorde }) {
+  const vesiculas = [];
+  for (let u = 0; u < n; u++) {
+    const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    const haciaFuera = Math.atan2(base.y - CENTRO.y, base.x - CENTRO.x);
+    for (let j = 0; j < 2; j++) {
+      const p = frac(t * 0.22 + u * 0.37 + j * 0.5);
+      const a = haciaFuera + (j ? 0.35 : -0.35);
+      const [mx, my] = puntoEnAngulo(a, 0.93, { ...forma, arrugada });
+      const x = base.x + (mx - base.x) * p, y = base.y + (my - base.y) * p;
+      // Al llegar a la membrana se aplasta y desaparece (se funde con ella).
+      const funde = p > 0.85 ? (p - 0.85) / 0.15 : 0;
+      vesiculas.push(
+        <g key={`${u}-${j}`} transform={`translate(${x} ${y}) scale(${1 + funde * 0.5} ${1 - funde * 0.6})`} opacity={Math.min(1, p * 6) * (1 - funde)}>
+          <circle r={12} fill={tono(o.color, 0.55)} stroke={TINTA} strokeWidth={3} />
+          <circle r={4.5} fill="#5B8DEF" />
+        </g>,
+      );
+    }
+  }
+  return <g>{vesiculas}</g>;
+}
+
+/** Chispas alrededor de cada unidad activa: rayos (energía) o hexágonos (glucosa). */
+function Chispas({ o, n, t, arrugada, forma }: PropsTipo & { forma: "rayo" | "hexagono" }) {
+  const chispas = [];
+  const rayo = "M3 -16 L-7 2 L1 2 L-3 16 L8 -3 L0 -3 Z";
+  const hexagono = "M0 -13 L11 -6.5 L11 6.5 L0 13 L-11 6.5 L-11 -6.5 Z";
+  for (let u = 0; u < n; u++) {
+    const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    for (let j = 0; j < 2; j++) {
+      const p = frac(t * (forma === "rayo" ? 0.6 : 0.35) + u * 0.41 + j * 0.5);
+      const a = u * 1.3 + j * Math.PI + 0.8;
+      const d = (75 + p * (forma === "rayo" ? 35 : 60)) * (o.tamano ?? 1);
+      chispas.push(
+        <path
+          key={`${u}-${j}`}
+          d={forma === "rayo" ? rayo : hexagono}
+          transform={`translate(${base.x + Math.cos(a) * d} ${base.y + Math.sin(a) * d}) scale(${0.9 + 0.4 * visibilidad(p)})`}
+          fill={forma === "rayo" ? "#F5B82E" : "#FFE27A"}
+          stroke={TINTA} strokeWidth={2.5} strokeLinejoin="round"
+          opacity={visibilidad(p)}
+        />,
+      );
+    }
+  }
+  return <g>{chispas}</g>;
+}
+
+export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arrugada, atasco = {} }) => (
+  // Las de dentro se recortan con la forma de la célula para que no se salgan.
+  <g pointerEvents="none" clipPath={tipos.includes("nutrientes") ? undefined : "url(#interior)"}>
+    {organelos.map((o) => {
+      const n = activas[o.id] ?? 0;
+      if (!n || !o.particulas || !tipos.includes(o.particulas)) return null;
+      const props = { o, n, t, arrugada };
+      const destinos = () => sitiosActivos(organelos, activas, o.rutaHacia, t, arrugada);
+      switch (o.particulas) {
+        case "nutrientes": return <Nutrientes key={o.id} t={t} forma={forma} />;
+        case "proteinas": return <Proteinas key={o.id} {...props} destinos={destinos()} />;
+        case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} />;
+        case "envio": return <Envio key={o.id} {...props} forma={forma} />;
+        case "energia": return <Chispas key={o.id} {...props} forma="rayo" />;
+        case "glucosa": return <Chispas key={o.id} {...props} forma="hexagono" />;
+      }
+    })}
+  </g>
+);
