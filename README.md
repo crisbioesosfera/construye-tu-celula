@@ -1,4 +1,4 @@
-# Construye tu célula
+# CellUp: construye tu célula
 
 Juego web para 1º ESO: montar una célula poniendo y quitando orgánulos. Especificación completa en
 [especificaciones.md](especificaciones.md). **Estado: fases 1 y 2 (célula animal, vegetal y bacteria).**
