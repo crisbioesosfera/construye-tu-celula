@@ -28,6 +28,7 @@ import { BarrasEstado, Indicador } from "./componentes/PanelEstado";
 import { Pildoras } from "./componentes/Pildoras";
 import { SelectorCelula } from "./componentes/SelectorCelula";
 import { Tarjeta } from "./componentes/Tarjeta";
+import { ElegirJuego } from "./componentes/ElegirJuego";
 
 type TipoMensaje = "bien" | "error" | "aviso" | "info";
 interface Mensaje { texto: string; tipo: TipoMensaje; clave: number }
@@ -60,6 +61,8 @@ const nada = () => {};
 
 export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const t = datos.juego.textos;
+  /** Pantalla de elegir a qué jugar: sale al empezar y con el botón «Cambiar de juego». */
+  const [eligiendo, setEligiendo] = useState(true);
   // Nivel: el elegido, sin pasar del desbloqueado ni del último que hay en los datos.
   // Con «?nivel=2» en la dirección se abre (y desbloquea) directamente ese nivel, para clase.
   const [progreso, setProgreso] = useState<Progreso>(() => {
@@ -452,12 +455,20 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     return { id: String(n), icono: "⭐".repeat(n), nombre: rellenar(t.nivel, { n }) };
   });
 
+  const estrellasTotales = Object.values(progreso.estrellas).reduce((a, b) => a + b, 0);
   const modos = [
-    { id: "libre", icono: "🧱", nombre: t.modoLibre },
-    { id: "misiones", icono: "🎯", nombre: t.modoMisiones },
-    { id: "averiada", icono: "🔧", nombre: t.modoAveriada },
-    { id: "parejas", icono: "🧩", nombre: t.modoParejas },
+    { id: "libre", icono: "🧱", nombre: t.modoLibre, texto: t.modoLibreTexto },
+    {
+      id: "misiones", icono: "🎯", nombre: t.modoMisiones, texto: t.modoMisionesTexto,
+      extra: estrellasTotales ? rellenar(t.estrellasConseguidas, { n: estrellasTotales }) : undefined,
+    },
+    {
+      id: "averiada", icono: "🔧", nombre: t.modoAveriada, texto: t.modoAveriadaTexto,
+      extra: progreso.mejorRacha ? rellenar(t.mejorRacha, { n: progreso.mejorRacha }) : undefined,
+    },
+    { id: "parejas", icono: "🧩", nombre: t.modoParejas, texto: t.modoParejasTexto },
   ];
+  const modoActual = modos.find((m) => m.id === modo) ?? modos[0];
   const vistas = datos.vistas.vistas.map((v) => buscarVista(datos, v.id, estado.tipoCelula));
   const vistaActual = buscarVista(datos, vista, estado.tipoCelula);
   const segundaVista = datos.vistas.vistas[1] && buscarVista(datos, datos.vistas.vistas[1].id, estado.tipoCelula);
@@ -467,28 +478,40 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
   const celulaRevelada = buscarCelula(datos, estado.tipoCelula);
 
+  if (eligiendo)
+    return (
+      <ElegirJuego
+        cabecera={<h1 className="elegir-marca">{datos.juego.titulo}</h1>}
+        titulo={t.elegirJuegoTitulo}
+        opciones={modos}
+        ultimo={modo}
+        textoUltimo={t.ultimaVez}
+        alElegir={(m) => {
+          elegirModo(m);
+          setEligiendo(false);
+        }}
+        niveles={{ opciones: niveles, actual: String(nivel), etiqueta: t.elegirNivel, alElegir: elegirNivel }}
+      />
+    );
+
   return (
     <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
       <header className="cabecera">
         <h1>{datos.juego.titulo}</h1>
-        <Pildoras
-          opciones={modos}
-          actual={modo}
-          etiqueta={t.elegirModo}
-          bloqueado={!!estado.rota || !!revelacion}
-          alElegir={elegirModo}
-          variante="modos"
-        />
-        {niveles.length > 1 && (
-          <Pildoras
-            opciones={niveles}
-            actual={String(nivel)}
-            etiqueta={t.elegirNivel}
-            bloqueado={!!estado.rota || !!revelacion}
-            alElegir={elegirNivel}
-            variante="niveles"
-          />
-        )}
+        <button
+          className="cambiar-juego"
+          title={t.cambiarJuego}
+          aria-label={`${modoActual.nombre}. ${t.cambiarJuego}`}
+          disabled={!!estado.rota || !!revelacion}
+          onClick={() => {
+            setSeleccionado(null);
+            setEligiendo(true);
+          }}
+        >
+          <span aria-hidden>{modoActual.icono}</span> {modoActual.nombre}
+          {niveles.length > 1 && <span className="cambiar-nivel"> · {"⭐".repeat(nivel)}</span>}
+          <span className="cambiar-texto">{t.cambiarJuego}</span>
+        </button>
         {modo === "libre" && (
           <SelectorCelula datos={datos} actual={partida.actual} bloqueado={!!estado.rota} alElegir={elegirCelula} />
         )}

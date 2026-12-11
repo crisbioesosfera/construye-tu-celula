@@ -144,7 +144,15 @@
     "nivelNuevoAviso": "Ahora la célula también produce residuos, y las proteínas tienen que salir de ella. ¡A completarla otra vez!",
     "vamos": "¡Vamos!",
     "elegirNivel": "Elige el nivel",
-    "ahoraNo": "Ahora no"
+    "ahoraNo": "Ahora no",
+    "elegirJuegoTitulo": "¿A qué quieres jugar?",
+    "modoLibreTexto": "Monta células a tu ritmo y mira qué hace cada orgánulo.",
+    "modoMisionesTexto": "Cada célula tiene un problema. ¿Sabrás arreglarlo?",
+    "modoAveriadaTexto": "A esta célula le falta algo. Descubre qué es.",
+    "modoParejasTexto": "Une cada orgánulo con su edificio de la ciudad o su máquina de la fábrica.",
+    "cambiarJuego": "Cambiar de juego",
+    "ultimaVez": "La última vez",
+    "estrellasConseguidas": "{n} ★ conseguidas"
   },
   "suciedad": {
     "barra": "limpieza"
