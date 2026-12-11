@@ -1,5 +1,15 @@
 {
   "titulo": "CellUp: construye tu célula",
+  "portada": {
+    "titulo": [
+      "Cell",
+      "Up"
+    ],
+    "subtitulo": "construye tu célula",
+    "texto": "Pon orgánulos, mantén viva tu célula y descubre cómo funciona por dentro.",
+    "boton": "Empieza a construir",
+    "pie": "@bioesosfera · Biología 1º ESO"
+  },
   "celulaInicial": "animal",
   "nivelInicial": 1,
   "botonInfo": true,

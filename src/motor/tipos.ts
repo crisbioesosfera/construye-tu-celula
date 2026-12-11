@@ -130,6 +130,8 @@ export interface Barra {
 
 export interface AjustesJuego {
   titulo: string;
+  /** Pantalla de inicio. El título va en partes: la última se resalta (Cell + Up). */
+  portada?: { titulo: string[]; subtitulo: string; texto: string; boton: string; pie?: string };
   celulaInicial: string;
   nivelInicial: number;
   /** Si se ve el botón «i» con la ficha de cada orgánulo (se puede apagar, p. ej. en «célula averiada»). */

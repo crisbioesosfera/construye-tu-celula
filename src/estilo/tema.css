@@ -523,3 +523,67 @@ button { font: inherit; color: inherit; }
   .ficha-pareja svg { width: 40px; height: 40px; }
   .pildoras.vistas button { padding: 0.15rem 0.5rem; font-size: 0.8rem; }
 }
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem 1rem;
+}
+/* Una célula grande detrás del título: membrana con doble línea que se mueve despacio. */
+.portada::before {
+  content: "";
+  position: absolute;
+  width: min(78vw, 660px);
+  aspect-ratio: 1.18;
+  background: #dceefa;
+  border: 12px solid #f4a07a;
+  box-shadow: 0 0 0 3px var(--tinta), inset 0 0 0 3px var(--tinta);
+  border-radius: 52% 48% 46% 54% / 50% 55% 45% 50%;
+  animation: latir 9s ease-in-out infinite;
+}
+@keyframes latir {
+  0%, 100% { border-radius: 52% 48% 46% 54% / 50% 55% 45% 50%; }
+  50% { border-radius: 47% 53% 54% 46% / 55% 47% 53% 45%; }
+}
+.portada-fondo { position: absolute; inset: 0; pointer-events: none; }
+.portada-organulo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  animation: flotar 6s ease-in-out infinite;
+}
+@keyframes flotar {
+  0%, 100% { translate: 0 0; rotate: -6deg; }
+  50% { translate: 0 -14px; rotate: 6deg; }
+}
+.portada-centro { position: relative; text-align: center; max-width: 34rem; }
+.portada-titulo {
+  margin: 0;
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.portada-titulo .resalte { color: var(--verde); }
+.portada-subtitulo { margin: 0.3rem 0 0; font-size: clamp(1.3rem, 3.2vw, 2rem); font-weight: 700; }
+.portada-texto { margin: 1rem auto 1.8rem; font-size: 1.1rem; color: var(--tinta-suave); max-width: 26rem; }
+.portada-boton { font-size: 1.35rem; padding: 0.8rem 2rem; }
+.portada-pie { position: absolute; bottom: 0.8rem; margin: 0; font-size: 0.85rem; color: var(--tinta-suave); }
+@media (prefers-reduced-motion: reduce) { .portada-organulo, .portada::before { animation: none; } }
+/* Si no hay sitio a los lados, los orgánulos de los lados se esconden (no tapan la célula). */
+@media (max-width: 1000px) {
+  .portada-organulo:nth-child(3), .portada-organulo:nth-child(4) { display: none; }
+}
+@media (max-width: 640px) {
+  .portada::before { width: 96vw; aspect-ratio: 0.82; }
+  .portada-centro { padding: 0 2.2rem; }
+  .portada-texto { font-size: 1rem; }
+  .portada-boton { font-size: 1.15rem; padding: 0.7rem 1.4rem; }
+  .portada-organulo svg { width: 64px; height: 64px; }
+  .portada-organulo:nth-child(n + 7) { display: none; }
+}
