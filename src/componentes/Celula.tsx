@@ -2,7 +2,7 @@
 // no decide nada: solo avisa de toques y arrastres.
 import { useMemo, useRef, type FC } from "react";
 import { barrasVisibles, calcularBarras, estaArrugada, tieneFormaRigida } from "../motor/barras";
-import { buscarCelula, estaPuesto, situacionUnidad, unidadesActivas, version } from "../motor/reglas";
+import { buscarCelula, estaPuesto, segundosParaDeshacerse, situacionUnidad, unidadesActivas, version } from "../motor/reglas";
 import type { Datos, EstadoCelula, Organulo } from "../motor/tipos";
 import { aspecto, enOtrasVistas, equivalente, vistaReal } from "../motor/vistas";
 import { useReloj } from "../hooks/useReloj";
@@ -30,6 +30,8 @@ interface Props {
   alTocarCelula: () => void;
   /** Vista en la que se dibuja (célula, ciudad, fábrica…). */
   vista: string;
+  /** Si las unidades paradas se deshacen al rato (para animar sus últimos momentos). */
+  seDeshacen?: boolean;
   /** Si se está revelando: desde cuándo y desde qué vista (cada pieza se transforma en la de verdad). */
   revelacion?: { desde: number; de: string } | null;
 }
@@ -39,6 +41,8 @@ const PASO = 0.28;
 const TRANSFORMA = 0.7;
 /** Lo que dura la revelación entera con «piezas» piezas, en milisegundos. */
 export const duracionRevelacion = (piezas: number) => (PASO * Math.max(0, piezas - 1) + TRANSFORMA + 0.5) * 1000;
+/** Segundos que dura la animación de deshacerse (al final del parpadeo). */
+const DESHACERSE = 0.8;
 const entre01 = (x: number) => Math.max(0, Math.min(1, x));
 
 /** Granitos del citoplasma, siempre en el mismo sitio. */
@@ -217,7 +221,7 @@ function CelulaRota({ datos, estado, rota, ahora, forma, aspectoDe }: {
 }
 
 export const Celula: FC<Props> = ({
-  datos, estado, ritmo, recibiendo, sacando, sacudida, empezarArrastre, alTocarCelula, vista, revelacion,
+  datos, estado, ritmo, recibiendo, sacando, sacudida, empezarArrastre, alTocarCelula, vista, revelacion, seDeshacen = false,
 }) => {
   const { t, ahora } = useReloj(ritmo);
   const tipo = buscarCelula(datos, estado.tipoCelula);
@@ -350,8 +354,11 @@ export const Celula: FC<Props> = ({
             return unidadesEnOrden.map(({ o, u }, k) => {
               const situacion = situacionUnidad(datos, estado, o.id, u, ahora);
               const fuera = sacando === o.id && u === (estado.unidades[o.id] ?? 0) - 1;
-              const op = c.pieza(k);
-              const crece = c.vista === vistaReal(datos) && revelacion ? 0.6 + 0.4 * op : revelacion ? 1 + 0.25 * (1 - op) : 1;
+              // Últimos momentos de una unidad parada: se encoge y se desvanece antes de desaparecer.
+              const queda = seDeshacen && situacion === "parado" ? segundosParaDeshacerse(datos, estado, o.id, u, ahora) : null;
+              const fin = queda !== null && queda < DESHACERSE ? queda / DESHACERSE : 1;
+              const op = c.pieza(k) * fin;
+              const crece = (c.vista === vistaReal(datos) && revelacion ? 0.6 + 0.4 * op : revelacion ? 1 + 0.25 * (1 - op) : 1) * (0.3 + 0.7 * fin);
               return (
                 <Pieza key={`${c.vista}-${o.id}-${u}`} o={o} a={a(o)} indice={u} t={t} arrugada={arrugada}
                   clase={`pieza ${situacion} ${fuera ? "saliendo" : ""}`} opacidad={op} escala={crece}

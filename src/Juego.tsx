@@ -3,7 +3,7 @@
 // Hay tres modos: libre (montar sin objetivo), misiones y célula averiada.
 // Cada modo tiene su propia célula, así que cambiar de modo no estropea nada.
 import { useCallback, useEffect, useRef, useState, type FC } from "react";
-import { cambiarNivel, estadoInicial, mensajeRechazo, poner, quitar, reiniciar, type Nombrar } from "./motor/acciones";
+import { cambiarNivel, deshacerParadas, estadoInicial, mensajeRechazo, poner, quitar, reiniciar, type Nombrar } from "./motor/acciones";
 import { barrasVisibles, calcularBarras, calcularIndicador, calcularRitmo } from "./motor/barras";
 import { cargar, descubiertosDe, guardar, type Partida } from "./motor/guardado";
 import {
@@ -14,7 +14,7 @@ import {
   buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas,
 } from "./motor/reglas";
 import { aMinuscula, conArticulo, juntar, rellenar, unirLista, valoresDe } from "./motor/textos";
-import type { Datos, EstadoCelula, Mision } from "./motor/tipos";
+import type { Datos, EstadoCelula, Mision, Organulo } from "./motor/tipos";
 import { aspecto, buscarVista, enOtrasVistas, equivalente, esVistaReal, vistaReal } from "./motor/vistas";
 import { useArrastrar, type Origen } from "./hooks/useArrastrar";
 import { Bandeja, type MarcaBandeja } from "./componentes/Bandeja";
@@ -312,6 +312,37 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       suma + (cadenaCompleta(datos, estado, o.id) ? unidades(estado, o.id) - unidadesActivas(datos, estado, o.id, ahora) : 0),
     0,
   );
+  // Los orgánulos que llevan un rato parados se deshacen y desaparecen (en la célula
+  // averiada no: lo parado es la pista de lo que falta).
+  const seDeshacen = modo !== "averiada" && !revelacion;
+  /** Lo que ha desaparecido hace poco, para decirlo todo junto en un solo aviso. */
+  const desaparecidos = useRef<{ ids: string[]; cuando: number }>({ ids: [], cuando: 0 });
+  useEffect(() => {
+    if (!seDeshacen || estado.rota) return;
+    const falta = necesarioQueFalta(datos, estado);
+    const r = deshacerParadas(datos, estado, ahora);
+    if (!r.deshechos.length) return;
+    setEstado(r.estado);
+    // Aviso solo cuando un orgánulo desaparece del todo (no por cada unidad).
+    const nuevos = r.deshechos.filter((id) => !r.estado.unidades[id]);
+    if (!nuevos.length) return;
+    const antes = ahora - desaparecidos.current.cuando < 10_000 ? desaparecidos.current.ids : [];
+    desaparecidos.current = { ids: [...antes, ...nuevos], cuando: ahora };
+    const idos = desaparecidos.current.ids.map((id) => buscar(datos, id));
+    const decir = (o: Organulo) => {
+      const n = nombrar ? nombrar(o) : o;
+      return `${n.articulo} ${aMinuscula(n.nombre)}`;
+    };
+    const varios = idos.length > 1 || ["los", "las"].includes((nombrar ? nombrar(idos[0]) : idos[0]).articulo);
+    mostrar(
+      rellenar(varios ? t.seDeshacenVarios : t.seDeshaceUno, {
+        falta: falta ? decir(falta) : "",
+        lista: unirLista(idos.map(decir)),
+      }),
+      "aviso",
+    );
+  }, [ahora]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const paradosAntes = useRef(0);
   useEffect(() => {
     if (modo !== "averiada" && parados > 0 && paradosAntes.current === 0) {
@@ -614,6 +645,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           sacando={arrastre?.origen === "celula" ? arrastre.id : null}
           sacudida={sacudida}
           empezarArrastre={averiaActiva ? nada : empezar}
+          seDeshacen={seDeshacen}
           alTocarCelula={() => seleccionado && intentarPoner(seleccionado)}
         />
       </main>

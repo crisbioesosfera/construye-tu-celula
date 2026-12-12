@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { validarDatos } from "../datos/validar";
-import { estadoInicial, poner, quitar } from "./acciones";
+import { deshacerParadas, estadoInicial, poner, quitar } from "./acciones";
 import { barrasVisibles, calcularBarras, calcularIndicador, estaArrugada, tieneFormaRigida } from "./barras";
 import { comprobarColocacion, necesarioQueFalta, situacionUnidad, unidadesActivas } from "./reglas";
 import type { Datos, EstadoCelula } from "./tipos";
@@ -269,5 +269,46 @@ describe("nivel 2", () => {
     expect(comprobarColocacion(datos, vegetal, "lisosomas")).toMatchObject({ motivo: "celulaIncorrecta" });
     const bacteria = montar(["membrana", "citoplasma", "adnLibre", "ribosomas"], "bacteria", T0, nivel2("bacteria"));
     expect(comprobarColocacion(datos, bacteria, "reticulo")).toMatchObject({ motivo: "celulaIncorrecta" });
+  });
+});
+
+describe("orgánulos parados que se deshacen", () => {
+  const conTodo = () => montar(["membrana", "citoplasma", "nucleo", ...Array(5).fill("ribosomas"), ...Array(3).fill("mitocondrias")], "animal", T0);
+  const sinNucleo = () => quitar(datos, conTodo(), "nucleo", T0).estado;
+  const espera = datos.juego.paradas.segundosHastaDeshacerse!;
+
+  it("mientras parpadean siguen ahí; al rato se deshacen de una en una", () => {
+    let e = sinNucleo();
+    // Recién parada la primera, aún no se deshace nada.
+    expect(deshacerParadas(datos, e, T0 + 6000).deshechos).toEqual([]);
+    // Mucho después, todos los ribosomas y las mitocondrias se han deshecho.
+    for (let s = 1; s <= 60; s++) e = deshacerParadas(datos, e, T0 + s * 1000).estado;
+    expect(e.unidades.ribosomas).toBeUndefined();
+    expect(e.unidades.mitocondrias).toBeUndefined();
+    expect(e.unidades.citoplasma).toBe(1);
+  });
+
+  it("al deshacerse una unidad, las que funcionaban no se paran antes de tiempo", () => {
+    let e = sinNucleo();
+    let activasAntes = 5;
+    for (let s = 1; s <= 30; s++) {
+      const ahora = T0 + s * 1000;
+      const conParadas = unidadesActivas(datos, e, "ribosomas", ahora);
+      e = deshacerParadas(datos, e, ahora).estado;
+      // Deshacer solo quita unidades paradas: las activas son las mismas.
+      expect(unidadesActivas(datos, e, "ribosomas", ahora)).toBe(conParadas);
+      expect(conParadas).toBeLessThanOrEqual(activasAntes);
+      activasAntes = conParadas;
+    }
+  });
+
+  it("si vuelve el núcleo antes de tiempo, no se deshace nada más", () => {
+    let e = deshacerParadas(datos, sinNucleo(), T0 + (5 + espera) * 1000).estado;
+    const quedan = e.unidades.ribosomas;
+    const r = poner(datos, e, "nucleo", T0 + 12_000);
+    if (!r.ok) throw new Error(r.mensaje);
+    const luego = deshacerParadas(datos, r.estado, T0 + 120_000).estado;
+    expect(luego.unidades.ribosomas).toBe(quedan);
+    expect(unidadesActivas(datos, luego, "ribosomas", T0 + 120_000)).toBe(quedan);
   });
 });

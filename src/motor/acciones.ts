@@ -1,5 +1,5 @@
 // Poner y quitar orgánulos. Cada acción devuelve un estado NUEVO y el mensaje para el alumno.
-import { comprobarColocacion, dependientes, estaPuesto, unidades, unidadesActivas, version } from "./reglas";
+import { comprobarColocacion, dependientes, estaPuesto, unidades, unidadesActivas, unidadesQueSeDeshacen, version } from "./reglas";
 import { conArticulo, juntar, rellenar, unirLista, valoresDe } from "./textos";
 import type { Datos, EstadoCelula, Organulo, Rechazo, ResultadoPoner, ResultadoQuitar } from "./tipos";
 
@@ -146,6 +146,32 @@ export function quitar(datos: Datos, estado: EstadoCelula, id: string, ahora: nu
 }
 
 /** Tras la animación de célula rota: empezar de cero sin perder lo descubierto. */
+/**
+ * Quita las unidades que llevan un rato paradas (se deshacen). Devuelve la célula nueva y
+ * qué orgánulos han perdido alguna unidad.
+ */
+export function deshacerParadas(datos: Datos, estado: EstadoCelula, ahora: number) {
+  const r = unidadesQueSeDeshacen(datos, estado, ahora);
+  const ids = Object.keys(r);
+  if (!ids.length) return { estado, deshechos: [] as string[] };
+  const unidadesNuevas = { ...estado.unidades };
+  const colocadoEn = { ...estado.colocadoEn };
+  const ausenteDesde = { ...estado.ausenteDesde };
+  const deshechas = { ...estado.deshechas };
+  for (const id of ids) {
+    const quedan = (unidadesNuevas[id] ?? 0) - r[id].k;
+    const antes = deshechas[id]?.desde === r[id].desde ? deshechas[id].n : 0;
+    deshechas[id] = { n: antes + r[id].k, desde: r[id].desde };
+    if (quedan > 0) unidadesNuevas[id] = quedan;
+    else {
+      delete unidadesNuevas[id];
+      delete colocadoEn[id];
+      ausenteDesde[id] = ahora;
+    }
+  }
+  return { estado: { ...estado, unidades: unidadesNuevas, colocadoEn, ausenteDesde, deshechas }, deshechos: ids };
+}
+
 /** La misma célula en otro nivel: se quitan los orgánulos que aún no se han desbloqueado. */
 export function cambiarNivel(datos: Datos, estado: EstadoCelula, nivel: number): EstadoCelula {
   const vale = (id: string) => (datos.organelos.find((o) => o.id === id)?.nivel ?? 1) <= nivel;

@@ -75,26 +75,78 @@ export function cadenaCompleta(datos: Datos, estado: EstadoCelula, id: string, v
 }
 
 /**
+ * Parada en marcha porque falta algo de «funcionaCon»: desde cuándo falta y cuándo se
+ * para la primera unidad (si faltan varias cosas, manda la que para antes).
+ */
+function paradaEnMarcha(datos: Datos, estado: EstadoCelula, o: Organulo, ahora: number) {
+  const paso = datos.juego.paradas.segundosEntreUnidades;
+  // Desfase pequeño entre orgánulos distintos para que no se paren todos a la vez.
+  const desfase = (datos.organelos.findIndex((x) => x.id === o.id) % 3) * (paso / 3);
+  let mejor: { desde: number; primera: number; paso: number } | null = null;
+  for (const necesita of o.funcionaCon ?? []) {
+    if (necesita.unoDe.some((id) => estaPuesto(estado, id))) continue;
+    // Desde cuándo falta: lo más tarde entre que se puso este y que se quitó el último de los necesarios.
+    const quitado = Math.max(...necesita.unoDe.map((id) => estado.ausenteDesde[id] ?? estado.inicio));
+    const desde = Math.max(estado.colocadoEn[o.id] ?? ahora, quitado);
+    const primera = desde + (necesita.aguante + desfase) * 1000;
+    if (!mejor || primera < mejor.primera) mejor = { desde, primera, paso };
+  }
+  return mejor;
+}
+
+/** Cuántas unidades se han parado hasta «momento» (contando las que ya se deshicieron). */
+const paradasHasta = (p: { primera: number; paso: number }, momento: number) =>
+  momento < p.primera ? 0 : Math.floor((momento - p.primera) / 1000 / p.paso) + 1;
+
+/** Unidades ya deshechas en esta misma parada. */
+const deshechasEn = (estado: EstadoCelula, id: string, desde: number) => {
+  const d = estado.deshechas?.[id];
+  return d && d.desde === desde ? d.n : 0;
+};
+
+/**
  * Cuántas unidades siguen funcionando aunque falte algo de «funcionaCon».
  * Las unidades se van parando una a una, empezando por la última puesta.
  */
 function unidadesSinPararse(datos: Datos, estado: EstadoCelula, o: Organulo, ahora: number): number {
   const n = unidades(estado, o.id);
-  if (!o.funcionaCon?.length) return n;
-  const paso = datos.juego.paradas.segundosEntreUnidades;
-  // Desfase pequeño entre orgánulos distintos para que no se paren todos a la vez.
-  const desfase = (datos.organelos.indexOf(o) % 3) * (paso / 3);
-  let quedan = n;
-  for (const necesita of o.funcionaCon) {
-    if (necesita.unoDe.some((id) => estaPuesto(estado, id))) continue;
-    // Desde cuándo falta: lo más tarde entre que se puso este y que se quitó el último de los necesarios.
-    const quitado = Math.max(...necesita.unoDe.map((id) => estado.ausenteDesde[id] ?? estado.inicio));
-    const desde = Math.max(estado.colocadoEn[o.id] ?? ahora, quitado);
-    const segundos = (ahora - desde) / 1000 - necesita.aguante - desfase;
-    const paradas = segundos < 0 ? 0 : Math.min(n, Math.floor(segundos / paso) + 1);
-    quedan = Math.min(quedan, n - paradas);
+  const p = paradaEnMarcha(datos, estado, o, ahora);
+  if (!p) return n;
+  const paradas = paradasHasta(p, ahora) - deshechasEn(estado, o.id, p.desde);
+  return Math.max(0, Math.min(n, n - paradas));
+}
+
+/**
+ * Unidades paradas que ya llevan «segundosHastaDeshacerse» parpadeando y se deshacen.
+ * Devuelve cuántas de cada orgánulo (y desde qué parada, para apuntarlo en el estado).
+ */
+export function unidadesQueSeDeshacen(datos: Datos, estado: EstadoCelula, ahora: number) {
+  const espera = datos.juego.paradas.segundosHastaDeshacerse;
+  const r: Record<string, { k: number; desde: number }> = {};
+  if (espera === undefined || estado.rota) return r;
+  for (const o of datos.organelos) {
+    const n = unidades(estado, o.id);
+    const p = n ? paradaEnMarcha(datos, estado, o, ahora) : null;
+    if (!p) continue;
+    const k = Math.min(n, paradasHasta(p, ahora - espera * 1000) - deshechasEn(estado, o.id, p.desde));
+    if (k > 0) r[o.id] = { k, desde: p.desde };
   }
-  return quedan;
+  return r;
+}
+
+/**
+ * Segundos que le quedan a una unidad parada antes de deshacerse (null si no se va a deshacer).
+ * Sirve para animar los últimos momentos.
+ */
+export function segundosParaDeshacerse(datos: Datos, estado: EstadoCelula, id: string, indice: number, ahora: number) {
+  const espera = datos.juego.paradas.segundosHastaDeshacerse;
+  const o = buscar(datos, id);
+  const p = espera === undefined ? null : paradaEnMarcha(datos, estado, o, ahora);
+  if (!p || espera === undefined) return null;
+  // La unidad «indice» es la parada número (n - 1 - indice) de las que quedan.
+  const j = unidades(estado, id) - 1 - indice + deshechasEn(estado, id, p.desde);
+  const seDeshace = p.primera + (j * p.paso + espera) * 1000;
+  return Math.max(0, (seDeshace - ahora) / 1000);
 }
 
 /** Unidades de un orgánulo que funcionan ahora mismo (las que cuentan para las barras). */

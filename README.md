@@ -41,6 +41,8 @@ Campos de cada orgánulo que no aparecían en el ejemplo de la especificación:
 - `porQueAntes`: razón que se añade cuando este orgánulo es el requisito que falta.
 - `funcionaCon` + `siFalta`: el orgánulo necesita otro para seguir funcionando y se para unos segundos
   después de quitarlo (así funciona el «sin núcleo todo se va parando»).
+  Las unidades paradas parpadean en gris y, pasados `paradas.segundosHastaDeshacerse` (en `juego.json`),
+  se deshacen y desaparecen. En la célula averiada no, porque lo parado es la pista.
 - `capa` (`exterior`, `contorno`, `fondo` o `pieza`), `dibujo`, `color`, `tamano`, `posiciones`: cómo y dónde se dibuja.
 - `particulas` (`nutrientes`, `proteinas`, `transporte`, `envio`, `energia` o `glucosa`): animación que produce
   cuando está activo. `transporte` (retículo) lleva las proteínas a `rutaHacia` y, si ese orgánulo no

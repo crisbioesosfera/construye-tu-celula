@@ -72,7 +72,8 @@
     }
   },
   "paradas": {
-    "segundosEntreUnidades": 0.8
+    "segundosEntreUnidades": 0.8,
+    "segundosHastaDeshacerse": 6
   },
   "textos": {
     "faltaRequisito": "Primero necesitas {lista}",
@@ -152,7 +153,9 @@
     "modoParejasTexto": "Une cada orgánulo con su edificio de la ciudad o su máquina de la fábrica.",
     "cambiarJuego": "Cambiar de juego",
     "ultimaVez": "La última vez",
-    "estrellasConseguidas": "{n} ★ conseguidas"
+    "estrellasConseguidas": "{n} ★ conseguidas",
+    "seDeshaceUno": "Sin {falta}, {lista} se ha estropeado y ha desaparecido.",
+    "seDeshacenVarios": "Sin {falta}, {lista} se han estropeado y han desaparecido."
   },
   "suciedad": {
     "barra": "limpieza"

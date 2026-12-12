@@ -144,7 +144,11 @@ export interface AjustesJuego {
     debilPorDebajoDe: number;
     textos: Record<NivelIndicador, string>;
   };
-  paradas: { segundosEntreUnidades: number };
+  paradas: {
+    segundosEntreUnidades: number;
+    /** Segundos que una unidad parada sigue parpadeando antes de deshacerse y desaparecer (sin esto, no desaparece). */
+    segundosHastaDeshacerse?: number;
+  };
   /** Manchas de residuos que aparecen cuando esta barra está baja. */
   suciedad?: { barra: string };
   textos: Record<string, string>;
@@ -274,6 +278,11 @@ export interface EstadoCelula {
   inicio: number;
   /** Si la célula se ha roto, cuándo (y lo que tenía, para animar el desparrame). */
   rota: { desde: number; unidades: Record<string, number> } | null;
+  /**
+   * Unidades que se han deshecho por estar paradas: cuántas y desde qué parada (si el
+   * orgánulo que faltaba vuelve y se vuelve a quitar, la cuenta empieza de nuevo).
+   */
+  deshechas?: Record<string, { n: number; desde: number }>;
   /** Orgánulos que el alumno ha colocado alguna vez (para el futuro álbum). */
   descubiertos: string[];
 }
