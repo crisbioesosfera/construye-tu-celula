@@ -121,6 +121,11 @@ cambio para no tapar el mensaje anterior. En la bandeja no hay contadores: solo 
 
 ## Niveles
 
+Con `"nivelesAbiertos": true` en `juego.json` (como está ahora) todos los niveles se eligen desde
+el principio en «Nivel de orgánulos», sin candado ni tarjeta de desbloqueo. Con `false`, el nivel 2
+se desbloquea al completar la célula del nivel 1, como se explica abajo.
+
+
 Cada orgánulo dice en qué `nivel` aparece en la bandeja. El nivel 2 se desbloquea en el modo
 libre al completar la célula animal o la vegetal del nivel 1 y dejarla «viva y en forma».
 Además, mientras la célula del nivel esté completa y «viva y en forma», aparece un panel

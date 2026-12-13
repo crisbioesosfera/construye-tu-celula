@@ -143,6 +143,8 @@ export interface AjustesJuego {
   titulo: string;
   /** Nombre de cada nivel en el selector («1 (iniciales)», «2 (ampliados)»). */
   nombresNiveles?: Record<string, string>;
+  /** Si es true, todos los niveles se pueden elegir desde el principio (sin desbloquearlos). */
+  nivelesAbiertos?: boolean;
   /** Pantalla de inicio. El título va en partes: la última se resalta (Cell + Up). */
   portada?: { titulo: string[]; subtitulo: string; texto: string; boton: string; pie?: string };
   celulaInicial: string;

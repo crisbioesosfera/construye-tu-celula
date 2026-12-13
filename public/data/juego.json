@@ -201,5 +201,6 @@
   "nombresNiveles": {
     "1": "iniciales",
     "2": "ampliados"
-  }
+  },
+  "nivelesAbiertos": true
 }

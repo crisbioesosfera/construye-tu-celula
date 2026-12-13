@@ -74,7 +74,9 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     return pedido >= 1 ? { ...p, nivel: pedido, nivelMax: Math.max(p.nivelMax, pedido) } : p;
   });
   const ultimoNivel = Math.max(...datos.organelos.map((o) => o.nivel));
-  const nivel = Math.max(datos.juego.nivelInicial, Math.min(progreso.nivel, progreso.nivelMax, ultimoNivel));
+  // Con «nivelesAbiertos», todos los niveles se pueden elegir desde el principio (sin candado).
+  const nivelMax = datos.juego.nivelesAbiertos ? ultimoNivel : progreso.nivelMax;
+  const nivel = Math.max(datos.juego.nivelInicial, Math.min(progreso.nivel, nivelMax, ultimoNivel));
   const [partida, setPartida] = useState<Partida>(() => {
     const p = cargar(datos, Date.now());
     return { ...p, porTipo: Object.fromEntries(Object.entries(p.porTipo).map(([k, e]) => [k, cambiarNivel(datos, e, nivel)])) };
@@ -512,7 +514,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     modo === "libre" && real && !revelacion && !revelada && !estado.rota &&
     nuevosDelSiguiente.length > 0 && indicador === "bien" &&
     Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
-  const desbloquea = completaParaSubir && nivel === progreso.nivelMax;
+  const desbloquea = completaParaSubir && nivel === nivelMax;
   /** Pasa al nivel siguiente con la misma célula (los orgánulos puestos se quedan). */
   const subirNivel = () => {
     const n = nivel + 1;
@@ -531,7 +533,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     setProgreso((p) => ({ ...p, nivelMax: Math.max(p.nivelMax, nivel + 1) }));
     setNivelNuevo({ n: nivel + 1, nuevos: nuevosDelSiguiente.map((o) => o.id) });
   }, [desbloquea]); // eslint-disable-line react-hooks/exhaustive-deps
-  const niveles = Array.from({ length: Math.min(progreso.nivelMax, ultimoNivel) - datos.juego.nivelInicial + 1 }, (_, i) => {
+  const niveles = Array.from({ length: Math.min(nivelMax, ultimoNivel) - datos.juego.nivelInicial + 1 }, (_, i) => {
     const n = datos.juego.nivelInicial + i;
     return { id: String(n), icono: "⭐".repeat(n), nombre: rellenar(t.nivel, { n }) };
   });
@@ -540,7 +542,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const nivelesCabecera = Array.from({ length: ultimoNivel - datos.juego.nivelInicial + 1 }, (_, i) => datos.juego.nivelInicial + i)
     .filter((n) => n === datos.juego.nivelInicial || datos.organelos.some((o) => o.nivel === n && o.celulas.includes(estado.tipoCelula)))
     .map((n) => {
-      const bloqueada = n > progreso.nivelMax;
+      const bloqueada = n > nivelMax;
       const nombre = datos.juego.nombresNiveles?.[String(n)];
       return {
         id: String(n),
