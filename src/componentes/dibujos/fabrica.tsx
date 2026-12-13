@@ -134,15 +134,27 @@ const Nave: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
-/** Retículo → cinta transportadora larga, con cajas encima (y sitio para que se amontonen). */
+/** Color de las máquinas de montaje (como los ribosomas). */
+const MONTAJE = "#2F5FC4";
+
+/** Retículo → cinta transportadora larga, con cajas encima y máquinas de montaje detrás. */
 const Cinta: FC<PropsDibujo> = ({ color }) => (
   <g strokeLinejoin="round">
+    {/* Detrás, las máquinas de montaje (ribosomas pegados al retículo rugoso) trabajando sobre la cinta. */}
+    {[-82, 16, 66].map((x) => (
+      <g key={`m${x}`} strokeLinecap="round">
+        <path d={`M${x} 0 L${x + 4} -40 L${x + 24} -28`} fill="none" stroke={TINTA} strokeWidth={11} />
+        <path d={`M${x} 0 L${x + 4} -40 L${x + 24} -28`} fill="none" stroke={MONTAJE} strokeWidth={6} />
+        <circle cx={x + 4} cy={-40} r={5} fill={tono(MONTAJE, 0.5)} stroke={TINTA} strokeWidth={2.5} />
+        <path d={`M${x + 24} -28 L${x + 30} -20 M${x + 24} -28 L${x + 31} -31`} stroke={TINTA} strokeWidth={3} />
+      </g>
+    ))}
     {[-112, -38, 38, 112].map((x) => <rect key={x} x={x - 5} y={12} width={10} height={30} fill={TINTA} />)}
     <rect x={-136} y={-4} width={272} height={20} rx={10} fill="#5A6170" stroke={TINTA} strokeWidth={4} />
     {Array.from({ length: 10 }, (_, k) => -124 + k * 27.5).map((x) => (
       <circle key={x} cx={x} cy={6} r={5} fill="#B9BEC7" stroke={TINTA} strokeWidth={2} />
     ))}
-    {[[-100, color], [-44, tono(color, -0.2)], [100, color]].map(([x, c]) => (
+    {[[-118, color], [-20, tono(color, -0.2)], [118, color]].map(([x, c]) => (
       <rect key={x as number} x={(x as number) - 16} y={-34} width={32} height={30} rx={3} fill={c as string} stroke={TINTA} strokeWidth={3.5} />
     ))}
   </g>

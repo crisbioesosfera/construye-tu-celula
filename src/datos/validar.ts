@@ -40,6 +40,12 @@ export function validarDatos(datos: Datos): string[] {
       if (!existe(m.hay)) errores.push(`${donde}: «alQuitar.mensajeSi» habla de «${m.hay}», que no existe.`);
     for (const c of Object.keys(o.porCelula ?? {}))
       if (!o.celulas.includes(c)) errores.push(`${donde}: tiene «porCelula» para «${c}», pero no va en esa célula.`);
+    if (o.envuelve) {
+      if (!datos.organelos.some((x) => x.id === o.envuelve!.organulo))
+        errores.push(`${donde}: «envuelve» habla de «${o.envuelve.organulo}», que no existe.`);
+      if (!dibujosDisponibles.includes(o.envuelve.dibujo))
+        errores.push(`${donde}: «envuelve» usa el dibujo «${o.envuelve.dibujo}», que no existe.`);
+    }
     if (o.puertas) {
       if (!dibujosDisponibles.includes(o.puertas.dibujo)) errores.push(`${donde}: las puertas usan el dibujo «${o.puertas.dibujo}», que no existe.`);
       if (!((o.puertas.cuantas ?? 0) >= 1)) errores.push(`${donde}: «puertas.cuantas» tiene que ser 1 o más.`);

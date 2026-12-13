@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { AjustesVistas, Organulo, TipoCelula } from "../motor/tipos";
-import { medidasDibujo } from "./dibujos/nombres";
+import { ANILLO, medidasDibujo } from "./dibujos/nombres";
 import { BALANCEO, CENTRO, MEDIO_GROSOR_MEMBRANA, ARRUGADA, radioSeguro } from "./formaCelula";
 
 const leer = (f: string) => JSON.parse(readFileSync(new URL(`../../public/data/${f}`, import.meta.url), "utf8"));
@@ -15,7 +15,7 @@ const vistas: AjustesVistas = leer("vistas.json");
 /** Hueco mínimo que queremos ver entre pieza y pieza, o entre pieza y membrana. */
 const AIRE = 6;
 
-interface Elipse { nombre: string; id: string; x: number; y: number; rx: number; ry: number; giro: number }
+interface Elipse { nombre: string; id: string; x: number; y: number; rx: number; ry: number; giro: number; rodea?: string }
 
 /** Las piezas de una célula llena. En las vistas ciudad y fábrica, con su dibujo y sin girar. */
 function piezasDe(celula: string, vista?: string): Elipse[] {
@@ -26,6 +26,12 @@ function piezasDe(celula: string, vista?: string): Elipse[] {
       const e = vista ? vistas.equivalencias[o.id]?.[vista] : undefined;
       const m = medidasDibujo[e ? (e.porCelula?.[celula]?.dibujo ?? e.dibujo) : o.dibujo];
       const t = o.tamano ?? 1;
+      // En la vista célula, lo que envuelve a otra pieza (el retículo) es un círculo a su alrededor.
+      if (!vista && o.envuelve) {
+        const c = { ...organelos.find((x) => x.id === o.envuelve!.organulo)!, ...organelos.find((x) => x.id === o.envuelve!.organulo)!.porCelula?.[celula] } as Organulo;
+        const p = c.posiciones![0], r = ANILLO.exterior * (c.tamano ?? 1);
+        return [{ nombre: `${o.id} (alrededor de ${c.id})`, id: o.id, x: p.x, y: p.y, giro: 0, rx: r, ry: r, rodea: c.id }];
+      }
       return (o.posiciones ?? []).slice(0, o.maxUnidades).map((p, i) => ({
         nombre: `${o.id} nº${i + 1}`, id: o.id, x: p.x, y: p.y, giro: e ? 0 : p.giro ?? 0, rx: m.rx * t, ry: m.ry * t,
       }));
@@ -82,6 +88,7 @@ describe.each(casos)("posiciones en la célula %s", (_, c, vista) => {
     const solapes: string[] = [];
     piezas.forEach((a, i) =>
       piezas.slice(i + 1).forEach((b) => {
+        if (a.rodea === b.id || b.rodea === a.id) return; // el anillo rodea a esa pieza a propósito
         const choca = borde(a, m).some(([x, y]) => dentroDe(x, y, b, m)) || borde(b, m).some(([x, y]) => dentroDe(x, y, a, m));
         if (choca) solapes.push(`${a.nombre} con ${b.nombre}`);
       }),

@@ -3,6 +3,8 @@
 import type { FC } from "react";
 import type { Organulo, TipoParticulas } from "../motor/tipos";
 import { tono } from "./dibujos/comun";
+import { ANILLO } from "./dibujos/nombres";
+import { esAnillo } from "./envolver";
 import { angulosPuertas, CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
 
 const TINTA = "#14213D";
@@ -39,6 +41,12 @@ type Punto = { x: number; y: number };
 function sitiosActivos(organelos: Organulo[], activas: Record<string, number>, id: string | undefined, t: number, arrugada: number): Punto[] {
   const d = id && organelos.find((o) => o.id === id);
   if (!d || !d.posiciones) return [];
+  // Un anillo (retículo alrededor del núcleo): se llega a cualquier punto de él, no a su centro.
+  if (esAnillo(d) && (activas[d.id] ?? 0) > 0) {
+    const c = posicionPieza(d.posiciones[0], 0, t, arrugada);
+    const r = ANILLO.medio * (d.tamano ?? 1);
+    return Array.from({ length: 10 }, (_, k) => ({ x: c.x + Math.cos((k * Math.PI) / 5) * r, y: c.y + Math.sin((k * Math.PI) / 5) * r }));
+  }
   return Array.from({ length: Math.min(activas[d.id] ?? 0, d.posiciones.length) }, (_, u) => posicionPieza(d.posiciones![u], u, t, arrugada));
 }
 const masCercano = (p: Punto, sitios: Punto[]) =>
@@ -157,6 +165,7 @@ function Proteinas({ o, n, t, arrugada, destinos }: PropsTipo & { destinos: Punt
  */
 function Transporte({ o, n, t, arrugada, destinos, atasco, forma }: PropsTipo & { destinos: Punto[]; atasco: number; forma?: FormaPieza }) {
   const cosas = [];
+  if (esAnillo(o) && n > 0) return <TransporteAnillo o={o} t={t} arrugada={arrugada} destinos={destinos} atasco={atasco} />;
   for (let u = 0; u < n; u++) {
     const base = posicionPieza(o.posiciones![u], u, t, arrugada);
     const ancho = 70 * (o.tamano ?? 1);
@@ -187,6 +196,38 @@ function Transporte({ o, n, t, arrugada, destinos, atasco, forma }: PropsTipo & 
             y={base.y + Math.sin(g) * d + Math.cos(g) * alto} giro={(g * 180) / Math.PI + Math.sin(t * 2 + k) * 8} opacidad={1} escala={0.75} />,
         );
       }
+    }
+  }
+  return <g>{cosas}</g>;
+}
+
+/**
+ * Transporte en un anillo (retículo alrededor del núcleo): las proteínas dan la vuelta por dentro
+ * de los sacos y salen por la abertura hacia el destino; si no lo hay, se amontonan en la abertura.
+ */
+function TransporteAnillo({ o, t, arrugada, destinos, atasco }: { o: Organulo; t: number; arrugada: number; destinos: Punto[]; atasco: number }) {
+  const p = posicionPieza(o.posiciones![0], 0, t, arrugada);
+  const s = o.tamano ?? 1, r = ANILLO.medio * s;
+  const g = (p.giro * Math.PI) / 180, ab = (ANILLO.abertura * Math.PI) / 180;
+  const cosas = [];
+  for (let j = 0; j < 4; j++) {
+    const q = frac(t * 0.12 + j / 4);
+    // De un extremo del anillo hacia la abertura, por los dos lados.
+    const a = g + (j % 2 ? 1 : -1) * (Math.PI - (Math.PI - ab) * q);
+    cosas.push(<Cadena key={`r${j}`} x={p.x + Math.cos(a) * r} y={p.y + Math.sin(a) * r} giro={(a * 180) / Math.PI + 90} opacidad={visibilidad(q)} escala={0.7} />);
+  }
+  const salida = { x: p.x + Math.cos(g) * r, y: p.y + Math.sin(g) * r };
+  if (destinos.length) {
+    const hasta = masCercano(salida, destinos);
+    for (let j = 0; j < 3; j++)
+      cosas.push(<Viaje key={`v${j}`} desde={salida} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={(j - 1) * 14} />);
+  } else {
+    for (let k = 0; k < Math.floor(atasco); k++) {
+      const a = k * 2.4 + 1, rr = 10 + 6 * Math.sqrt(k);
+      cosas.push(
+        <Cadena key={`a${k}`} x={salida.x + Math.cos(g) * 18 + Math.cos(a) * rr + Math.sin(t * 3 + k) * 1.5}
+          y={salida.y + Math.sin(g) * 18 + Math.sin(a) * rr} giro={k * 47 + Math.sin(t * 2 + k) * 6} opacidad={1} escala={0.75} />,
+      );
     }
   }
   return <g>{cosas}</g>;

@@ -1,6 +1,13 @@
 // Catálogo de dibujos que se pueden usar en el campo «dibujo» de organelos.json,
 // con lo que ocupa cada uno a tamaño 1 (una elipse de semiejes rx, ry, contorno incluido,
 // sin girar). Va aparte de index.tsx para que el validador y las pruebas no carguen React.
+/**
+ * Dibujos en anillo, que rodean otra pieza (el retículo alrededor del núcleo), para un núcleo
+ * de radio 108 a escala 1: radio por donde van los sacos, radio exterior y media abertura (grados,
+ * centrada en el ángulo 0, que se gira hacia el destino).
+ */
+export const ANILLO = { medio: 128, exterior: 152, abertura: 42 };
+
 export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   membrana: { rx: 95, ry: 95 },
   citoplasma: { rx: 95, ry: 95 },
@@ -12,6 +19,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   vacuola: { rx: 188, ry: 128 },
   adn: { rx: 118, ry: 72 },
   reticulo: { rx: 96, ry: 48 },
+  reticuloNucleo: { rx: ANILLO.exterior, ry: ANILLO.exterior },
   transportador: { rx: 27, ry: 24 },
   golgi: { rx: 72, ry: 44 },
   lisosoma: { rx: 30, ry: 30 },
@@ -39,7 +47,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   valla: { rx: 95, ry: 95 },
   muroReforzado: { rx: 95, ry: 95 },
   nave: { rx: 95, ry: 95 },
-  cinta: { rx: 138, ry: 44 },
+  cinta: { rx: 138, ry: 48 },
   barrera: { rx: 30, ry: 18 },
   empaquetado: { rx: 64, ry: 46 },
   reciclaje: { rx: 27, ry: 29 },

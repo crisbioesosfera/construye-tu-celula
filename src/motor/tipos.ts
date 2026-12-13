@@ -111,6 +111,11 @@ export interface Organulo {
   nombrePlural?: string;
   /** Hacia dónde van sus partículas («proteinas» o «transporte»), si ese orgánulo está. */
   rutaHacia?: string;
+  /**
+   * En la vista célula, se dibuja alrededor de otro orgánulo (el retículo rodea el núcleo), con
+   * ese dibujo en anillo y la abertura hacia su «rutaHacia». En las otras vistas va en su sitio.
+   */
+  envuelve?: { organulo: string; dibujo: string };
 }
 
 export interface TipoCelula {

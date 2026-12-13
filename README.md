@@ -164,3 +164,11 @@ En la vista célula no hay tramo: allí viajan las vesículas. Los tramos están
 En el modo libre, después de elegir el modo sale «¿Con qué célula quieres jugar?». Dentro del juego
 solo quedan el nivel de orgánulos y la vista; para cambiar de célula, «Cambiar de juego».
 
+## Retículo alrededor del núcleo
+
+En la vista célula, un orgánulo con `"envuelve": {"organulo": "nucleo", "dibujo": "reticuloNucleo"}` se
+dibuja alrededor de ese orgánulo (si está puesto), con la abertura girada hacia su `rutaHacia` (el Golgi
+más cercano): las proteínas dan la vuelta por los sacos y salen por ahí. En ciudad y fábrica sigue en su
+propio sitio (`posiciones`). Las medidas del anillo están en `dibujos/nombres.ts` → `ANILLO`, y la prueba
+de posiciones lo trata como un círculo alrededor del núcleo.
+

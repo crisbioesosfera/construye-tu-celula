@@ -10,6 +10,7 @@ import type { Origen } from "../hooks/useArrastrar";
 import { dibujos, tono } from "./dibujos";
 import { medidasDibujo } from "./dibujos/nombres";
 import { conexiones } from "./dibujos/conexiones";
+import { envolver } from "./envolver";
 import {
   aleatorio, angulosPuertas, CENTRO, curvaSuave, puntoDelBorde, posicionPieza, puntosBorde, RADIOS, SEPARACION_PARED, VISTA, type OpcionesBorde,
 } from "./formaCelula";
@@ -330,6 +331,9 @@ export const Celula: FC<Props> = ({
   };
 
   // Todas las unidades, en orden de dibujo (para escalonar la revelación).
+  // En la vista célula, lo que envuelve a otra pieza (el retículo al núcleo) se coloca a su alrededor.
+  const enVista = (o: Organulo, vistaId: string) =>
+    (vistaId === vistaReal(datos) && envolver(o, organulosAhora, estado.unidades)) || o;
   const unidadesEnOrden = piezas.flatMap((o) => Array.from({ length: estado.unidades[o.id] ?? 0 }, (_, u) => ({ o, u })));
 
   return (
@@ -408,8 +412,9 @@ export const Celula: FC<Props> = ({
               const fin = queda !== null && queda < DESHACERSE ? queda / DESHACERSE : 1;
               const op = c.pieza(k) * fin;
               const crece = (c.vista === vistaReal(datos) && revelacion ? 0.6 + 0.4 * op : revelacion ? 1 + 0.25 * (1 - op) : 1) * (0.3 + 0.7 * fin);
+              const ov = enVista(o, c.vista);
               return (
-                <Pieza key={`${c.vista}-${o.id}-${u}`} o={o} a={a(o)} indice={u} t={t} arrugada={arrugada}
+                <Pieza key={`${c.vista}-${o.id}-${u}`} o={ov} a={ov === o ? a(o) : { ...a(o), dibujo: ov.dibujo }} indice={u} t={t} arrugada={arrugada}
                   clase={`pieza ${situacion} ${fuera ? "saliendo" : ""}`} opacidad={op} escala={crece}
                   alPulsar={(e) => empezarArrastre(e, o.id, "celula")} />
               );
@@ -422,7 +427,7 @@ export const Celula: FC<Props> = ({
               ))}
             </g>
           )}
-          <Particulas organelos={organulosAhora} activas={activas} t={t} tipos={["proteinas", "transporte", "envio", "energia", "glucosa"]}
+          <Particulas organelos={organulosAhora.map((o) => enVista(o, vista))} activas={activas} t={t} tipos={["proteinas", "transporte", "envio", "energia", "glucosa"]}
             forma={forma} arrugada={arrugada} atasco={acumulado.current.atasco}
             formaPieza={(o) => {
               const a = aspectoEn(vista)(o);

@@ -5,7 +5,7 @@ import type { FC } from "react";
 import { BORDE, TINTA, tono, type PropsDibujo } from "./comun";
 import { dibujosCiudad } from "./ciudad";
 import { dibujosFabrica } from "./fabrica";
-import { radiosDibujo } from "./nombres";
+import { ANILLO, radiosDibujo } from "./nombres";
 
 export { tono, type PropsDibujo };
 
@@ -179,6 +179,34 @@ const Reticulo: FC<PropsDibujo> = ({ color }) => {
   );
 };
 
+/**
+ * Retículo rugoso alrededor del núcleo: dos capas de sacos plegados cubiertos de ribosomas,
+ * con una abertura hacia el Golgi (a la derecha, ángulo 0).
+ */
+const ReticuloNucleo: FC<PropsDibujo> = ({ color }) => {
+  const grados = (a: number) => (a * Math.PI) / 180;
+  const { abertura } = ANILLO;
+  /** Saco curvo entre los ángulos a0 y a1, de grosor «g», con pliegues (radio que ondula). */
+  const saco = (r: number, a0: number, a1: number, g: number, pliegues: number) => {
+    const n = 60;
+    const angs = Array.from({ length: n + 1 }, (_, i) => grados(a0 + ((a1 - a0) * i) / n));
+    const radio = (a: number) => r + 4 * Math.sin(a * pliegues);
+    const fuera = angs.map((a) => `${(Math.cos(a) * (radio(a) + g)).toFixed(1)} ${(Math.sin(a) * (radio(a) + g)).toFixed(1)}`);
+    const dentro = [...angs].reverse().map((a) => `${(Math.cos(a) * (radio(a) - g)).toFixed(1)} ${(Math.sin(a) * (radio(a) - g)).toFixed(1)}`);
+    const bolitas = angs.filter((_, i) => i % 3 === 1).map((a) => [Math.cos(a) * (radio(a) + g + 4), Math.sin(a) * (radio(a) + g + 4)]);
+    return { d: `M${fuera.join(" L")} L${dentro.join(" L")} Z`, bolitas };
+  };
+  const rugoso = [saco(120, abertura, 360 - abertura, 6, 9), saco(135, abertura + 8, 360 - abertura - 8, 6, 11)];
+  return (
+    <g strokeLinejoin="round">
+      {rugoso.map((s, i) => <path key={`r${i}`} d={s.d} fill={tono(color, 0.35)} stroke={TINTA} strokeWidth={4.5} />)}
+      {rugoso.flatMap((s, i) =>
+        s.bolitas.map(([x, y], j) => <circle key={`${i}-${j}`} cx={x} cy={y} r={3.6} fill="#2F5FC4" stroke={TINTA} strokeWidth={1.5} />),
+      )}
+    </g>
+  );
+};
+
 /** Aparato de Golgi: pila de sacos curvados (como tortitas) y vesículas en los extremos. */
 const Golgi: FC<PropsDibujo> = ({ color }) => {
   const sacos = [[-24, 60], [-8, 55], [8, 50], [24, 44]];
@@ -234,6 +262,7 @@ const componentes: Record<string, FC<PropsDibujo>> = {
   vacuola: Vacuola,
   adn: Adn,
   reticulo: Reticulo,
+  reticuloNucleo: ReticuloNucleo,
   transportador: Transportador,
   golgi: Golgi,
   lisosoma: Lisosoma,

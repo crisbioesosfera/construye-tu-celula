@@ -264,7 +264,7 @@
         "ciudad": "Si fuera una ciudad: no tiene vías de tren ni centro de reparto.",
         "ilumina": "reticulo"
       },
-      "alExito": "Las proteínas que salen de la célula siguen siempre el mismo camino: los ribosomas las fabrican, el retículo endoplasmático las transporta, el aparato de Golgi las empaqueta en vesículas y las vesículas las sacan por la membrana."
+      "alExito": "Las proteínas que salen de la célula siguen siempre el mismo camino: los ribosomas las fabrican, el retículo endoplasmático rugoso las transporta, el aparato de Golgi las empaqueta en vesículas y las vesículas las sacan por la membrana."
     },
     {
       "id": "basurero",

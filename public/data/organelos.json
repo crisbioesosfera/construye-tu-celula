@@ -125,7 +125,7 @@
       "dibujo": "nucleo",
       "color": "#7A5AF8",
       "capa": "pieza",
-      "tamano": 0.9,
+      "tamano": 0.74,
       "posiciones": [
         {
           "x": 450,
@@ -137,11 +137,11 @@
       },
       "porCelula": {
         "vegetal": {
-          "tamano": 0.66,
+          "tamano": 0.58,
           "posiciones": [
             {
-              "x": 284,
-              "y": 337
+              "x": 360,
+              "y": 350
             }
           ]
         }
@@ -204,32 +204,32 @@
       "dibujo": "ribosoma",
       "color": "#2F5FC4",
       "capa": "pieza",
-      "tamano": 0.8,
+      "tamano": 0.72,
       "posiciones": [
         {
-          "x": 657,
-          "y": 534,
-          "giro": -21
+          "x": 417,
+          "y": 189,
+          "giro": -3
         },
         {
-          "x": 385,
-          "y": 531,
-          "giro": 33
+          "x": 242,
+          "y": 312,
+          "giro": -17
         },
         {
-          "x": 679,
-          "y": 382,
-          "giro": 13
+          "x": 662,
+          "y": 339,
+          "giro": -40
         },
         {
-          "x": 579,
-          "y": 471,
+          "x": 756,
+          "y": 460,
           "giro": -14
         },
         {
-          "x": 607,
-          "y": 297,
-          "giro": 17
+          "x": 551,
+          "y": 517,
+          "giro": 4
         }
       ],
       "funcionaCon": [
@@ -254,19 +254,19 @@
           "tamano": 0.58,
           "posiciones": [
             {
-              "x": 238,
-              "y": 452,
-              "giro": 38
+              "x": 509,
+              "y": 381,
+              "giro": -4
             },
             {
-              "x": 595,
-              "y": 283,
-              "giro": -35
+              "x": 218,
+              "y": 329,
+              "giro": -25
             },
             {
-              "x": 411,
-              "y": 313,
-              "giro": 16
+              "x": 470,
+              "y": 270,
+              "giro": 36
             }
           ]
         },
@@ -340,29 +340,29 @@
       "tamano": 0.8,
       "posiciones": [
         {
-          "x": 255,
-          "y": 274,
-          "giro": -32
+          "x": 334,
+          "y": 535,
+          "giro": 7
         },
         {
-          "x": 739,
-          "y": 275,
-          "giro": -3
+          "x": 228,
+          "y": 407,
+          "giro": -30
         },
         {
-          "x": 758,
-          "y": 457,
-          "giro": -21
-        },
-        {
-          "x": 265,
-          "y": 469,
-          "giro": 27
-        },
-        {
-          "x": 517,
-          "y": 570,
+          "x": 659,
+          "y": 534,
           "giro": 2
+        },
+        {
+          "x": 467,
+          "y": 563,
+          "giro": 21
+        },
+        {
+          "x": 662,
+          "y": 435,
+          "giro": -37
         }
       ],
       "funcionaCon": [
@@ -393,19 +393,19 @@
           "tamano": 0.62,
           "posiciones": [
             {
-              "x": 467,
-              "y": 457,
-              "giro": -3
+              "x": 500,
+              "y": 186,
+              "giro": 36
             },
             {
-              "x": 481,
-              "y": 371,
-              "giro": 28
+              "x": 720,
+              "y": 256,
+              "giro": 30
             },
             {
-              "x": 386,
-              "y": 402,
-              "giro": -39
+              "x": 293,
+              "y": 478,
+              "giro": 15
             }
           ]
         }
@@ -437,29 +437,29 @@
       "tamano": 0.72,
       "posiciones": [
         {
-          "x": 537,
-          "y": 551,
-          "giro": 12
-        },
-        {
-          "x": 396,
+          "x": 403,
           "y": 207,
-          "giro": -29
+          "giro": 4
         },
         {
-          "x": 684,
-          "y": 246,
-          "giro": 16
+          "x": 620,
+          "y": 213,
+          "giro": 4
         },
         {
-          "x": 567,
-          "y": 198,
-          "giro": 6
+          "x": 554,
+          "y": 299,
+          "giro": -18
         },
         {
-          "x": 493,
-          "y": 273,
-          "giro": 9
+          "x": 459,
+          "y": 459,
+          "giro": -17
+        },
+        {
+          "x": 536,
+          "y": 564,
+          "giro": -22
         }
       ],
       "funcionaCon": [
@@ -513,11 +513,11 @@
     },
     {
       "id": "reticulo",
-      "nombre": "Retículo endoplasmático",
+      "nombre": "Retículo endoplasmático rugoso",
       "articulo": "el",
-      "texto": "Red de canales que transporta las proteínas por la célula.",
-      "explicacion": "Es una red de tubos y sacos aplanados que sale del núcleo. Una parte está cubierta de ribosomas, y por eso se ve rugosa: las proteínas que fabrican entran en el retículo y viajan por dentro hasta el aparato de Golgi.",
-      "alPoner": "Ya tienes retículo: las proteínas de los ribosomas viajan por sus canales.",
+      "texto": "Sacos cubiertos de ribosomas que llevan las proteínas hasta el aparato de Golgi.",
+      "explicacion": "Es un conjunto de sacos aplanados unidos a la envoltura del núcleo y cubiertos de ribosomas: por eso se ve rugoso. Las proteínas que fabrican esos ribosomas entran en el retículo y viajan por dentro hasta el aparato de Golgi.",
+      "alPoner": "Ya tienes retículo rugoso: rodea el núcleo, y las proteínas de sus ribosomas viajan por dentro.",
       "porQueAntes": "por él viajan las proteínas que fabrican los ribosomas hasta el aparato de Golgi",
       "requisitos": [
         "nucleo",
@@ -553,13 +553,13 @@
       "particulas": "transporte",
       "rutaHacia": "golgi",
       "alQuitar": {
-        "mensaje": "Sin retículo, las proteínas no tienen por dónde viajar y el aparato de Golgi se queda sin trabajo."
+        "mensaje": "Sin retículo rugoso, las proteínas no tienen por dónde viajar y el aparato de Golgi se queda sin trabajo."
       },
       "posiciones": [
         {
-          "x": 524,
-          "y": 196,
-          "giro": -6
+          "x": 639,
+          "y": 228,
+          "giro": -36
         }
       ],
       "porCelula": {
@@ -567,14 +567,18 @@
           "tamano": 0.6,
           "posiciones": [
             {
-              "x": 345,
-              "y": 498,
-              "giro": 15
+              "x": 382,
+              "y": 532,
+              "giro": 38
             }
           ]
         }
       },
-      "siFalta": "Sin retículo, al aparato de Golgi no le llegan proteínas: se va parando."
+      "siFalta": "Sin retículo rugoso, al aparato de Golgi no le llegan proteínas: se va parando.",
+      "envuelve": {
+        "organulo": "nucleo",
+        "dibujo": "reticuloNucleo"
+      }
     },
     {
       "id": "golgi",
@@ -621,14 +625,14 @@
       },
       "posiciones": [
         {
-          "x": 210,
-          "y": 364,
-          "giro": 30
+          "x": 311,
+          "y": 230,
+          "giro": -5
         },
         {
-          "x": 347,
-          "y": 204,
-          "giro": 7
+          "x": 779,
+          "y": 377,
+          "giro": -6
         }
       ],
       "porCelula": {
@@ -640,9 +644,9 @@
           },
           "posiciones": [
             {
-              "x": 430,
-              "y": 561,
-              "giro": -21
+              "x": 238,
+              "y": 415,
+              "giro": 10
             }
           ]
         }
@@ -679,24 +683,24 @@
       },
       "posiciones": [
         {
-          "x": 805,
-          "y": 356,
-          "giro": -21
+          "x": 763,
+          "y": 284,
+          "giro": -29
+        },
+        {
+          "x": 526,
+          "y": 170,
+          "giro": 6
         },
         {
           "x": 302,
-          "y": 393,
-          "giro": -27
+          "y": 450,
+          "giro": 13
         },
         {
-          "x": 677,
-          "y": 218,
-          "giro": -10
-        },
-        {
-          "x": 597,
-          "y": 388,
-          "giro": -21
+          "x": 244,
+          "y": 489,
+          "giro": 1
         }
       ],
       "funcionaCon": [
