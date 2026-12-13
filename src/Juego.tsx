@@ -631,8 +631,8 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
 
   return (
     <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
-      <header className="cabecera">
-        <h1>{datos.juego.titulo}</h1>
+      <header className="barra-superior">
+        <h1 title={datos.juego.titulo}>{datos.juego.portada?.titulo.join("") ?? datos.juego.titulo}</h1>
         <button
           className="cambiar-juego"
           title={t.cambiarJuego}
@@ -660,6 +660,32 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             variante="niveles"
           />
         )}
+        <div className="barra-derecha">
+          {modo !== "parejas" && vistas.length > 1 && (
+            <Pildoras
+              opciones={vistas}
+              actual={vista}
+              etiqueta={t.elegirVista}
+              bloqueado={!!revelacion}
+              alElegir={elegirVista}
+              variante="vistas"
+            />
+          )}
+          <button
+            className="boton-redondo"
+            onClick={() => setProgreso((p) => ({ ...p, sonido: !p.sonido }))}
+            aria-pressed={!progreso.sonido}
+            aria-label={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
+            title={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
+          >
+            {progreso.sonido ? "🔊" : "🔇"}
+          </button>
+          {(modo === "libre" || modo === "misiones") && (
+            <button className="boton-redondo" onClick={empezarDeNuevo} aria-label={t.empezarDeNuevo} title={t.empezarDeNuevo}>
+              ↺
+            </button>
+          )}
+        </div>
       </header>
 
       <div className="mensajes" aria-live="polite">
@@ -669,33 +695,6 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             {mensaje.texto}
           </p>
         )}
-      </div>
-
-      <div className="acciones">
-        {modo !== "parejas" && vistas.length > 1 && (
-          <Pildoras
-            opciones={vistas}
-            actual={vista}
-            etiqueta={t.elegirVista}
-            bloqueado={!!revelacion}
-            alElegir={elegirVista}
-            variante="vistas"
-          />
-        )}
-        <div className="acciones-fila">
-          <button
-            className="boton-sonido"
-            onClick={() => setProgreso((p) => ({ ...p, sonido: !p.sonido }))}
-            aria-pressed={!progreso.sonido}
-            aria-label={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
-            title={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
-          >
-            {progreso.sonido ? "🔊" : "🔇"}
-          </button>
-        {(modo === "libre" || modo === "misiones") && (
-          <button className="boton-secundario" onClick={empezarDeNuevo}>{t.empezarDeNuevo}</button>
-        )}
-        </div>
       </div>
 
       {modo === "parejas" && (

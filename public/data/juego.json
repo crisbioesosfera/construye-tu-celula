@@ -203,7 +203,7 @@
     "barraPeligroVista": "¡Peligro! {Problema}. Añade más {organulos}.",
     "barraDebilVista": "Aún no está en forma: {problema}. Añade más {organulos}.",
     "nivelOrganulos": "Nivel de orgánulos",
-    "nivelOpcion": "{n} ({nombre})",
+    "nivelOpcion": "{n} · {nombre}",
     "nivelBloqueado": "Completa la célula del nivel {anterior} para desbloquearlo.",
     "sonidoQuitar": "Quitar el sonido",
     "sonidoPoner": "Poner el sonido",

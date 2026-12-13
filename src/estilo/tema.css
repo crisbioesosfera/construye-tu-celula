@@ -30,15 +30,44 @@ button { font: inherit; color: inherit; }
   grid-template-columns: minmax(240px, 16rem) minmax(0, 1fr) minmax(190px, 13rem);
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
-    "cabecera mensajes acciones"
-    "bandeja  celula   estado";
+    "barra   barra  barra"
+    "bandeja celula estado";
   gap: 0.8rem 1rem;
   padding: 0.8rem 1rem;
   height: 100vh;
 }
 .juego.arrastrando { cursor: grabbing; user-select: none; }
-.cabecera { grid-area: cabecera; display: flex; flex-direction: column; justify-content: center; }
-.cabecera h1 { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+/* Barra superior fina, de lado a lado: título, juego y célula, nivel… y a la derecha vista, sonido y reiniciar. */
+.barra-superior {
+  grid-area: barra;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--papel-oscuro);
+}
+.barra-superior h1 { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+.barra-superior .pildoras { margin-top: 0; flex-wrap: nowrap; }
+.barra-derecha { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.boton-redondo {
+  border: var(--borde);
+  border-radius: 999px;
+  background: var(--blanco);
+  font-size: 1.1rem;
+  font-weight: 800;
+  width: 2.3rem;
+  height: 2.3rem;
+  cursor: pointer;
+  flex: none;
+  box-shadow: 0 2px 0 var(--tinta);
+}
+.boton-redondo:active { transform: translateY(2px); box-shadow: none; }
+/* Las vistas, como un interruptor de tres posiciones. */
+.pildoras.vistas { gap: 0; }
+.pildoras.vistas button { border-radius: 0; margin-left: -2px; }
+.pildoras.vistas button:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.pildoras.vistas button:last-child { border-radius: 0 999px 999px 0; }
 .subtitulo { font-size: 0.95rem; color: var(--tinta-suave); }
 /* Píldoras (selector de célula, de modo…): botones tipo pestaña, con icono y nombre (no solo color). */
 .pildoras { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
@@ -54,8 +83,6 @@ button { font: inherit; color: inherit; }
 .pildoras button.elegida { background: var(--tinta); color: var(--blanco); }
 .pildoras button:disabled { opacity: 0.4; cursor: not-allowed; }
 .celula .exterior.apagado, .celula .exterior.parado { filter: grayscale(1); }
-.acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 0.4rem; }
-.acciones-fila { display: flex; align-items: center; gap: 0.5rem; }
 .zona-bandeja { grid-area: bandeja; overflow-y: auto; padding: 4px 8px 8px 4px; }
 .zona-celula { grid-area: celula; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .zona-estado { grid-area: estado; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -201,7 +228,18 @@ button { font: inherit; color: inherit; }
 }
 
 /* ---------- Mensajes ---------- */
-.mensajes { grid-area: mensajes; min-height: 3.6rem; display: flex; justify-content: center; align-items: center; }
+/* Los mensajes flotan sobre la parte de arriba de la célula (no ocupan fila propia). */
+.mensajes {
+  grid-area: celula;
+  align-self: start;
+  justify-self: center;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 0.5rem;
+}
+.mensaje { pointer-events: auto; }
 .mensaje {
   margin: 0;
   max-width: 46rem;
@@ -228,16 +266,6 @@ button { font: inherit; color: inherit; }
 }
 @keyframes latido-peligro { 50% { transform: scale(1.3); } }
 @media (prefers-reduced-motion: reduce) { .icono-peligro { animation: none; } }
-.boton-sonido {
-  border: var(--borde);
-  border-radius: 999px;
-  background: var(--blanco);
-  font-size: 1.1rem;
-  width: 2.6rem;
-  height: 2.6rem;
-  cursor: pointer;
-  flex: none;
-}
 @keyframes aparecer { from { transform: translateY(10px); opacity: 0; } }
 
 /* ---------- Estado ---------- */
@@ -449,9 +477,10 @@ button { font: inherit; color: inherit; }
 .juego.modo-parejas {
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas:
-    "cabecera mensajes acciones"
-    "parejas  parejas  parejas";
+    "barra   barra   barra"
+    "parejas parejas parejas";
 }
+.juego.modo-parejas .mensajes { grid-area: parejas; }
 .zona-parejas { grid-area: parejas; overflow-y: auto; min-height: 0; }
 .parejas { max-width: 56rem; margin: 0 auto; }
 .parejas-cabecera { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
@@ -497,18 +526,19 @@ button { font: inherit; color: inherit; }
    debajo, la bandeja como una fila de fichas y las barras en una sola fila. */
 @media (max-width: 900px) {
   .juego {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
     grid-template-areas:
-      "cabecera acciones"
-      "mensajes mensajes"
-      "celula   celula"
-      "bandeja  bandeja"
-      "estado   estado";
+      "barra"
+      "celula"
+      "bandeja"
+      "estado";
     gap: 0.6rem;
   }
-  .mensajes { min-height: 2.8rem; }
-  .mensaje { font-size: 1rem; }
+  .mensaje { font-size: 0.95rem; }
+  .barra-superior { gap: 0.35rem 0.6rem; }
+  .barra-superior h1 { font-size: 1.05rem; }
+  .barra-superior .pildoras { flex-wrap: wrap; }
   .zona-bandeja { overflow: visible; padding: 0 0 4px; }
 
   .bandeja { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0.5rem; }
@@ -549,11 +579,11 @@ button { font: inherit; color: inherit; }
   .panel-botones button { padding: 0.3rem 0.8rem; font-size: 0.9rem; }
   .panel-texto, .panel-pista { font-size: 0.85rem; line-height: 1.3; }
   .juego.modo-parejas {
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
     grid-template-areas:
-      "cabecera acciones"
-      "mensajes mensajes"
-      "parejas  parejas";
+      "barra"
+      "parejas";
   }
   .parejas-tablero { gap: 0.7rem; }
   .ficha-pareja { gap: 0.4rem; padding: 0.25rem 0.5rem 0.25rem 0.25rem; font-size: 0.85rem; min-height: 52px; }
@@ -683,8 +713,6 @@ button { font: inherit; color: inherit; }
   font-weight: 800;
 }
 .cambiar-juego {
-  align-self: flex-start;
-  margin-top: 0.4rem;
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -706,11 +734,10 @@ button { font: inherit; color: inherit; }
   font-weight: 600;
   font-size: 0.8rem;
 }
-@media (max-width: 900px) {
-  .cambiar-juego { flex-wrap: nowrap; white-space: nowrap; font-size: 0.85rem; }
-  .cambiar-texto { display: none; }
-  .cambiar-juego::after { content: "⇄"; margin-left: 0.2rem; }
-}
+/* En la barra superior, el botón de cambiar de juego va en una línea, con ⇄ (el texto queda en el «title»). */
+.cambiar-juego { flex-wrap: nowrap; white-space: nowrap; font-size: 0.85rem; }
+.cambiar-texto { display: none; }
+.cambiar-juego::after { content: "⇄"; margin-left: 0.2rem; }
 @media (max-width: 640px) {
   .tarjetas-juego { grid-template-columns: 1fr; width: 100%; max-width: 24rem; gap: 0.8rem; }
   .tarjeta-juego { flex-direction: row; flex-wrap: wrap; text-align: left; padding: 0.9rem 1rem; column-gap: 0.8rem; }
@@ -730,16 +757,9 @@ button { font: inherit; color: inherit; }
 @media (min-width: 901px) {
   .juego {
     grid-template-columns: minmax(200px, 13.5rem) minmax(0, 1fr) minmax(165px, 11.5rem);
-    /* La célula sube hasta debajo de los mensajes, al lado de la cabecera y de los botones. */
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "cabecera mensajes acciones"
-      "cabecera celula   acciones"
-      "bandeja  celula   estado";
     gap: 0.6rem 0.8rem;
     padding: 0.6rem 0.8rem;
   }
-  .cabecera h1 { font-size: 1.1rem; }
   .pildoras { gap: 0.25rem; margin-top: 0.3rem; }
   .pildoras button { font-size: 0.76rem; padding: 0.12rem 0.5rem; }
   .pildoras-rotulo { font-size: 0.76rem; }
@@ -755,10 +775,12 @@ button { font: inherit; color: inherit; }
   .barras { gap: 0.5rem; }
   .barra-titulo { font-size: 0.85rem; margin-bottom: 0.15rem; }
   .barra-fondo { height: 0.95rem; }
-  .mensajes { min-height: 2.6rem; }
   .mensaje { font-size: 0.98rem; padding: 0.4rem 1rem; }
-  .acciones { gap: 0.3rem; }
-  .acciones .boton-secundario { padding: 0.35rem 0.9rem; font-size: 0.85rem; }
-  .boton-sonido { width: 2.2rem; height: 2.2rem; font-size: 0.95rem; }
   .panel-modo { padding: 0.4rem 0.7rem; margin-bottom: 0.3rem; font-size: 0.92rem; }
+}
+/* Si no cabe en una línea, primero se quita el rótulo «Nivel de orgánulos» (sigue para lectores de pantalla). */
+@media (min-width: 901px) and (max-width: 1250px) {
+  .barra-superior .pildoras-rotulo { display: none; }
+  .barra-superior { gap: 0.4rem 0.6rem; }
+  .barra-superior h1 { font-size: 1.1rem; }
 }
