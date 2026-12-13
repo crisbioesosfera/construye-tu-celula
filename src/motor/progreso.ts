@@ -20,9 +20,11 @@ export interface Progreso {
   /** Nivel en el que se juega y el más alto desbloqueado. */
   nivel: number;
   nivelMax: number;
+  /** Pitidos de aviso activados. */
+  sonido: boolean;
 }
 
-export const progresoVacio = (): Progreso => ({ modo: "libre", vista: "celula", estrellas: {}, recientes: [], racha: 0, mejorRacha: 0, nivel: 1, nivelMax: 1 });
+export const progresoVacio = (): Progreso => ({ modo: "libre", vista: "celula", estrellas: {}, recientes: [], racha: 0, mejorRacha: 0, nivel: 1, nivelMax: 1, sonido: true });
 
 export function cargarProgreso(): Progreso {
   try {

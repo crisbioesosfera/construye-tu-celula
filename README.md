@@ -145,3 +145,10 @@ Sirve de reserva cuando Cloudflare está bloqueado en España (bloqueos de LaLig
 Para que funcione, en GitHub: Settings → Pages → Source: «GitHub Actions»
 (con el repositorio público, o con una cuenta de pago si es privado).
 
+## Avisos con sonido
+
+Los mensajes de aviso (algo va mal) y de peligro (algo se deshace, la célula se rompe, una barra
+casi vacía) llevan ⚠️ y suenan: dos pitidos suaves o tres que bajan. Los pitidos se generan en el
+navegador (`src/hooks/sonidos.ts`), sin archivos. El botón 🔊/🔇 junto a «Empezar de nuevo» los
+quita, y se recuerda.
+

@@ -55,6 +55,7 @@ button { font: inherit; color: inherit; }
 .pildoras button:disabled { opacity: 0.4; cursor: not-allowed; }
 .celula .exterior.apagado, .celula .exterior.parado { filter: grayscale(1); }
 .acciones { grid-area: acciones; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 0.4rem; }
+.acciones-fila { display: flex; align-items: center; gap: 0.5rem; }
 .zona-bandeja { grid-area: bandeja; overflow-y: auto; padding: 4px 8px 8px 4px; }
 .zona-celula { grid-area: celula; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .zona-estado { grid-area: estado; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -217,6 +218,26 @@ button { font: inherit; color: inherit; }
 .mensaje.bien { background: #ddf5ea; }
 .mensaje.error { background: #fde3e3; }
 .mensaje.aviso { background: #fff1cc; }
+.mensaje.peligro { background: #fde3e3; border-color: var(--rojo); }
+.icono-peligro {
+  display: inline-block;
+  margin-right: 0.45rem;
+  font-size: 1.35em;
+  vertical-align: -0.12em;
+  animation: latido-peligro 0.5s ease-in-out 3;
+}
+@keyframes latido-peligro { 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .icono-peligro { animation: none; } }
+.boton-sonido {
+  border: var(--borde);
+  border-radius: 999px;
+  background: var(--blanco);
+  font-size: 1.1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  cursor: pointer;
+  flex: none;
+}
 @keyframes aparecer { from { transform: translateY(10px); opacity: 0; } }
 
 /* ---------- Estado ---------- */

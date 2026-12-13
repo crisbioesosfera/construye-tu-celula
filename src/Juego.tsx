@@ -13,6 +13,7 @@ import { cargarProgreso, guardarProgreso, RECORDAR, type Modo, type Progreso } f
 import {
   buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas, version,
 } from "./motor/reglas";
+import { sonar, type Sonido } from "./hooks/sonidos";
 import { consejoBarras, mensajeConsejo, mensajeMaximo, pluralReal, type NombrarPlural } from "./motor/consejos";
 import { aMinuscula, conArticulo, juntar, rellenar, unirLista, valoresDe } from "./motor/textos";
 import type { Datos, EstadoCelula, Mision, Organulo } from "./motor/tipos";
@@ -31,7 +32,9 @@ import { SelectorCelula } from "./componentes/SelectorCelula";
 import { Tarjeta } from "./componentes/Tarjeta";
 import { ElegirJuego } from "./componentes/ElegirJuego";
 
-type TipoMensaje = "bien" | "error" | "aviso" | "info";
+type TipoMensaje = "bien" | "error" | "aviso" | "peligro" | "info";
+/** Mensajes que llevan el símbolo ⚠️ y suenan. */
+const ALARMA: Partial<Record<TipoMensaje, Sonido>> = { aviso: "aviso", peligro: "peligro" };
 interface Mensaje { texto: string; tipo: TipoMensaje; clave: number }
 
 /** Una misión en curso. */
@@ -125,6 +128,12 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const mostrar = useCallback((texto: string, tipo: TipoMensaje) => {
     if (texto) setMensaje({ texto, tipo, clave: Date.now() });
   }, []);
+
+  // Los avisos y peligros suenan (si no se ha quitado el sonido).
+  useEffect(() => {
+    const s = mensaje && ALARMA[mensaje.tipo];
+    if (s && progreso.sonido) sonar(s);
+  }, [mensaje?.clave]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const presentar = useCallback(
     (tipo: string) => {
@@ -350,7 +359,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         falta: falta ? decir(falta) : "",
         lista: unirLista(idos.map(decir)),
       }),
-      "aviso",
+      "peligro",
     );
   }, [ahora]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -367,7 +376,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     if (modo !== "libre" || revelacion || estado.rota || ahora - ultimoCambio.current < ESPERA_CONSEJO) return;
     const c = consejoBarras(datos, estado, valores, ahora);
     const clave = c ? `${c.barra}:${c.gravedad}` : null;
-    if (c && clave !== aconsejado.current) mostrar(mensajeConsejo(datos, c, real, plural), "aviso");
+    if (c && clave !== aconsejado.current) mostrar(mensajeConsejo(datos, c, real, plural), c.gravedad === "peligro" ? "peligro" : "aviso");
     aconsejado.current = clave;
   }, [ahora]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -415,7 +424,8 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const quitarUno = (id: string) => {
     const r = quitar(datos, estado, id, Date.now());
     setEstado(r.estado);
-    mostrar(r.mensaje, r.rompe ? "error" : "aviso");
+    // Quitar una de varias es solo información; quitar la última (o romper la célula) es un aviso.
+    mostrar(r.mensaje, r.rompe ? "peligro" : unidades(r.estado, id) > 0 ? "info" : "aviso");
     setSeleccionado(null);
   };
 
@@ -627,7 +637,10 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
 
       <div className="mensajes" aria-live="polite">
         {mensaje && (
-          <p key={mensaje.clave} className={`mensaje ${mensaje.tipo}`}>{mensaje.texto}</p>
+          <p key={mensaje.clave} className={`mensaje ${mensaje.tipo}`}>
+            {ALARMA[mensaje.tipo] && <span className="icono-peligro" aria-hidden>⚠️</span>}
+            {mensaje.texto}
+          </p>
         )}
       </div>
 
@@ -642,9 +655,20 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             variante="vistas"
           />
         )}
+        <div className="acciones-fila">
+          <button
+            className="boton-sonido"
+            onClick={() => setProgreso((p) => ({ ...p, sonido: !p.sonido }))}
+            aria-pressed={!progreso.sonido}
+            aria-label={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
+            title={progreso.sonido ? t.sonidoQuitar : t.sonidoPoner}
+          >
+            {progreso.sonido ? "🔊" : "🔇"}
+          </button>
         {(modo === "libre" || modo === "misiones") && (
           <button className="boton-secundario" onClick={empezarDeNuevo}>{t.empezarDeNuevo}</button>
         )}
+        </div>
       </div>
 
       {modo === "parejas" && (
