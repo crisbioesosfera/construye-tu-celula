@@ -4,13 +4,13 @@ import { useMemo, useRef, type FC } from "react";
 import { barrasVisibles, calcularBarras, estaArrugada, tieneFormaRigida } from "../motor/barras";
 import { buscarCelula, estaPuesto, segundosParaDeshacerse, situacionUnidad, unidadesActivas, version } from "../motor/reglas";
 import type { Datos, EstadoCelula, Organulo } from "../motor/tipos";
-import { aspecto, enOtrasVistas, equivalente, vistaReal } from "../motor/vistas";
+import { aspecto, enOtrasVistas, equivalente, puertasEn, vistaReal } from "../motor/vistas";
 import { useReloj } from "../hooks/useReloj";
 import type { Origen } from "../hooks/useArrastrar";
 import { dibujos, tono } from "./dibujos";
 import { medidasDibujo } from "./dibujos/nombres";
 import {
-  aleatorio, CENTRO, curvaSuave, posicionPieza, puntosBorde, RADIOS, SEPARACION_PARED, VISTA, type OpcionesBorde,
+  aleatorio, angulosPuertas, CENTRO, curvaSuave, puntoDelBorde, posicionPieza, puntosBorde, RADIOS, SEPARACION_PARED, VISTA, type OpcionesBorde,
 } from "./formaCelula";
 import { Particulas } from "./Particulas";
 
@@ -99,6 +99,30 @@ function Pieza({ o, a, indice, t, arrugada, clase, alPulsar, opacidad = 1, escal
       className={clase} onPointerDown={alPulsar} opacity={opacidad}>
       {a.titulo && <title>{a.titulo}</title>}
       <D color={a.color} />
+    </g>
+  );
+}
+
+/**
+ * Puertas fijas del borde (transportadores de membrana, aduanas, barreras). En la célula
+ * atraviesan la membrana; en la ciudad y la fábrica van de pie sobre la muralla o la valla.
+ */
+function PuertasBorde({ dibujo, color, nombre, cuantas, girar, t, forma, tamano = 1 }: {
+  dibujo: string; color: string; nombre: string; cuantas: number; girar: boolean; t: number; forma: OpcionesBorde; tamano?: number;
+}) {
+  const D = dibujos[dibujo]?.Dibujo;
+  if (!D) return null;
+  return (
+    <g className="puertas" pointerEvents="visiblePainted">
+      {angulosPuertas(cuantas).map((a, i) => {
+        const p = puntoDelBorde(a, t, forma);
+        return (
+          <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${girar ? p.haciaFuera + 180 : 0}) scale(${tamano})`}>
+            <title>{nombre}</title>
+            <D color={color} />
+          </g>
+        );
+      })}
     </g>
   );
 }
@@ -379,6 +403,13 @@ export const Celula: FC<Props> = ({
           {capas.map((c) => (
             <g key={`borde-${c.vista}`} opacity={c.opacidad}>
               <Trazo d={borde} color={aspectoEn(c.vista)(membrana).color} grosor={19} linea={aspectoEn(c.vista)(membrana).linea} />
+              {(() => {
+                const pu = puertasEn(datos, v(membrana), c.vista, estado.tipoCelula);
+                return pu && (
+                  <PuertasBorde dibujo={pu.dibujo} color={pu.color ?? aspectoEn(c.vista)(membrana).color} nombre={pu.nombre}
+                    cuantas={pu.cuantas} tamano={pu.tamano} girar={c.vista === vistaReal(datos)} t={t} forma={{ ...forma, arrugada }} />
+                );
+              })()}
             </g>
           ))}
         </g>

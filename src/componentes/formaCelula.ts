@@ -89,6 +89,25 @@ export function radioBorde(a: number, t: number, o: OpcionesBorde = {}): number 
 }
 
 /** Puntos del borde en el instante t. */
+/** Ángulos de las puertas del borde (transportadores), repartidas por igual. */
+export const angulosPuertas = (n: number) => Array.from({ length: n }, (_, i) => (i / n) * Math.PI * 2 + 0.35);
+
+/**
+ * Punto del borde en el ángulo «a» (con la ondulación de ese momento) y hacia dónde
+ * mira hacia fuera, en grados.
+ */
+export function puntoDelBorde(a: number, t: number, o: OpcionesBorde = {}) {
+  const punto = (b: number) => {
+    const r = radioBorde(b, t, o);
+    return [CENTRO.x + r * Math.cos(b), CENTRO.y + r * Math.sin(b)];
+  };
+  const [x, y] = punto(a);
+  const [x1, y1] = punto(a - 0.02), [x2, y2] = punto(a + 0.02);
+  // Normal hacia fuera: la tangente girada 90°.
+  const haciaFuera = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI - 90;
+  return { x, y, haciaFuera };
+}
+
 export function puntosBorde(t: number, o: OpcionesBorde = {}): Punto[] {
   const cuantos = o.cuantos ?? 64;
   return Array.from({ length: cuantos }, (_, i) => {

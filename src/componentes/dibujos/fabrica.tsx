@@ -170,6 +170,16 @@ const Reciclaje: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+/** Membrana → barrera de acceso: poste con brazo a rayas amarillas y negras. */
+const Barrera: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-26} y={-14} width={16} height={30} rx={3} fill={color} stroke={TINTA} strokeWidth={3.5} />
+    <rect x={-23} y={-9} width={10} height={7} fill="#DDE9FF" stroke={TINTA} strokeWidth={2} />
+    <rect x={-10} y={-2} width={38} height={8} fill="#F5B82E" stroke={TINTA} strokeWidth={2.5} />
+    {[-2, 10, 22].map((x) => <rect key={x} x={x} y={-2} width={5} height={8} fill={TINTA} />)}
+  </g>
+);
+
 export const dibujosFabrica: Record<string, FC<PropsDibujo>> = {
   despacho: Despacho,
   manuales: Manuales,
@@ -181,6 +191,7 @@ export const dibujosFabrica: Record<string, FC<PropsDibujo>> = {
   muroReforzado: MuroReforzado,
   nave: Nave,
   cinta: Cinta,
+  barrera: Barrera,
   empaquetado: Empaquetado,
   reciclaje: Reciclaje,
 };

@@ -12,6 +12,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   vacuola: { rx: 188, ry: 128 },
   adn: { rx: 118, ry: 72 },
   reticulo: { rx: 96, ry: 48 },
+  transportador: { rx: 27, ry: 24 },
   golgi: { rx: 72, ry: 44 },
   lisosoma: { rx: 30, ry: 30 },
   // Vista ciudad (ciudad.tsx). Estos no se giran dentro de la célula.
@@ -25,6 +26,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   murallaPiedra: { rx: 95, ry: 95 },
   calles: { rx: 95, ry: 95 },
   carreteras: { rx: 98, ry: 62 },
+  aduana: { rx: 33, ry: 26 },
   correos: { rx: 64, ry: 46 },
   camion: { rx: 32, ry: 22 },
   // Vista fábrica (fabrica.tsx).
@@ -38,6 +40,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   muroReforzado: { rx: 95, ry: 95 },
   nave: { rx: 95, ry: 95 },
   cinta: { rx: 96, ry: 44 },
+  barrera: { rx: 30, ry: 18 },
   empaquetado: { rx: 64, ry: 46 },
   reciclaje: { rx: 27, ry: 29 },
 };

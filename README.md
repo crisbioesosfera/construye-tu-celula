@@ -47,6 +47,9 @@ Campos de cada orgánulo que no aparecían en el ejemplo de la especificación:
 - `particulas` (`nutrientes`, `proteinas`, `transporte`, `envio`, `energia` o `glucosa`): animación que produce
   cuando está activo. `transporte` (retículo) lleva las proteínas a `rutaHacia` y, si ese orgánulo no
   está, se quedan atascadas y se amontonan; `envio` (Golgi) manda vesículas a la membrana.
+- `puertas` (`cuantas`, `dibujo`, `nombre`, `color`): puertas fijas en el borde, los transportadores de
+  membrana. Si las hay, los nutrientes solo entran por ellas y las moléculas pequeñas (oxígeno, dióxido
+  de carbono) cruzan por cualquier sitio. En `vistas.json` cada vista dice cómo son (aduanas, barreras).
 - `rutaHacia`: adónde viajan sus proteínas (los ribosomas → retículo; el retículo → Golgi).
 - `alQuitar.efecto: "celulaRota"`: la célula se rompe y la partida vuelve a empezar.
 - `alQuitar.mensajeSi`: mensaje especial si al quitarlo hay cierto orgánulo puesto (la «trampa»

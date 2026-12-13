@@ -1,7 +1,7 @@
 // Vistas ciudad y fábrica: cada parte de la célula tiene un «equivalente» en vistas.json.
 // El motor no sabe qué es un ayuntamiento: solo busca lo que dicen los datos.
 import { version } from "./reglas";
-import type { Articulo, Datos, Equivalente, Vista } from "./tipos";
+import type { Articulo, Datos, Equivalente, Organulo, Vista } from "./tipos";
 
 /** La vista «de verdad» (la célula) es la primera de vistas.json. */
 export const vistaReal = (datos: Datos) => datos.vistas.vistas[0].id;
@@ -15,6 +15,13 @@ export function buscarVista(datos: Datos, id: string, tipoCelula?: string): Vist
 }
 
 /** Equivalente de un orgánulo en una vista (null en la vista real o si no lo hay). */
+/** Las puertas del borde de un orgánulo (transportadores, aduanas, barreras…) en una vista. */
+export function puertasEn(datos: Datos, organulo: Organulo, vista: string, tipoCelula?: string) {
+  if (!organulo.puertas) return null;
+  const e = esVistaReal(datos, vista) ? null : equivalente(datos, organulo.id, vista, tipoCelula);
+  return { ...organulo.puertas, ...e?.puertas, cuantas: organulo.puertas.cuantas ?? 1 };
+}
+
 export function equivalente(datos: Datos, organulo: string, vista: string, tipoCelula?: string): Equivalente | null {
   const e = datos.vistas.equivalencias[organulo]?.[vista];
   if (!e) return null;

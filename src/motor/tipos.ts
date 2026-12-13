@@ -100,6 +100,11 @@ export interface Organulo {
    * (P. ej. en el nivel 2 los ribosomas solos ya no llenan la Producción: hace falta enviar.)
    */
   porNivel?: Record<string, Record<string, VarianteOrganulo>>;
+  /**
+   * Puertas fijas en el borde (transportadores de membrana): los nutrientes solo entran por
+   * ellas; las moléculas pequeñas cruzan por cualquier sitio.
+   */
+  puertas?: Puertas;
   /** Hacia dónde van sus partículas («proteinas» o «transporte»), si ese orgánulo está. */
   rutaHacia?: string;
 }
@@ -214,7 +219,18 @@ export interface AjustesMisiones {
 }
 
 /** Cómo se ve una parte de la célula en otra vista (ciudad, fábrica…). */
+export interface Puertas {
+  cuantas?: number;
+  dibujo: string;
+  color?: string;
+  /** Escala del dibujo (1 = normal). */
+  tamano?: number;
+  nombre: string;
+}
+
 export interface Equivalente {
+  /** Cómo son en esta vista las puertas del borde (aduanas, barreras…). */
+  puertas?: Puertas;
   articulo: Articulo;
   nombre: string;
   /** Dibujo del catálogo (componentes/dibujos). */

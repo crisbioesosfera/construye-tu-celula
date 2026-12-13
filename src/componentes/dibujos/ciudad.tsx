@@ -167,6 +167,18 @@ const Camion: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+/** Membrana → aduana: caseta con tejado y barrera a rayas. */
+const Aduana: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-22} y={-10} width={24} height={26} fill="#FFFFFF" stroke={TINTA} strokeWidth={3.5} />
+    <path d="M-27 -10 L-10 -24 L7 -10 Z" fill={color} stroke={TINTA} strokeWidth={3.5} />
+    <rect x={-17} y={-4} width={14} height={9} fill="#DDE9FF" stroke={TINTA} strokeWidth={2} />
+    <rect x={4} y={2} width={28} height={7} fill="#FFFFFF" stroke={TINTA} strokeWidth={2.5} />
+    {[9, 21].map((x) => <rect key={x} x={x} y={2} width={6} height={7} fill="#E5484D" />)}
+    <circle cx={4} cy={5.5} r={4} fill={TINTA} />
+  </g>
+);
+
 export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
   ayuntamiento: Ayuntamiento,
   planos: Planos,
@@ -178,6 +190,7 @@ export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
   murallaPiedra: MurallaPiedra,
   calles: Calles,
   carreteras: Carreteras,
+  aduana: Aduana,
   correos: Correos,
   camion: Camion,
 };

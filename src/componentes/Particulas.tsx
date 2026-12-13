@@ -3,7 +3,7 @@
 import type { FC } from "react";
 import type { Organulo, TipoParticulas } from "../motor/tipos";
 import { tono } from "./dibujos/comun";
-import { CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
+import { angulosPuertas, CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
 
 const TINTA = "#14213D";
 const frac = (x: number) => x - Math.floor(x);
@@ -53,22 +53,64 @@ function Viaje({ desde, hasta, p, curva }: { desde: Punto; hasta: Punto; p: numb
   return <Cadena x={x} y={y} giro={(Math.atan2(dy, dx) * 180) / Math.PI} opacidad={Math.min(1, visibilidad(p) * 2)} escala={0.8} />;
 }
 
-/** Nutrientes (rombos verdes) que entran desde fuera atravesando la membrana. */
-function Nutrientes({ t, forma }: { t: number; forma: OpcionesBorde }) {
+/** Rombo verde: un nutriente. */
+const Rombo = ({ x, y, opacidad }: { x: number; y: number; opacidad: number }) => (
+  <rect x={-9} y={-9} width={18} height={18} rx={3} transform={`translate(${x} ${y}) rotate(45)`}
+    fill="#1FA971" stroke={TINTA} strokeWidth={3} opacity={opacidad} />
+);
+
+/**
+ * Nutrientes (rombos verdes) que entran desde fuera. Si la membrana tiene puertas
+ * (transportadores), solo entran por ellas: se acercan, esperan un poco en la puerta y pasan.
+ */
+function Nutrientes({ t, forma, puertas }: { t: number; forma: OpcionesBorde; puertas: number }) {
+  if (!puertas)
+    return (
+      <g>
+        {Array.from({ length: 7 }, (_, k) => {
+          const a = (k / 7) * Math.PI * 2 + 0.3;
+          const p = frac(t * 0.18 + k * 0.37);
+          const [x, y] = puntoEnAngulo(a, 1.12 - p * 0.4, forma);
+          return <Rombo key={k} x={x} y={y} opacidad={visibilidad(p)} />;
+        })}
+      </g>
+    );
+  const angulos = angulosPuertas(puertas);
   return (
     <g>
-      {Array.from({ length: 7 }, (_, k) => {
-        const a = (k / 7) * Math.PI * 2 + 0.3;
-        const p = frac(t * 0.18 + k * 0.37);
-        const [x, y] = puntoEnAngulo(a, 1.12 - p * 0.4, forma);
+      {angulos.flatMap((a, i) =>
+        [0, 1].map((j) => {
+          const p = frac(t * 0.13 + i * 0.29 + j * 0.5);
+          // Fuera → puerta (0-0.4), cruzando despacio (0.4-0.6), dentro (0.6-1), algo desviado.
+          const escala = p < 0.4 ? 1.32 - (p / 0.4) * 0.32 : p < 0.6 ? 1 - ((p - 0.4) / 0.2) * 0.08 : 0.92 - ((p - 0.6) / 0.4) * 0.3;
+          const desvio = p < 0.6 ? 0 : ((p - 0.6) / 0.4) * (j ? 0.12 : -0.12);
+          const [x, y] = puntoEnAngulo(a + desvio, escala, forma);
+          return <Rombo key={`${i}-${j}`} x={x} y={y} opacidad={visibilidad(p)} />;
+        }),
+      )}
+    </g>
+  );
+}
+
+/**
+ * Difusión: moléculas pequeñas (oxígeno, dióxido de carbono) que cruzan la membrana por
+ * cualquier sitio, hacia dentro y hacia fuera.
+ */
+function Difusion({ t, forma }: { t: number; forma: OpcionesBorde }) {
+  return (
+    <g>
+      {Array.from({ length: 10 }, (_, k) => {
+        const a = (k / 10) * Math.PI * 2 + 0.05;
+        const p = frac(t * 0.16 + k * 0.43);
+        const entra = k % 2 === 0;
+        const escala = entra ? 1.22 - p * 0.42 : 0.8 + p * 0.42;
+        const [x, y] = puntoEnAngulo(a, escala, forma);
+        // Oxígeno: dos bolitas rojas. Dióxido de carbono: una gris entre dos rojas.
+        const bolas = k % 4 < 2 ? [[-5, "#E5484D"], [5, "#E5484D"]] : [[-9, "#E5484D"], [0, "#5A6170"], [9, "#E5484D"]];
         return (
-          <rect
-            key={k}
-            x={-9} y={-9} width={18} height={18} rx={3}
-            transform={`translate(${x} ${y}) rotate(45)`}
-            fill="#1FA971" stroke={TINTA} strokeWidth={3}
-            opacity={visibilidad(p)}
-          />
+          <g key={k} transform={`translate(${x} ${y}) rotate(${k * 37 + t * 20})`} opacity={visibilidad(p) * 0.9}>
+            {bolas.map(([dx, c]) => <circle key={dx as number} cx={dx as number} r={5} fill={c as string} stroke={TINTA} strokeWidth={1.8} />)}
+          </g>
         );
       })}
     </g>
@@ -196,7 +238,13 @@ export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arr
       const props = { o, n, t, arrugada };
       const destinos = () => sitiosActivos(organelos, activas, o.rutaHacia, t, arrugada);
       switch (o.particulas) {
-        case "nutrientes": return <Nutrientes key={o.id} t={t} forma={forma} />;
+        case "nutrientes":
+          return (
+            <g key={o.id}>
+              {o.puertas && <Difusion t={t} forma={{ ...forma, arrugada }} />}
+              <Nutrientes t={t} forma={{ ...forma, arrugada }} puertas={o.puertas?.cuantas ?? 0} />
+            </g>
+          );
         case "proteinas": return <Proteinas key={o.id} {...props} destinos={destinos()} />;
         case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} />;
         case "envio": return <Envio key={o.id} {...props} forma={forma} />;

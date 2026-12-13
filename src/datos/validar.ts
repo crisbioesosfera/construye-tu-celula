@@ -40,6 +40,11 @@ export function validarDatos(datos: Datos): string[] {
       if (!existe(m.hay)) errores.push(`${donde}: «alQuitar.mensajeSi» habla de «${m.hay}», que no existe.`);
     for (const c of Object.keys(o.porCelula ?? {}))
       if (!o.celulas.includes(c)) errores.push(`${donde}: tiene «porCelula» para «${c}», pero no va en esa célula.`);
+    if (o.puertas) {
+      if (!dibujosDisponibles.includes(o.puertas.dibujo)) errores.push(`${donde}: las puertas usan el dibujo «${o.puertas.dibujo}», que no existe.`);
+      if (!((o.puertas.cuantas ?? 0) >= 1)) errores.push(`${donde}: «puertas.cuantas» tiene que ser 1 o más.`);
+      if (!o.puertas.nombre) errores.push(`${donde}: a las puertas les falta «nombre».`);
+    }
     if (o.rutaHacia && !existe(o.rutaHacia)) errores.push(`${donde}: «rutaHacia» es «${o.rutaHacia}», que no existe.`);
     if (o.particulas === "transporte" && !o.rutaHacia) errores.push(`${donde}: las partículas «transporte» necesitan «rutaHacia».`);
     for (const [n, porCelula] of Object.entries(o.porNivel ?? {})) {
@@ -152,6 +157,10 @@ function validarVistas(datos: Datos, existe: (id: string) => boolean, celulas: S
       for (const campo of ["articulo", "nombre", "dibujo", "color", "texto"] as const)
         if (!e[campo]) errores.push(`${donde}: falta el campo «${campo}».`);
       if (e.dibujo && !dibujosDisponibles.includes(e.dibujo)) errores.push(`${donde}: no hay ningún dibujo llamado «${e.dibujo}».`);
+      if (e.puertas && !dibujosDisponibles.includes(e.puertas.dibujo))
+        errores.push(`${donde}: las puertas usan el dibujo «${e.puertas.dibujo}», que no existe.`);
+      if (datos.organelos.find((o) => o.id === organulo)?.puertas && !e.puertas)
+        errores.push(`${donde}: «${organulo}» tiene puertas; falta cómo son en esta vista («puertas»).`);
       if (e.linea && !LINEAS.includes(e.linea)) errores.push(`${donde}: la línea «${e.linea}» no existe (usa ${LINEAS.join(", ")}).`);
       if (e.patron && !PATRONES.includes(e.patron)) errores.push(`${donde}: el patrón «${e.patron}» no existe (usa ${PATRONES.join(", ")}).`);
     }

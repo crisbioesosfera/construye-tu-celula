@@ -208,6 +208,20 @@ const Lisosoma: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+/**
+ * Transportador de membrana: una proteína que atraviesa la membrana con un canal en medio.
+ * Dibujado tumbado: el eje x va de fuera (x < 0) a dentro (x > 0) de la célula.
+ */
+const Transportador: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    {[-1, 1].map((lado) => (
+      <rect key={lado} x={-24} y={lado < 0 ? -21 : 5} width={48} height={16} rx={8}
+        fill={color} stroke={TINTA} strokeWidth={3.5} />
+    ))}
+    <path d="M-24 0 H24" stroke={tono(color, 0.7)} strokeWidth={2} strokeDasharray="4 4" />
+  </g>
+);
+
 /** Componente de cada dibujo. Su radio está en nombres.ts (radiosDibujo). */
 const componentes: Record<string, FC<PropsDibujo>> = {
   membrana: Membrana,
@@ -220,6 +234,7 @@ const componentes: Record<string, FC<PropsDibujo>> = {
   vacuola: Vacuola,
   adn: Adn,
   reticulo: Reticulo,
+  transportador: Transportador,
   golgi: Golgi,
   lisosoma: Lisosoma,
   ...dibujosCiudad,

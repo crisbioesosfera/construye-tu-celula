@@ -32,21 +32,33 @@
     "membrana": {
       "ciudad": {
         "articulo": "la",
-        "nombre": "Muralla con puertas",
+        "nombre": "Muralla con aduanas",
         "dibujo": "muralla",
         "color": "#D9A066",
-        "texto": "Rodea la ciudad y vigila qué entra y qué sale por sus puertas.",
-        "alPoner": "¡Ya hay ciudad! La muralla la rodea y sus puertas dejan pasar la comida.",
-        "linea": "almenas"
+        "texto": "Rodea la ciudad. Algunas cosas solo pueden entrar pasando por sus aduanas.",
+        "alPoner": "¡Ya hay ciudad! La muralla la rodea, y la comida solo entra pasando por las aduanas.",
+        "linea": "almenas",
+        "puertas": {
+          "dibujo": "aduana",
+          "nombre": "Aduanas",
+          "color": "#E5484D",
+          "tamano": 1.5
+        }
       },
       "fabrica": {
         "articulo": "la",
-        "nombre": "Valla con control de accesos",
+        "nombre": "Valla con barreras de acceso",
         "dibujo": "valla",
         "color": "#F08A5D",
-        "texto": "Rodea la fábrica y decide qué entra y qué sale.",
-        "alPoner": "¡Ya hay fábrica! La valla la rodea y deja pasar la materia prima.",
-        "linea": "postes"
+        "texto": "Rodea la fábrica. La materia prima solo entra por sus barreras de acceso.",
+        "alPoner": "¡Ya hay fábrica! La valla la rodea, y la materia prima solo entra por las barreras.",
+        "linea": "postes",
+        "puertas": {
+          "dibujo": "barrera",
+          "nombre": "Barreras de acceso",
+          "color": "#2F6FDB",
+          "tamano": 1.5
+        }
       }
     },
     "pared": {

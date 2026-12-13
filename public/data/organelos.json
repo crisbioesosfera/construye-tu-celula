@@ -5,8 +5,8 @@
       "nombre": "Membrana",
       "articulo": "la",
       "texto": "Envuelve la célula y decide qué entra y qué sale.",
-      "explicacion": "También se llama membrana plasmática. Es una capa muy fina y flexible que rodea toda la célula. Deja entrar lo que la célula necesita, como el alimento y el oxígeno, y deja salir los residuos. Todas las células tienen membrana.",
-      "alPoner": "¡Ya hay célula! La membrana la envuelve y deja pasar el alimento hacia dentro.",
+      "explicacion": "También se llama membrana plasmática. Es una capa muy fina y flexible que rodea toda la célula y decide qué entra y qué sale. Las moléculas pequeñas, como el oxígeno y el dióxido de carbono, la atraviesan por cualquier sitio. Otras, como los nutrientes, solo pueden pasar por unas puertas especiales: los transportadores de membrana. Todas las células tienen membrana.",
+      "alPoner": "¡Ya hay célula! Mira la membrana: los nutrientes solo entran por los transportadores, y las moléculas pequeñas la cruzan por cualquier sitio.",
       "porQueAntes": "sin ella no hay nada que guarde el interior de la célula",
       "requisitos": [],
       "celulas": [
@@ -40,8 +40,14 @@
             "alimento": 100,
             "energia": 100
           },
-          "alPoner": "¡Ya hay bacteria! En las bacterias la membrana también se encarga de sacar energía del alimento."
+          "alPoner": "¡Ya hay bacteria! Los nutrientes entran por los transportadores de la membrana, que en las bacterias también se encarga de sacar energía del alimento."
         }
+      },
+      "puertas": {
+        "cuantas": 6,
+        "dibujo": "transportador",
+        "nombre": "Transportadores de membrana",
+        "color": "#8E6CCF"
       }
     },
     {
