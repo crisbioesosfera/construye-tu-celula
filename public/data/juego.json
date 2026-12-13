@@ -155,7 +155,12 @@
     "ultimaVez": "La última vez",
     "estrellasConseguidas": "{n} ★ conseguidas",
     "seDeshaceUno": "Sin {falta}, {lista} se ha estropeado y ha desaparecido.",
-    "seDeshacenVarios": "Sin {falta}, {lista} se han estropeado y han desaparecido."
+    "seDeshacenVarios": "Sin {falta}, {lista} se han estropeado y han desaparecido.",
+    "subirNivelTitulo": "¡Célula del nivel {n} completa!",
+    "subirNivelTexto": "Sigue construyéndola en el nivel {siguiente}: tiene más orgánulos ({lista}).",
+    "subirNivel": "Pasar al nivel {n}",
+    "nivelSubido": "¡Nivel {n}! Tu célula sigue aquí. Busca en la bandeja los orgánulos marcados como «Nuevo» y sigue construyéndola.",
+    "nuevo": "Nuevo"
   },
   "suciedad": {
     "barra": "limpieza"

@@ -76,6 +76,7 @@ button { font: inherit; color: inherit; }
 .pieza-bandeja svg { width: 42px; height: 42px; }
 .fila-bandeja { display: flex; gap: 0.5rem; align-items: stretch; }
 .pieza-bandeja {
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
@@ -339,6 +340,20 @@ button { font: inherit; color: inherit; }
 
 /* Célula averiada: la bandeja solo se toca (sin arrastrar). */
 .bandeja.adivinar .pieza-bandeja { cursor: pointer; touch-action: manipulation; }
+.pieza-bandeja.nuevo { background: #fff6d6; }
+.etiqueta-nuevo {
+  position: absolute;
+  top: -0.55rem;
+  right: 0.5rem;
+  background: var(--sol);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+.panel-modo.subir-nivel { background: #fff6d6; }
 .pieza-bandeja.acierto { background: #ddf5ea; }
 .pieza-bandeja.fallo { background: #fde3e3; color: var(--tinta-suave); }
 .pieza-bandeja.fallo svg { opacity: 0.45; }

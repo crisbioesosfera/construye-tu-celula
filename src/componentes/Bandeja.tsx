@@ -25,12 +25,14 @@ interface Props {
   iluminado?: string | null;
   /** Al adivinar: los que ya se han acertado o fallado. */
   marcas?: Record<string, MarcaBandeja>;
+  /** Orgánulos recién desbloqueados (llevan la etiqueta «Nuevo» hasta que se ponen). */
+  nuevos?: string[];
   /** Vista: en la ciudad, cada orgánulo sale como su edificio. */
   vista: string;
 }
 
 export const Bandeja: FC<Props> = ({
-  datos, estado, seleccionado, empezarArrastre, alTocar, alQuitar, alInfo, modo = "construir", iluminado, marcas = {}, vista,
+  datos, estado, seleccionado, empezarArrastre, alTocar, alQuitar, alInfo, modo = "construir", iluminado, marcas = {}, vista, nuevos = [],
 }) => {
   const adivinar = modo === "adivinar";
   return (
@@ -51,6 +53,7 @@ export const Bandeja: FC<Props> = ({
           !adivinar && n > 0 && "puesto",
           iluminado === o.id && "iluminado",
           marca,
+          nuevos.includes(o.id) && "nuevo",
         ];
         return (
           <li key={o.id} className="fila-bandeja">
@@ -89,6 +92,7 @@ export const Bandeja: FC<Props> = ({
                 {marca && <span className="marca" aria-hidden>{marca === "acierto" ? "✓" : "✗"}</span>}
               </span>
               <span className="nombre">{a.nombre}</span>
+              {nuevos.includes(o.id) && <span className="etiqueta-nuevo">{datos.juego.textos.nuevo}</span>}
             </button>
             {n > 0 && !adivinar && (
               <button className="quitar" onClick={() => alQuitar(o.id)} aria-label={`Quitar ${conArticulo(o)}`} title="Quitar">

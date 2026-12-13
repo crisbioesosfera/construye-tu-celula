@@ -471,10 +471,23 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   // Desbloqueo: en el modo libre, con la célula del nivel completa y funcionando bien
   // (si viene de la ciudad o la fábrica, después de revelarla).
   const nuevosDelSiguiente = datos.organelos.filter((o) => o.nivel === nivel + 1 && o.celulas.includes(estado.tipoCelula));
-  const desbloquea =
+  const completaParaSubir =
     modo === "libre" && real && !revelacion && !revelada && !estado.rota &&
-    nivel === progreso.nivelMax && nuevosDelSiguiente.length > 0 && indicador === "bien" &&
+    nuevosDelSiguiente.length > 0 && indicador === "bien" &&
     Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
+  const desbloquea = completaParaSubir && nivel === progreso.nivelMax;
+  /** Pasa al nivel siguiente con la misma célula (los orgánulos puestos se quedan). */
+  const subirNivel = () => {
+    const n = nivel + 1;
+    setProgreso((p) => ({ ...p, nivel: n, nivelMax: Math.max(p.nivelMax, n) }));
+    setNivelNuevo(null);
+    mostrar(rellenar(t.nivelSubido, { n }), "info");
+  };
+  // Orgánulos del nivel actual que aún no se han puesto: se marcan como «Nuevo» en la bandeja.
+  const nuevosEnBandeja =
+    nivel > datos.juego.nivelInicial && modo !== "averiada"
+      ? datos.organelos.filter((o) => o.nivel === nivel && unidades(estado, o.id) === 0).map((o) => o.id)
+      : [];
   const [nivelNuevo, setNivelNuevo] = useState<{ n: number; nuevos: string[] } | null>(null);
   useEffect(() => {
     if (!desbloquea) return;
@@ -590,6 +603,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           iluminado={misionActiva && misionActiva.pistas >= 3 ? misionActiva.mision.pistas.ilumina : null}
           marcas={averiaActiva?.marcas}
           vista={vista}
+          nuevos={nuevosEnBandeja}
         />
       </aside>
 
@@ -622,6 +636,25 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             alRendirse={rendirse}
             alOtra={nuevaAveria}
           />
+        )}
+        {completaParaSubir && !nivelNuevo && (
+          <section className="panel-modo subir-nivel">
+            <div className="panel-cabecera">
+              <span className="panel-icono" aria-hidden>⭐</span>
+              <h2>{rellenar(t.subirNivelTitulo, { n: nivel })}</h2>
+            </div>
+            <p className="panel-texto">
+              {rellenar(t.subirNivelTexto, {
+                siguiente: nivel + 1,
+                lista: unirLista(nuevosDelSiguiente.map((o) => conArticulo(o))),
+              })}
+            </p>
+            <div className="panel-botones">
+              <button className="boton-principal" onClick={subirNivel}>
+                {"⭐".repeat(nivel + 1)} {rellenar(t.subirNivel, { n: nivel + 1 })} →
+              </button>
+            </div>
+          </section>
         )}
         {listaParaRevelar && (
           <section className="panel-modo revelar">
@@ -703,10 +736,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             {
               texto: t.vamos,
               principal: true,
-              alPulsar: () => {
-                setProgreso((p) => ({ ...p, nivel: nivelNuevo.n }));
-                setNivelNuevo(null);
-              },
+              alPulsar: subirNivel,
             },
           ]}
         >

@@ -111,7 +111,9 @@ botón para revelar que en realidad es una célula.
 
 Cada orgánulo dice en qué `nivel` aparece en la bandeja. El nivel 2 se desbloquea en el modo
 libre al completar la célula animal o la vegetal del nivel 1 y dejarla «viva y en forma».
-Después se puede cambiar de nivel con los botones ⭐ de arriba. Para clase, abrir el juego con
+Además, mientras la célula del nivel esté completa y «viva y en forma», aparece un panel
+«Pasar al nivel 2»: se sube con la misma célula y los orgánulos nuevos salen marcados como «Nuevo»
+en la bandeja hasta que se ponen. El nivel también se elige en la pantalla «¿A qué quieres jugar?». Para clase, abrir el juego con
 `?nivel=2` al final de la dirección lo abre ya en el nivel 2.
 
 En las misiones y la célula averiada salen también las cosas del nivel elegido.
