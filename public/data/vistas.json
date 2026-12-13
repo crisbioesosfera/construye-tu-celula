@@ -343,7 +343,7 @@
         "nombre": "Grúa de obras",
         "dibujo": "grua",
         "color": "#3BA8A0",
-        "texto": "Coloca y organiza las vigas de la ciudad.",
+        "texto": "Organiza las vigas de la ciudad y, cuando la ciudad se divide en dos, dirige el reparto para que cada mitad reciba lo mismo.",
         "alPoner": "Ya hay grúa de obras: las vigas de la ciudad están bien colocadas."
       },
       "fabrica": {
@@ -351,7 +351,7 @@
         "nombre": "Puente grúa",
         "dibujo": "grua",
         "color": "#3BA8A0",
-        "texto": "Coloca y organiza la estructura metálica de la nave.",
+        "texto": "Organiza la estructura de la nave y, cuando la fábrica se divide en dos, reparte las piezas para que cada mitad reciba lo mismo.",
         "alPoner": "Ya hay puente grúa: la estructura metálica está bien colocada."
       }
     },

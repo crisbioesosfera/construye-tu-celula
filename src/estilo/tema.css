@@ -725,3 +725,40 @@ button { font: inherit; color: inherit; }
 .gira-helice path { transform-origin: 30px 0; animation: girar-helice 0.35s linear infinite; }
 @keyframes girar-helice { from { transform: scaleY(1); } 50% { transform: scaleY(0.15); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .ondea, .gira-helice path { animation: none; } }
+
+/* ---------- Pantallas anchas: paneles más compactos para que la célula se vea más grande ---------- */
+@media (min-width: 901px) {
+  .juego {
+    grid-template-columns: minmax(200px, 13.5rem) minmax(0, 1fr) minmax(165px, 11.5rem);
+    /* La célula sube hasta debajo de los mensajes, al lado de la cabecera y de los botones. */
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "cabecera mensajes acciones"
+      "cabecera celula   acciones"
+      "bandeja  celula   estado";
+    gap: 0.6rem 0.8rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .cabecera h1 { font-size: 1.1rem; }
+  .pildoras { gap: 0.25rem; margin-top: 0.3rem; }
+  .pildoras button { font-size: 0.76rem; padding: 0.12rem 0.5rem; }
+  .pildoras-rotulo { font-size: 0.76rem; }
+  .bandeja { gap: 0.4rem; }
+  .fila-bandeja { gap: 0.35rem; }
+  .pieza-bandeja { min-height: 44px; padding: 0.2rem 0.45rem 0.2rem 0.3rem; gap: 0.4rem; }
+  .pieza-bandeja svg { width: 32px; height: 32px; }
+  .pieza-bandeja .nombre { font-size: 0.8rem; }
+  .quitar { width: 30px; font-size: 1.3rem; }
+  .boton-info { width: 24px; height: 24px; font-size: 0.85rem; top: -6px; left: -5px; }
+  .zona-estado { gap: 0.6rem; }
+  .indicador { font-size: 0.9rem; padding: 0.4rem 0.6rem; gap: 0.45rem; }
+  .barras { gap: 0.5rem; }
+  .barra-titulo { font-size: 0.85rem; margin-bottom: 0.15rem; }
+  .barra-fondo { height: 0.95rem; }
+  .mensajes { min-height: 2.6rem; }
+  .mensaje { font-size: 0.98rem; padding: 0.4rem 1rem; }
+  .acciones { gap: 0.3rem; }
+  .acciones .boton-secundario { padding: 0.35rem 0.9rem; font-size: 0.85rem; }
+  .boton-sonido { width: 2.2rem; height: 2.2rem; font-size: 0.95rem; }
+  .panel-modo { padding: 0.4rem 0.7rem; margin-bottom: 0.3rem; font-size: 0.92rem; }
+}

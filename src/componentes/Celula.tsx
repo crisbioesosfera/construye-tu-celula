@@ -169,14 +169,20 @@ const FIBRAS = Array.from({ length: 16 }, (_, i) => {
 });
 
 /** Dibujo del suelo dentro de la célula: granitos (citoplasma), calles, baldosas, fibras o vigas. */
-function Patron({ patron, color, t }: { patron: string; color: string; t: number }) {
+function Patron({ patron, color, t, desordenado = false }: { patron: string; color: string; t: number; desordenado?: boolean }) {
   if (patron === "fibras") {
+    // Desordenadas (sin quien las organice, p. ej. sin centrosoma): más cortas, rotas,
+    // torcidas y temblando, cada una hacia un lado.
     return (
       <g fill="none" strokeLinecap="round" opacity={0.45}>
         {FIBRAS.map((f, i) => {
-          const c = f.curva * (1 + 0.15 * Math.sin(t * 0.6 + f.fase));
-          const d = `M${f.x - f.dx} ${f.y - f.dy} Q${f.x - f.dy * c / 520} ${f.y + f.dx * c / 520} ${f.x + f.dx} ${f.y + f.dy}`;
-          return <path key={i} d={d} stroke={color} strokeWidth={i % 3 ? 2.5 : 5} />;
+          const giro = desordenado ? 0.9 * Math.sin(t * 1.7 + f.fase * 3) : 0;
+          const largo = desordenado ? 0.45 : 1;
+          const dx = (f.dx * Math.cos(giro) - f.dy * Math.sin(giro)) * largo;
+          const dy = (f.dx * Math.sin(giro) + f.dy * Math.cos(giro)) * largo;
+          const c = f.curva * (desordenado ? 3 * Math.sin(t * 2.3 + f.fase) : 1 + 0.15 * Math.sin(t * 0.6 + f.fase));
+          const d = `M${f.x - dx} ${f.y - dy} Q${f.x - dy * c / 520} ${f.y + dx * c / 520} ${f.x + dx} ${f.y + dy}`;
+          return <path key={i} d={d} stroke={color} strokeWidth={i % 3 ? 2.5 : 5} strokeDasharray={desordenado ? "26 18" : undefined} />;
         })}
       </g>
     );
@@ -189,7 +195,8 @@ function Patron({ patron, color, t }: { patron: string; color: string; t: number
     const cruces = Array.from({ length: 5 }, (_, i) => CENTRO.x - 450 + i * 180).flatMap((x) =>
       Array.from({ length: 4 }, (_, j) => CENTRO.y - 360 + j * 180).map((y) => `M${x} ${y} L${x + 180} ${y + 180} M${x + 180} ${y} L${x} ${y + 180}`));
     return (
-      <g fill="none" opacity={0.5}>
+      <g fill="none" opacity={0.5} strokeDasharray={desordenado ? "60 30" : undefined}
+        transform={desordenado ? `rotate(${4 * Math.sin(t * 1.8)} ${CENTRO.x} ${CENTRO.y}) skewX(${6 * Math.sin(t * 1.3)})` : undefined}>
         <path d={cruces.join(" ")} stroke={color} strokeWidth={2.5} />
         <path d={d} stroke={TINTA} strokeWidth={9} />
         <path d={d} stroke={color} strokeWidth={5} />
@@ -411,7 +418,8 @@ export const Celula: FC<Props> = ({
                 {fondos.filter((o) => estaPuesto(estado, o.id)).map((o) => (
                   <g key={o.id} clipPath="url(#interior)" className={`fondo ${situacionUnidad(datos, estado, o.id, 0, ahora)}`}>
                     {!SOLO_TRAZO.has(a(o).patron!) && <path d={borde} fill={a(o).color} />}
-                    <Patron patron={a(o).patron!} color={a(o).color} t={t} />
+                    <Patron patron={a(o).patron!} color={a(o).color} t={t}
+                      desordenado={situacionUnidad(datos, estado, o.id, 0, ahora) !== "activo"} />
                   </g>
                 ))}
               </g>

@@ -59,7 +59,7 @@ export function mensajeRechazo(datos: Datos, rechazo: Rechazo, nombrar?: Nombrar
 
 /** Orgánulos puestos que dependen de «id» y que ahora no funcionan del todo. */
 function dependientesFrenados(datos: Datos, estado: EstadoCelula, id: string, ahora: number) {
-  return dependientes(datos, id).filter(
+  return dependientes(datos, id, estado.tipoCelula).filter(
     (o) => unidades(estado, o.id) > 0 && unidadesActivas(datos, estado, o.id, ahora) < unidades(estado, o.id),
   );
 }
@@ -132,7 +132,7 @@ export function quitar(datos: Datos, estado: EstadoCelula, id: string, ahora: nu
   const especial = o.alQuitar.mensajeSi?.find((m) => estaPuesto(nuevo, m.hay))?.mensaje;
 
   // Efecto en cadena: los que necesitaban este orgánulo como requisito se apagan al momento.
-  const apagados = dependientes(datos, id).filter(
+  const apagados = dependientes(datos, id, nuevo.tipoCelula).filter(
     (d) => d.requisitos.length && unidades(nuevo, d.id) > 0 && unidadesActivas(datos, nuevo, d.id, ahora) === 0,
   );
   return {

@@ -162,7 +162,7 @@ export function segundosParaDeshacerse(datos: Datos, estado: EstadoCelula, id: s
 export function unidadesActivas(datos: Datos, estado: EstadoCelula, id: string, ahora: number): number {
   if (!estaPuesto(estado, id) || estado.rota) return 0;
   if (!cadenaCompleta(datos, estado, id)) return 0;
-  return unidadesSinPararse(datos, estado, buscar(datos, id), ahora);
+  return unidadesSinPararse(datos, estado, version(datos, id, estado.tipoCelula), ahora);
 }
 
 /** Situación de la unidad número «indice» (0, 1, 2…) de un orgánulo puesto. */
@@ -182,15 +182,16 @@ export const funciona = (datos: Datos, estado: EstadoCelula, id: string, ahora: 
   unidadesActivas(datos, estado, id, ahora) > 0;
 
 /** Orgánulos que dependen de «id», directa o indirectamente (por requisitos o por funcionaCon). */
-export function dependientes(datos: Datos, id: string): Organulo[] {
+export function dependientes(datos: Datos, id: string, tipoCelula?: string): Organulo[] {
   const resultado = new Set<Organulo>();
   const pendientes = [id];
   while (pendientes.length) {
     const actual = pendientes.pop()!;
-    for (const o of datos.organelos) {
+    for (const base of datos.organelos) {
+      const o = tipoCelula ? version(datos, base.id, tipoCelula) : base;
       const depende =
         o.requisitos.includes(actual) || o.funcionaCon?.some((f) => f.unoDe.includes(actual));
-      if (depende && !resultado.has(o) && o.id !== id) {
+      if (depende && ![...resultado].some((r) => r.id === o.id) && o.id !== id) {
         resultado.add(o);
         pendientes.push(o.id);
       }
@@ -201,9 +202,9 @@ export function dependientes(datos: Datos, id: string): Organulo[] {
 
 /** Orgánulo que da instrucciones en esta célula y falta (para el aviso «Sin núcleo…»). */
 export function necesarioQueFalta(datos: Datos, estado: EstadoCelula): Organulo | undefined {
-  for (const o of datos.organelos) {
-    if (!estaPuesto(estado, o.id)) continue;
-    for (const f of o.funcionaCon ?? []) {
+  for (const base of datos.organelos) {
+    if (!estaPuesto(estado, base.id)) continue;
+    for (const f of version(datos, base.id, estado.tipoCelula).funcionaCon ?? []) {
       if (f.unoDe.some((id) => estaPuesto(estado, id))) continue;
       const deEstaCelula = f.unoDe.map((id) => buscar(datos, id)).find((x) => x.celulas.includes(estado.tipoCelula));
       if (deEstaCelula) return version(datos, deEstaCelula.id, estado.tipoCelula);

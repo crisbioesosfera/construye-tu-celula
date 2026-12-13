@@ -819,7 +819,6 @@
       "alQuitar": {
         "mensaje": "Sin retículo liso, las sustancias tóxicas se acumulan y no se fabrican lípidos."
       },
-      "siFalta": "Sin retículo rugoso, el liso deja de funcionar: es su continuación.",
       "posiciones": [
         {
           "x": 487,
@@ -920,10 +919,10 @@
       "id": "centrosoma",
       "nombre": "Centrosoma",
       "articulo": "el",
-      "texto": "Organiza las fibras del citoesqueleto. Tiene dos centriolos.",
-      "explicacion": "Está cerca del núcleo y tiene dos centriolos: dos cilindros pequeños colocados en ángulo recto. Organiza las fibras del citoesqueleto y, cuando la célula se divide, ayuda a repartir el material del núcleo entre las dos células hijas. Las células vegetales no tienen centrosoma con centriolos.",
-      "alPoner": "Ya tienes centrosoma: organiza las fibras del citoesqueleto.",
-      "porQueAntes": "está junto al núcleo y organiza el citoesqueleto",
+      "texto": "Clave para que la célula animal se divida. También organiza el citoesqueleto.",
+      "explicacion": "Está junto al núcleo y tiene dos centriolos: dos cilindros pequeños colocados en ángulo recto. Es fundamental cuando la célula animal se divide: se duplica, cada copia se va a un extremo de la célula y desde allí tiende unas fibras que separan el material del núcleo (los cromosomas) en dos partes iguales, una para cada célula hija. Además, organiza las fibras del citoesqueleto. Las células vegetales no tienen centrosoma con centriolos: se dividen de otra manera.",
+      "alPoner": "Ya tienes centrosoma: cuando la célula se divida, repartirá el material del núcleo entre las dos células hijas. Y ahora ordena las fibras del citoesqueleto.",
+      "porQueAntes": "está junto al núcleo, cuyo material reparte al dividirse la célula",
       "requisitos": [
         "nucleo"
       ],
@@ -938,9 +937,9 @@
       "capa": "pieza",
       "tamano": 0.8,
       "alQuitar": {
-        "mensaje": "Sin centrosoma, nadie organiza las fibras del citoesqueleto y la célula se debilita."
+        "mensaje": "Sin centrosoma, la célula animal no podría repartir bien su material al dividirse, y las fibras del citoesqueleto se desordenan."
       },
-      "siFalta": "Sin centrosoma, las fibras del citoesqueleto se desorganizan y dejan de sostener la célula.",
+      "siFalta": "Sin centrosoma, las fibras del citoesqueleto se desordenan (¡mira cómo tiemblan!) y la célula no podría dividirse bien.",
       "posiciones": [
         {
           "x": 309,
