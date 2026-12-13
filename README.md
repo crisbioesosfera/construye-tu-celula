@@ -46,7 +46,7 @@ Campos de cada orgánulo que no aparecían en el ejemplo de la especificación:
 - `capa` (`exterior`, `contorno`, `fondo` o `pieza`), `dibujo`, `color`, `tamano`, `posiciones`: cómo y dónde se dibuja.
 - `particulas` (`nutrientes`, `proteinas`, `transporte`, `envio`, `energia` o `glucosa`): animación que produce
   cuando está activo. `transporte` (retículo) lleva las proteínas a `rutaHacia` y, si ese orgánulo no
-  está, se quedan atascadas y se amontonan; `envio` (Golgi) manda vesículas a la membrana.
+  está, se quedan atascadas y se amontonan en filas a lo largo de la pieza (en la fábrica, sobre la cinta: cuanto más larga, más caben); `envio` (Golgi) manda vesículas a la membrana.
 - `puertas` (`cuantas`, `dibujo`, `nombre`, `color`): puertas fijas en el borde, los transportadores de
   membrana. Si las hay, los nutrientes solo entran por ellas y las moléculas pequeñas (oxígeno, dióxido
   de carbono) cruzan por cualquier sitio. En `vistas.json` cada vista dice cómo son (aduanas, barreras).
@@ -151,4 +151,16 @@ Los mensajes de aviso (algo va mal) y de peligro (algo se deshace, la célula se
 casi vacía) llevan ⚠️ y suenan: dos pitidos suaves o tres que bajan. Los pitidos se generan en el
 navegador (`src/hooks/sonidos.ts`), sin archivos. El botón 🔊/🔇 junto a «Empezar de nuevo» los
 quita, y se recuerda.
+
+## Tramos entre piezas (vías, cinta)
+
+En `vistas.json`, una equivalencia puede llevar `"conexion": "vias"` o `"cinta"`: en esa vista se dibuja
+un tramo desde cada unidad hasta la más cercana de su `rutaHacia` (las vías del retículo llegan al
+centro de reparto; la cinta, a la zona de empaquetado), y lo que viaja va en fila por él.
+En la vista célula no hay tramo: allí viajan las vesículas. Los tramos están en `dibujos/conexiones.tsx`.
+
+## Elegir la célula
+
+En el modo libre, después de elegir el modo sale «¿Con qué célula quieres jugar?». Dentro del juego
+solo quedan el nivel de orgánulos y la vista; para cambiar de célula, «Cambiar de juego».
 

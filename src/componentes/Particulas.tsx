@@ -21,6 +21,15 @@ interface Props {
   arrugada: number;
   /** Proteínas atascadas junto a cada orgánulo de «transporte» sin destino (crece poco a poco). */
   atasco?: Record<string, number>;
+  /** Cómo se ve cada pieza en la vista actual: medio largo del dibujo y si va girada. */
+  formaPieza?: (o: Organulo) => FormaPieza;
+}
+
+export interface FormaPieza {
+  largo: number;
+  girar: boolean;
+  /** Hay un tramo (vías, cinta) hasta el destino: lo que viaja va en fila por él, sin curvas. */
+  conexion?: boolean;
 }
 
 interface PropsTipo { o: Organulo; n: number; t: number; arrugada: number }
@@ -146,13 +155,14 @@ function Proteinas({ o, n, t, arrugada, destinos }: PropsTipo & { destinos: Punt
  * Transporte (retículo): las proteínas recorren el orgánulo y viajan a su destino
  * (el Golgi). Si no hay destino, se quedan atascadas y se amontonan a su lado.
  */
-function Transporte({ o, n, t, arrugada, destinos, atasco }: PropsTipo & { destinos: Punto[]; atasco: number }) {
+function Transporte({ o, n, t, arrugada, destinos, atasco, forma }: PropsTipo & { destinos: Punto[]; atasco: number; forma?: FormaPieza }) {
   const cosas = [];
   for (let u = 0; u < n; u++) {
     const base = posicionPieza(o.posiciones![u], u, t, arrugada);
     const ancho = 70 * (o.tamano ?? 1);
-    // Por dentro del retículo, de un extremo al otro.
-    const g = ((o.posiciones![u].giro ?? 0) * Math.PI) / 180;
+    // Por dentro del retículo, de un extremo al otro (en la ciudad y la fábrica no va girado).
+    const g = forma && !forma.girar ? 0 : ((o.posiciones![u].giro ?? 0) * Math.PI) / 180;
+    const largo = (forma?.largo ?? 70) * (o.tamano ?? 1);
     for (let j = 0; j < 3; j++) {
       const p = frac(t * 0.25 + j / 3);
       const d = (p - 0.5) * 2 * ancho, lado = (j - 1) * 22 * (o.tamano ?? 1);
@@ -164,14 +174,17 @@ function Transporte({ o, n, t, arrugada, destinos, atasco }: PropsTipo & { desti
     if (destinos.length) {
       const hasta = masCercano(base, destinos);
       for (let j = 0; j < 3; j++)
-        cosas.push(<Viaje key={`v${u}-${j}`} desde={base} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={(j - 1) * 20} />);
+        cosas.push(<Viaje key={`v${u}-${j}`} desde={base} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={forma?.conexion ? 0 : (j - 1) * 20} />);
     } else {
-      // Montón de proteínas atascadas: crece en espiral al lado del retículo y tiembla un poco.
+      // Proteínas atascadas: se amontonan a lo largo de la pieza (una fila, luego otra encima)
+      // y tiemblan un poco. Cuanto más larga la pieza (p. ej. la cinta), más caben por fila.
+      const porFila = Math.max(3, Math.floor((largo * 1.7) / 30));
       for (let k = 0; k < Math.floor(atasco); k++) {
-        const a = k * 2.4 + 1, r = 18 + 7 * Math.sqrt(k);
+        const fila = Math.floor(k / porFila), col = k % porFila;
+        const d = (col - (porFila - 1) / 2) * 30 + (fila % 2) * 15, alto = -14 - fila * 13;
         cosas.push(
-          <Cadena key={`a${u}-${k}`} x={base.x + Math.cos(a) * r * 1.4 + Math.sin(t * 3 + k) * 1.5}
-            y={base.y + ancho * 0.75 + Math.sin(a) * r * 0.8} giro={k * 47 + Math.sin(t * 2 + k) * 6} opacidad={1} escala={0.75} />,
+          <Cadena key={`a${u}-${k}`} x={base.x + Math.cos(g) * d - Math.sin(g) * alto + Math.sin(t * 3 + k) * 1.5}
+            y={base.y + Math.sin(g) * d + Math.cos(g) * alto} giro={(g * 180) / Math.PI + Math.sin(t * 2 + k) * 8} opacidad={1} escala={0.75} />,
         );
       }
     }
@@ -229,7 +242,7 @@ function Chispas({ o, n, t, arrugada, forma }: PropsTipo & { forma: "rayo" | "he
   return <g>{chispas}</g>;
 }
 
-export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arrugada, atasco = {} }) => (
+export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arrugada, atasco = {}, formaPieza }) => (
   // Las de dentro se recortan con la forma de la célula para que no se salgan.
   <g pointerEvents="none" clipPath={tipos.includes("nutrientes") ? undefined : "url(#interior)"}>
     {organelos.map((o) => {
@@ -246,7 +259,7 @@ export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arr
             </g>
           );
         case "proteinas": return <Proteinas key={o.id} {...props} destinos={destinos()} />;
-        case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} />;
+        case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} forma={formaPieza?.(o)} />;
         case "envio": return <Envio key={o.id} {...props} forma={forma} />;
         case "energia": return <Chispas key={o.id} {...props} forma="rayo" />;
         case "glucosa": return <Chispas key={o.id} {...props} forma="hexagono" />;

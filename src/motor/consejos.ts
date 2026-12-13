@@ -7,7 +7,7 @@ import type { Datos, EstadoCelula, Organulo } from "./tipos";
 
 export type Gravedad = "peligro" | "debil";
 
-/** Nombre en plural y en minúscula («aparatos de Golgi», «talleres»). */
+/** Nombre en plural y en minúscula («aparatos de Golgi», «fábricas»). */
 export type NombrarPlural = (o: Organulo) => string;
 export const pluralReal: NombrarPlural = (o) => aMinuscula(o.nombrePlural ?? o.nombre);
 

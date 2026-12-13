@@ -253,6 +253,11 @@ export interface Equivalente {
   nombrePlural?: string;
   /** Para el borde (membrana, pared): cómo es la línea. */
   linea?: string;
+  /**
+   * Tramo que une esta pieza con la de su «rutaHacia» (p. ej. vías hasta el centro de reparto).
+   * Dibujo de componentes/dibujos/conexiones.
+   */
+  conexion?: string;
   /** Para el relleno (citoplasma): qué dibujo lleva el suelo. */
   patron?: string;
   /** Cambios en un tipo de célula concreto. */

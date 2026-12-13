@@ -42,7 +42,7 @@ const Planos: FC<PropsDibujo> = ({ color }) => {
   );
 };
 
-/** Ribosomas → talleres: nave pequeña con tejado de dientes de sierra. */
+/** Ribosomas → fábricas: nave pequeña con tejado de dientes de sierra. */
 const Taller: FC<PropsDibujo> = ({ color }) => (
   <g strokeLinejoin="round">
     <rect x={-40} y={-6} width={80} height={46} fill={tono(color, 0.6)} stroke={TINTA} strokeWidth={4} />
@@ -130,32 +130,66 @@ const Calles: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
-/** Retículo → red de carreteras: calles grises que se cruzan, con un coche. */
-const Carreteras: FC<PropsDibujo> = ({ color }) => {
-  const d = "M-90 -26 H90 M-90 26 H58 Q84 26 84 0 V-26 M-42 -56 V56 M28 -56 V26";
+/**
+ * Retículo → vías de tren: unas vías que se pliegan en zigzag sobre sí mismas (como las
+ * membranas del retículo), sobre un lecho de su color, con un tren de mercancías.
+ */
+const Vias: FC<PropsDibujo> = ({ color }) => {
+  const d = "M-96 -42 H66 A21 21 0 0 1 66 0 H-66 A21 21 0 0 0 -66 42 H96";
+  const traviesas = { strokeDasharray: "4 7", strokeLinecap: "butt" as const };
+  const vagon = (x: number) => (
+    <g key={x}>
+      <rect x={x - 14} y={-52} width={28} height={14} rx={2} fill={tono(color, -0.3)} stroke={TINTA} strokeWidth={2.5} />
+      {[x - 9, x + 1].map((cx) => <rect key={cx} x={cx} y={-60} width={9} height={8} fill="#E0B07A" stroke={TINTA} strokeWidth={1.5} />)}
+      {[x - 8, x + 8].map((cx) => <circle key={cx} cx={cx} cy={-37} r={3.5} fill={TINTA} />)}
+    </g>
+  );
   return (
-    <g strokeLinejoin="round">
-      <path d={d} fill="none" stroke={TINTA} strokeWidth={22} />
-      <path d={d} fill="none" stroke="#8A8F99" strokeWidth={15} />
-      <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={2.5} strokeDasharray="8 7" />
-      <rect x={-12} y={-35} width={26} height={16} rx={5} fill={color} stroke={TINTA} strokeWidth={3} />
-      <rect x={-72} y={18} width={22} height={15} rx={5} fill={tono(color, -0.25)} stroke={TINTA} strokeWidth={3} />
+    <g strokeLinejoin="round" strokeLinecap="round">
+      <path d={d} fill="none" stroke={TINTA} strokeWidth={28} />
+      <path d={d} fill="none" stroke={tono(color, 0.35)} strokeWidth={23} />
+      <path d={d} fill="none" stroke="#8B5E3C" strokeWidth={21} {...traviesas} />
+      <path d={d} fill="none" stroke="#3E4451" strokeWidth={16} />
+      <path d={d} fill="none" stroke={tono(color, 0.35)} strokeWidth={10} />
+      <path d={d} fill="none" stroke="#8B5E3C" strokeWidth={10} {...traviesas} />
+      {/* Tren de mercancías en la vía de arriba: dos vagones con cajas y la locomotora. */}
+      {vagon(-34)}
+      {vagon(-2)}
+      <g>
+        <rect x={16} y={-56} width={30} height={18} rx={3} fill={color} stroke={TINTA} strokeWidth={2.5} />
+        <rect x={34} y={-64} width={12} height={10} rx={2} fill={tono(color, -0.3)} stroke={TINTA} strokeWidth={2.5} />
+        <rect x={20} y={-62} width={6} height={7} fill={TINTA} />
+        <path d="M46 -40 L52 -38 L46 -36 Z" fill={TINTA} />
+        {[24, 38].map((cx) => <circle key={cx} cx={cx} cy={-37} r={3.5} fill={TINTA} />)}
+      </g>
     </g>
   );
 };
 
-/** Golgi → oficina de correos: edificio con un gran sobre en el cartel. */
-const Correos: FC<PropsDibujo> = ({ color }) => (
-  <g strokeLinejoin="round">
-    <rect x={-54} y={-12} width={108} height={56} fill={tono(color, 0.6)} stroke={TINTA} strokeWidth={5} />
-    <rect x={-60} y={-36} width={120} height={26} rx={4} fill={color} stroke={TINTA} strokeWidth={5} />
-    <rect x={-17} y={-31} width={34} height={17} fill="#FFFFFF" stroke={TINTA} strokeWidth={2.5} />
-    <path d="M-17 -31 L0 -20 L17 -31" fill="none" stroke={TINTA} strokeWidth={2.5} />
-    <rect x={-12} y={14} width={24} height={30} fill={color} stroke={TINTA} strokeWidth={3} />
-    <rect x={-44} y={2} width={20} height={16} fill="#DDE9FF" stroke={TINTA} strokeWidth={2.5} />
-    <rect x={24} y={2} width={20} height={16} fill="#DDE9FF" stroke={TINTA} strokeWidth={2.5} />
-  </g>
-);
+/**
+ * Golgi → centro de reparto: nave con la puerta abierta y estanterías llenas de cajas,
+ * listas para salir.
+ */
+const CentroReparto: FC<PropsDibujo> = ({ color }) => {
+  const caja = (x: number, y: number) => (
+    <g key={`${x},${y}`}>
+      <rect x={x} y={y} width={14} height={12} fill="#E0B07A" stroke={TINTA} strokeWidth={2} />
+      <path d={`M${x + 7} ${y} V${y + 12}`} stroke={tono(color, -0.15)} strokeWidth={2.5} />
+    </g>
+  );
+  return (
+    <g strokeLinejoin="round">
+      <rect x={-62} y={-20} width={124} height={70} fill={tono(color, 0.6)} stroke={TINTA} strokeWidth={5} />
+      <path d="M-70 -18 Q0 -64 70 -18 Z" fill={color} stroke={TINTA} strokeWidth={5} />
+      <path d="M-34 -31 Q0 -48 34 -31" fill="none" stroke={tono(color, -0.25)} strokeWidth={3} />
+      <rect x={-44} y={-8} width={88} height={58} fill="#4A3F35" stroke={TINTA} strokeWidth={4} />
+      {[10, 30].map((y) => <path key={y} d={`M-42 ${y} H42`} stroke="#B9BEC7" strokeWidth={3} />)}
+      {[-40, -24, -8, 8, 24].map((x) => caja(x, -4))}
+      {[-38, -22, -6, 10, 26].map((x) => caja(x, 16))}
+      {[-40, -24, -8, 8, 24].map((x) => caja(x, 36))}
+    </g>
+  );
+};
 
 /** Lisosomas → camión de la basura. */
 const Camion: FC<PropsDibujo> = ({ color }) => (
@@ -189,8 +223,8 @@ export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
   muralla: Muralla,
   murallaPiedra: MurallaPiedra,
   calles: Calles,
-  carreteras: Carreteras,
+  vias: Vias,
   aduana: Aduana,
-  correos: Correos,
+  centroReparto: CentroReparto,
   camion: Camion,
 };

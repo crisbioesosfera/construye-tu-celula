@@ -25,9 +25,9 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   muralla: { rx: 95, ry: 95 },
   murallaPiedra: { rx: 95, ry: 95 },
   calles: { rx: 95, ry: 95 },
-  carreteras: { rx: 98, ry: 62 },
+  vias: { rx: 112, ry: 66 },
   aduana: { rx: 33, ry: 26 },
-  correos: { rx: 64, ry: 46 },
+  centroReparto: { rx: 70, ry: 52 },
   camion: { rx: 32, ry: 22 },
   // Vista fábrica (fabrica.tsx).
   despacho: { rx: 112, ry: 100 },
@@ -39,7 +39,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   valla: { rx: 95, ry: 95 },
   muroReforzado: { rx: 95, ry: 95 },
   nave: { rx: 95, ry: 95 },
-  cinta: { rx: 96, ry: 44 },
+  cinta: { rx: 138, ry: 44 },
   barrera: { rx: 30, ry: 18 },
   empaquetado: { rx: 64, ry: 46 },
   reciclaje: { rx: 27, ry: 29 },
@@ -51,3 +51,6 @@ export const radiosDibujo: Record<string, number> = Object.fromEntries(
 );
 
 export const dibujosDisponibles = Object.keys(medidasDibujo);
+
+/** Tramos entre piezas que hay en conexiones.tsx (para validar los JSON sin cargar React). */
+export const conexionesDisponibles = ["vias", "cinta"];

@@ -195,7 +195,9 @@
     "nivelOpcion": "{n} ({nombre})",
     "nivelBloqueado": "Completa la célula del nivel {anterior} para desbloquearlo.",
     "sonidoQuitar": "Quitar el sonido",
-    "sonidoPoner": "Poner el sonido"
+    "sonidoPoner": "Poner el sonido",
+    "elegirCelulaTitulo": "¿Con qué célula quieres jugar?",
+    "volver": "Volver"
   },
   "suciedad": {
     "barra": "limpieza"

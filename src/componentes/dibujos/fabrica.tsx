@@ -134,13 +134,15 @@ const Nave: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
-/** Retículo → cinta transportadora con cajas encima. */
+/** Retículo → cinta transportadora larga, con cajas encima (y sitio para que se amontonen). */
 const Cinta: FC<PropsDibujo> = ({ color }) => (
   <g strokeLinejoin="round">
-    {[-70, 70].map((x) => <rect key={x} x={x - 5} y={12} width={10} height={30} fill={TINTA} />)}
-    <rect x={-92} y={-4} width={184} height={20} rx={10} fill="#5A6170" stroke={TINTA} strokeWidth={4} />
-    {[-76, -46, -16, 14, 44, 74].map((x) => <circle key={x} cx={x} cy={6} r={5} fill="#B9BEC7" stroke={TINTA} strokeWidth={2} />)}
-    {[[-62, color], [-6, tono(color, -0.2)], [48, color]].map(([x, c]) => (
+    {[-112, -38, 38, 112].map((x) => <rect key={x} x={x - 5} y={12} width={10} height={30} fill={TINTA} />)}
+    <rect x={-136} y={-4} width={272} height={20} rx={10} fill="#5A6170" stroke={TINTA} strokeWidth={4} />
+    {Array.from({ length: 10 }, (_, k) => -124 + k * 27.5).map((x) => (
+      <circle key={x} cx={x} cy={6} r={5} fill="#B9BEC7" stroke={TINTA} strokeWidth={2} />
+    ))}
+    {[[-100, color], [-44, tono(color, -0.2)], [100, color]].map(([x, c]) => (
       <rect key={x as number} x={(x as number) - 16} y={-34} width={32} height={30} rx={3} fill={c as string} stroke={TINTA} strokeWidth={3.5} />
     ))}
   </g>

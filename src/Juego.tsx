@@ -28,7 +28,6 @@ import { PanelMision } from "./componentes/PanelMision";
 import { Parejas } from "./componentes/Parejas";
 import { BarrasEstado, Indicador } from "./componentes/PanelEstado";
 import { Pildoras } from "./componentes/Pildoras";
-import { SelectorCelula } from "./componentes/SelectorCelula";
 import { Tarjeta } from "./componentes/Tarjeta";
 import { ElegirJuego } from "./componentes/ElegirJuego";
 
@@ -69,6 +68,8 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const t = datos.juego.textos;
   /** Pantalla de elegir a qué jugar: sale al empezar y con el botón «Cambiar de juego». */
   const [eligiendo, setEligiendo] = useState(true);
+  // En el modo libre, después del modo se elige la célula (animal, vegetal, bacteria).
+  const [eligiendoCelula, setEligiendoCelula] = useState(false);
   // Nivel: el elegido, sin pasar del desbloqueado ni del último que hay en los datos.
   // Con «?nivel=2» en la dirección se abre (y desbloquea) directamente ese nivel, para clase.
   const [progreso, setProgreso] = useState<Progreso>(() => {
@@ -149,7 +150,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   };
 
   // ---------- Vistas ----------
-  /** Nombre en plural de un orgánulo en la vista actual («aparatos de Golgi», «oficinas de correos»). */
+  /** Nombre en plural de un orgánulo en la vista actual («aparatos de Golgi», «centros de reparto»). */
   const plural: NombrarPlural = (o) => {
     if (real) return pluralReal(o);
     const e = equivalente(datos, o.id, vista, estado.tipoCelula);
@@ -597,10 +598,36 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         alElegir={(m) => {
           elegirModo(m);
           setEligiendo(false);
+          if (m === "libre") setEligiendoCelula(true);
         }}
         niveles={{ opciones: niveles, actual: String(nivel), etiqueta: t.elegirNivel, alElegir: elegirNivel }}
       />
     );
+
+  if (eligiendoCelula)
+    return (
+      <ElegirJuego
+        cabecera={
+          <div className="elegir-arriba">
+            <h1 className="elegir-marca">{datos.juego.titulo}</h1>
+            <button className="boton-secundario" onClick={() => { setEligiendoCelula(false); setEligiendo(true); }}>
+              ← {t.volver}
+            </button>
+          </div>
+        }
+        titulo={t.elegirCelulaTitulo}
+        opciones={datos.celulas.map((c) => ({ id: c.id, icono: c.icono, nombre: c.nombre, texto: c.intro }))}
+        ultimo={partida.actual}
+        textoUltimo={t.ultimaVez}
+        alElegir={(tipo) => {
+          if (tipo === partida.actual) presentar(tipo);
+          else elegirCelula(tipo);
+          setEligiendoCelula(false);
+        }}
+      />
+    );
+
+  const celulaActual = buscarCelula(datos, partida.actual);
 
   return (
     <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
@@ -617,11 +644,11 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           }}
         >
           <span aria-hidden>{modoActual.icono}</span> {modoActual.nombre}
+          {modo === "libre" && (
+            <span className="cambiar-celula"> · <span aria-hidden>{celulaActual.icono}</span> {celulaActual.nombre}</span>
+          )}
           <span className="cambiar-texto">{t.cambiarJuego}</span>
         </button>
-        {modo === "libre" && (
-          <SelectorCelula datos={datos} actual={partida.actual} bloqueado={!!estado.rota} alElegir={elegirCelula} />
-        )}
         {modo !== "parejas" && nivelesCabecera.length > 1 && (
           <Pildoras
             opciones={nivelesCabecera}

@@ -1,6 +1,6 @@
 // Comprueba los JSON antes de jugar y explica los fallos en español,
 // para que al editar el contenido a mano un error se vea enseguida.
-import { dibujosDisponibles } from "../componentes/dibujos/nombres";
+import { conexionesDisponibles, dibujosDisponibles } from "../componentes/dibujos/nombres";
 import type { Datos, Organulo } from "../motor/tipos";
 
 const CAPAS = ["exterior", "contorno", "fondo", "pieza"];
@@ -157,6 +157,10 @@ function validarVistas(datos: Datos, existe: (id: string) => boolean, celulas: S
       for (const campo of ["articulo", "nombre", "dibujo", "color", "texto"] as const)
         if (!e[campo]) errores.push(`${donde}: falta el campo «${campo}».`);
       if (e.dibujo && !dibujosDisponibles.includes(e.dibujo)) errores.push(`${donde}: no hay ningún dibujo llamado «${e.dibujo}».`);
+      if (e.conexion && !conexionesDisponibles.includes(e.conexion))
+        errores.push(`${donde}: la conexión «${e.conexion}» no existe (hay: ${conexionesDisponibles.join(", ")}).`);
+      if (e.conexion && !datos.organelos.find((o) => o.id === organulo)?.rutaHacia)
+        errores.push(`${donde}: tiene «conexion», pero «${organulo}» no tiene «rutaHacia» (no sabe hasta dónde llega).`);
       if (e.puertas && !dibujosDisponibles.includes(e.puertas.dibujo))
         errores.push(`${donde}: las puertas usan el dibujo «${e.puertas.dibujo}», que no existe.`);
       if (datos.organelos.find((o) => o.id === organulo)?.puertas && !e.puertas)

@@ -9,10 +9,14 @@ import { useReloj } from "../hooks/useReloj";
 import type { Origen } from "../hooks/useArrastrar";
 import { dibujos, tono } from "./dibujos";
 import { medidasDibujo } from "./dibujos/nombres";
+import { conexiones } from "./dibujos/conexiones";
 import {
   aleatorio, angulosPuertas, CENTRO, curvaSuave, puntoDelBorde, posicionPieza, puntosBorde, RADIOS, SEPARACION_PARED, VISTA, type OpcionesBorde,
 } from "./formaCelula";
 import { Particulas } from "./Particulas";
+
+/** Máximo de proteínas atascadas por unidad de «transporte» sin destino. */
+const MAX_ATASCO = 24;
 
 const TINTA = "#14213D";
 
@@ -283,7 +287,7 @@ export const Celula: FC<Props> = ({
     if (o.particulas !== "transporte") continue;
     const atascado = (activas[o.id] ?? 0) > 0 && !(o.rutaHacia && activas[o.rutaHacia]);
     const antes = acumulado.current.atasco[o.id] ?? 0;
-    acumulado.current.atasco[o.id] = atascado ? Math.min(16, antes + dt * 0.9) : Math.max(0, antes - dt * 6);
+    acumulado.current.atasco[o.id] = atascado ? Math.min(MAX_ATASCO, antes + dt * 0.9) : Math.max(0, antes - dt * 6);
   }
   const suciedad = datos.juego.suciedad?.barra;
   const conSuciedad = !!suciedad && hayCelula && barrasVisibles(datos, estado.tipoCelula, estado.nivel).some((b) => b.id === suciedad);
@@ -373,6 +377,27 @@ export const Celula: FC<Props> = ({
             );
           })}
           <Particulas organelos={organulosAhora} activas={activas} t={t} tipos={["nutrientes"]} forma={forma} arrugada={arrugada} />
+          {/* Tramos entre piezas (vías, cinta), debajo de ellas: de cada unidad a la más cercana de su destino. */}
+          {capas.map((c) =>
+            organulosAhora.flatMap((o) => {
+              const e = equivalente(datos, o.id, c.vista, estado.tipoCelula);
+              const D = e?.conexion ? conexiones[e.conexion] : undefined;
+              const destino = o.rutaHacia ? organulosAhora.find((x) => x.id === o.rutaHacia) : undefined;
+              const n = Math.min(estado.unidades[o.id] ?? 0, o.posiciones?.length ?? 0);
+              const m = destino ? Math.min(estado.unidades[destino.id] ?? 0, destino.posiciones?.length ?? 0) : 0;
+              if (!D || !destino || !n || !m) return [];
+              const sitios = Array.from({ length: m }, (_, k) => posicionPieza(destino.posiciones![k], k, t, arrugada));
+              return Array.from({ length: n }, (_, u) => {
+                const p = posicionPieza(o.posiciones![u], u, t, arrugada);
+                const h = sitios.reduce((a, b) => (Math.hypot(b.x - p.x, b.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? b : a));
+                return (
+                  <g key={`con-${c.vista}-${o.id}-${u}`} opacity={c.opacidad * c.pieza(0)} pointerEvents="none">
+                    <D desde={p} hasta={h} color={e!.color} t={t} />
+                  </g>
+                );
+              });
+            }),
+          )}
           {capas.map((c) => {
             const a = aspectoEn(c.vista);
             return unidadesEnOrden.map(({ o, u }, k) => {
@@ -398,7 +423,11 @@ export const Celula: FC<Props> = ({
             </g>
           )}
           <Particulas organelos={organulosAhora} activas={activas} t={t} tipos={["proteinas", "transporte", "envio", "energia", "glucosa"]}
-            forma={forma} arrugada={arrugada} atasco={acumulado.current.atasco} />
+            forma={forma} arrugada={arrugada} atasco={acumulado.current.atasco}
+            formaPieza={(o) => {
+              const a = aspectoEn(vista)(o);
+              return { largo: medidasDibujo[a.dibujo]?.rx ?? 70, girar: a.girar, conexion: !!equivalente(datos, o.id, vista, estado.tipoCelula)?.conexion };
+            }} />
           {/* El borde (membrana, muralla, valla), encima de todo. */}
           {capas.map((c) => (
             <g key={`borde-${c.vista}`} opacity={c.opacidad}>

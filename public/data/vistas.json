@@ -139,13 +139,13 @@
     },
     "ribosomas": {
       "ciudad": {
-        "articulo": "los",
-        "nombre": "Talleres",
+        "articulo": "las",
+        "nombre": "Fábricas",
         "dibujo": "taller",
         "color": "#2F5FC4",
         "texto": "Sus obreros fabrican lo que dicen los planos.",
-        "alPoner": "Los talleres ya trabajan: mira las piezas azules que fabrican.",
-        "alMaximo": "No hacen falta más talleres: con los que hay, se fabrica todo lo necesario."
+        "alPoner": "Las fábricas ya trabajan: mira las piezas azules que producen.",
+        "alMaximo": "No hacen falta más fábricas: con las que hay, se produce todo lo necesario."
       },
       "fabrica": {
         "articulo": "las",
@@ -217,32 +217,34 @@
     },
     "reticulo": {
       "ciudad": {
-        "articulo": "la",
-        "nombre": "Red de carreteras",
-        "dibujo": "carreteras",
+        "articulo": "las",
+        "nombre": "Vías de tren",
+        "dibujo": "vias",
         "color": "#E58CB4",
-        "texto": "Por sus carreteras viaja todo lo que fabrican los talleres.",
-        "alPoner": "Ya hay carreteras: lo que fabrican los talleres puede viajar por la ciudad."
+        "texto": "Unas vías que se pliegan una y otra vez: el tren lleva lo que producen las fábricas hasta el centro de reparto.",
+        "alPoner": "Ya hay vías de tren: lo que producen las fábricas viaja en tren hasta el centro de reparto.",
+        "conexion": "vias"
       },
       "fabrica": {
         "articulo": "la",
         "nombre": "Cinta transportadora",
         "dibujo": "cinta",
         "color": "#E58CB4",
-        "texto": "Lleva las piezas de las máquinas de montaje a la zona de empaquetado.",
-        "alPoner": "Ya hay cinta transportadora: las piezas viajan por la fábrica."
+        "texto": "Lleva las piezas de las máquinas de montaje hasta la zona de empaquetado.",
+        "alPoner": "Ya hay cinta transportadora: las piezas viajan por la fábrica.",
+        "conexion": "cinta"
       }
     },
     "golgi": {
       "ciudad": {
         "articulo": "la",
-        "nombre": "Oficina de correos",
-        "dibujo": "correos",
+        "nombre": "Centro de reparto",
+        "dibujo": "centroReparto",
         "color": "#E0A526",
-        "texto": "Empaqueta lo que llega por las carreteras y lo envía a su destino.",
-        "alPoner": "Ya hay oficina de correos: mira los paquetes que salen de la ciudad.",
-        "alMaximo": "No hacen falta más oficinas de correos: con las que hay, todos los paquetes salen a tiempo.",
-        "nombrePlural": "Oficinas de correos"
+        "texto": "Recibe lo que llega en tren, lo prepara, lo empaqueta en cajas y lo reparte a su destino.",
+        "alPoner": "Ya hay centro de reparto: mira los paquetes que salen de la ciudad.",
+        "alMaximo": "No hacen falta más centros de reparto: con los que hay, todos los paquetes salen a tiempo.",
+        "nombrePlural": "Centros de reparto"
       },
       "fabrica": {
         "articulo": "la",
