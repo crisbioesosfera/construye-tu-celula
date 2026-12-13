@@ -131,3 +131,12 @@ en la bandeja hasta que se ponen. El nivel también se elige en la pantalla «¿
 En las misiones y la célula averiada salen también las cosas del nivel elegido.
 Las manchas de residuos siguen la barra indicada en `juego.json` → `suciedad` (Limpieza):
 aparecen poco a poco cuando baja de «débil» y se van cuando sube.
+
+## Copia en GitHub Pages
+
+Además de Cloudflare, cada cambio subido a `main` se publica en GitHub Pages
+(`.github/workflows/github-pages.yml`): https://crisbioesosfera.github.io/construye-tu-celula/
+Sirve de reserva cuando Cloudflare está bloqueado en España (bloqueos de LaLiga en días de partido).
+Para que funcione, en GitHub: Settings → Pages → Source: «GitHub Actions»
+(con el repositorio público, o con una cuenta de pago si es privado).
+
