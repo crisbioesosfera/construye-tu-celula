@@ -50,6 +50,10 @@ Campos de cada orgánulo que no aparecían en el ejemplo de la especificación:
 - `puertas` (`cuantas`, `dibujo`, `nombre`, `color`): puertas fijas en el borde, los transportadores de
   membrana. Si las hay, los nutrientes solo entran por ellas y las moléculas pequeñas (oxígeno, dióxido
   de carbono) cruzan por cualquier sitio. En `vistas.json` cada vista dice cómo son (aduanas, barreras).
+- `alMaximo`: mensaje si se intenta poner una más cuando ya está el máximo y la célula va bien
+  («No hace falta añadir más lisosomas…»). Si lo que sube aún está bajo, el juego dice que pruebe
+  con otro orgánulo. `nombrePlural` sirve para esos mensajes cuando el nombre va en singular.
+  En `vistas.json` cada equivalente puede tener también su `alMaximo` y su `nombrePlural`.
 - `rutaHacia`: adónde viajan sus proteínas (los ribosomas → retículo; el retículo → Golgi).
 - `alQuitar.efecto: "celulaRota"`: la célula se rompe y la partida vuelve a empezar.
 - `alQuitar.mensajeSi`: mensaje especial si al quitarlo hay cierto orgánulo puesto (la «trampa»
@@ -106,6 +110,14 @@ los dibujos nuevos caben en la célula sin solaparse (se dibujan sin girar).
 
 En el modo libre, con la ciudad o la fábrica completa y «viva y en forma», aparece el
 botón para revelar que en realidad es una célula.
+
+## Consejos de «Añade más…»
+
+En el modo libre, si una barra está baja y se arregla poniendo más de un orgánulo que ya está en
+la célula, sale un aviso («La célula aún no está en forma: todavía hay bastante basura. Añade más
+lisosomas»). Lo que se dice de cada barra está en `juego.json` → `barras[].siBaja`. Nunca nombra
+un orgánulo que no se haya puesto (eso sería dar la respuesta), y espera unos segundos tras cada
+cambio para no tapar el mensaje anterior. En la bandeja no hay contadores: solo ✓ si ya hay alguno.
 
 ## Niveles
 

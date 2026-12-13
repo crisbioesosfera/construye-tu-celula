@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { validarDatos } from "../datos/validar";
 import { deshacerParadas, estadoInicial, poner, quitar } from "./acciones";
 import { barrasVisibles, calcularBarras, calcularIndicador, estaArrugada, tieneFormaRigida } from "./barras";
-import { comprobarColocacion, necesarioQueFalta, situacionUnidad, unidadesActivas } from "./reglas";
+import { consejoBarras, mensajeConsejo, mensajeMaximo } from "./consejos";
+import { comprobarColocacion, necesarioQueFalta, situacionUnidad, unidadesActivas, version } from "./reglas";
 import type { Datos, EstadoCelula } from "./tipos";
 
 const leer = (f: string) => JSON.parse(readFileSync(new URL(`../../public/data/${f}`, import.meta.url), "utf8"));
@@ -129,9 +130,9 @@ describe("al quitar", () => {
     expect(unidadesActivas(datos, e, "mitocondrias", T0 + 20_000)).toBe(0);
   });
 
-  it("quitar una de varias unidades dice cuántas quedan", () => {
+  it("quitar una de varias unidades lo dice, sin números", () => {
     const e = montar(["membrana", "citoplasma", "mitocondrias", "mitocondrias"]);
-    expect(quitar(datos, e, "mitocondrias", T0).mensaje).toBe("Has quitado una unidad de mitocondrias. Quedan 1.");
+    expect(quitar(datos, e, "mitocondrias", T0).mensaje).toBe("Has quitado una unidad de mitocondrias.");
   });
 });
 
@@ -310,5 +311,36 @@ describe("orgánulos parados que se deshacen", () => {
     const luego = deshacerParadas(datos, r.estado, T0 + 120_000).estado;
     expect(luego.unidades.ribosomas).toBe(quedan);
     expect(unidadesActivas(datos, luego, "ribosomas", T0 + 120_000)).toBe(quedan);
+  });
+});
+
+describe("consejos: «Añade más…» y «No hace falta más…»", () => {
+  const nivel2 = estadoInicial(datos, T0, [], "animal", 2);
+  const base = ["membrana", "citoplasma", "nucleo", ...Array(5).fill("ribosomas"), ...Array(5).fill("mitocondrias"), "reticulo", "golgi", "golgi"];
+
+  it("con un solo lisosoma, aconseja añadir más lisosomas", () => {
+    const e = montar([...base, "lisosomas"], "animal", T0, nivel2);
+    const c = consejoBarras(datos, e, calcularBarras(datos, e, T0), T0);
+    expect(c?.barra).toBe("limpieza");
+    expect(mensajeConsejo(datos, c!, true)).toContain("Añade más lisosomas");
+  });
+
+  it("sin ningún lisosoma no da la pista (solo aconseja más de lo que ya está)", () => {
+    const e = montar(base, "animal", T0, nivel2);
+    expect(consejoBarras(datos, e, calcularBarras(datos, e, T0), T0)).toBeNull();
+  });
+
+  it("al máximo y con la barra bien: «No hace falta añadir más…»", () => {
+    const e = montar([...base, ...Array(4).fill("lisosomas")], "animal", T0, nivel2);
+    const o = datos.organelos.find((x) => x.id === "lisosomas")!;
+    expect(mensajeMaximo(datos, o, calcularBarras(datos, e, T0), { alMaximo: o.alMaximo, real: true })).toBe(o.alMaximo);
+  });
+
+  it("al máximo pero aún falta: que pruebe con otro orgánulo", () => {
+    const e = montar(["membrana", "citoplasma", "nucleo", ...Array(5).fill("ribosomas")], "animal", T0, nivel2);
+    const o = version(datos, "ribosomas", "animal", 2);
+    const m = mensajeMaximo(datos, o, calcularBarras(datos, e, T0), { alMaximo: o.alMaximo, real: true });
+    expect(m).toContain("prueba con otro orgánulo");
+    expect(m).toContain("ribosomas");
   });
 });

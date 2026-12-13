@@ -19,42 +19,66 @@
       "nombre": "Integridad",
       "icono": "🛡️",
       "color": "#E8743B",
-      "descripcion": "La célula se mantiene entera y controla qué entra y qué sale."
+      "descripcion": "La célula se mantiene entera y controla qué entra y qué sale.",
+      "siBaja": {
+        "peligro": "está muy frágil",
+        "debil": "todavía está algo frágil"
+      }
     },
     {
       "id": "control",
       "nombre": "Control",
       "icono": "📋",
       "color": "#7A5AF8",
-      "descripcion": "La célula tiene instrucciones para funcionar."
+      "descripcion": "La célula tiene instrucciones para funcionar.",
+      "siBaja": {
+        "peligro": "casi nadie da instrucciones",
+        "debil": "faltan instrucciones"
+      }
     },
     {
       "id": "energia",
       "nombre": "Energía",
       "icono": "⚡",
       "color": "#F5B82E",
-      "descripcion": "Combustible para que todo funcione."
+      "descripcion": "Combustible para que todo funcione.",
+      "siBaja": {
+        "peligro": "casi no hay energía",
+        "debil": "falta energía"
+      }
     },
     {
       "id": "alimento",
       "nombre": "Alimento",
       "icono": "🍎",
       "color": "#1FA971",
-      "descripcion": "Materia prima para obtener energía."
+      "descripcion": "Materia prima para obtener energía.",
+      "siBaja": {
+        "peligro": "casi no hay alimento",
+        "debil": "falta alimento"
+      }
     },
     {
       "id": "produccion",
       "nombre": "Producción",
       "icono": "📦",
       "color": "#2F6FDB",
-      "descripcion": "Proteínas fabricadas."
+      "descripcion": "Proteínas fabricadas.",
+      "siBaja": {
+        "peligro": "casi no se fabrican proteínas",
+        "debil": "se fabrican pocas proteínas"
+      }
     },
     {
       "id": "limpieza",
       "nombre": "Limpieza",
       "icono": "🧹",
       "color": "#14B8A6",
-      "descripcion": "Los residuos se guardan o se eliminan."
+      "descripcion": "Los residuos se guardan o se eliminan.",
+      "siBaja": {
+        "peligro": "hay demasiada basura",
+        "debil": "todavía hay bastante basura"
+      }
     }
   ],
   "ritmo": {
@@ -81,7 +105,7 @@
     "yaPuesto": "Ya has puesto {articulo} {nombre} y solo hace falta una vez.",
     "celulaIncorrecta": "{Articulo} {nombre} no sirve para esta célula.",
     "tocaLaCelula": "Ahora toca la célula para poner {articulo} {nombre}.",
-    "quitasUnidad": "Has quitado una unidad de {nombre}. Quedan {n}.",
+    "quitasUnidad": "Has quitado una unidad de {nombre}.",
     "seApagan": "Se apagan {lista}, que lo necesitaban.",
     "vuelvenAFuncionar": "Todo lo que dependía de {articulo} {nombre} vuelve a funcionar.",
     "arrastraAqui": "Arrastra aquí la membrana para empezar",
@@ -160,7 +184,13 @@
     "subirNivelTexto": "Sigue construyéndola en el nivel {siguiente}: tiene más orgánulos ({lista}).",
     "subirNivel": "Pasar al nivel {n}",
     "nivelSubido": "¡Nivel {n}! Tu célula sigue aquí. Busca en la bandeja los orgánulos marcados como «Nuevo» y sigue construyéndola.",
-    "nuevo": "Nuevo"
+    "nuevo": "Nuevo",
+    "maximoFalta": "Ya no caben más {nombre}. Aun así, {problema}: prueba con otro orgánulo que ayude.",
+    "maximoFaltaVista": "Ya no caben más {nombre}. Aun así, {problema}: prueba con otra cosa que ayude.",
+    "barraPeligro": "La célula está en peligro: {problema}. Añade más {organulos}.",
+    "barraDebil": "La célula aún no está en forma: {problema}. Añade más {organulos}.",
+    "barraPeligroVista": "¡Peligro! {Problema}. Añade más {organulos}.",
+    "barraDebilVista": "Aún no está en forma: {problema}. Añade más {organulos}."
   },
   "suciedad": {
     "barra": "limpieza"

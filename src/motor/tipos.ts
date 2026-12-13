@@ -105,6 +105,10 @@ export interface Organulo {
    * ellas; las moléculas pequeñas cruzan por cualquier sitio.
    */
   puertas?: Puertas;
+  /** Mensaje si se intenta poner una más cuando ya está el máximo y la célula va bien. */
+  alMaximo?: string;
+  /** Nombre para varias unidades, si «nombre» está en singular (Aparato de Golgi → Aparatos de Golgi). */
+  nombrePlural?: string;
   /** Hacia dónde van sus partículas («proteinas» o «transporte»), si ese orgánulo está. */
   rutaHacia?: string;
 }
@@ -131,6 +135,8 @@ export interface Barra {
   icono: string;
   color: string;
   descripcion: string;
+  /** Cómo se dice que falta lo de esta barra (en los avisos de «Añade más…»). */
+  siBaja?: { peligro: string; debil: string };
 }
 
 export interface AjustesJuego {
@@ -239,6 +245,8 @@ export interface Equivalente {
   /** Para qué sirve, con palabras de esa vista. */
   texto: string;
   alPoner?: string;
+  alMaximo?: string;
+  nombrePlural?: string;
   /** Para el borde (membrana, pared): cómo es la línea. */
   linea?: string;
   /** Para el relleno (citoplasma): qué dibujo lleva el suelo. */

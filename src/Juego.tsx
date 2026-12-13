@@ -11,8 +11,9 @@ import {
 } from "./motor/misiones";
 import { cargarProgreso, guardarProgreso, RECORDAR, type Modo, type Progreso } from "./motor/progreso";
 import {
-  buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas,
+  buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas, version,
 } from "./motor/reglas";
+import { consejoBarras, mensajeConsejo, mensajeMaximo, pluralReal, type NombrarPlural } from "./motor/consejos";
 import { aMinuscula, conArticulo, juntar, rellenar, unirLista, valoresDe } from "./motor/textos";
 import type { Datos, EstadoCelula, Mision, Organulo } from "./motor/tipos";
 import { aspecto, buscarVista, enOtrasVistas, equivalente, esVistaReal, vistaReal } from "./motor/vistas";
@@ -58,6 +59,8 @@ interface EnAveria {
 /** Cuánto dura la animación de la célula rota antes de empezar de nuevo. */
 const DURACION_ROTURA = 2800;
 const nada = () => {};
+/** Milisegundos tras un cambio antes de dar un consejo de «Añade más…». */
+const ESPERA_CONSEJO = 4000;
 
 export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const t = datos.juego.textos;
@@ -135,6 +138,12 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   };
 
   // ---------- Vistas ----------
+  /** Nombre en plural de un orgánulo en la vista actual («aparatos de Golgi», «oficinas de correos»). */
+  const plural: NombrarPlural = (o) => {
+    if (real) return pluralReal(o);
+    const e = equivalente(datos, o.id, vista, estado.tipoCelula);
+    return aMinuscula(e?.nombrePlural ?? e?.nombre ?? o.nombre);
+  };
   /** En la ciudad o la fábrica, los mensajes hablan de edificios y máquinas. */
   const nombrar: Nombrar | undefined = real
     ? undefined
@@ -343,6 +352,23 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     );
   }, [ahora]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Consejos en el modo libre: si una barra está baja y se arregla poniendo más de algo
+  // que ya está («Añade más lisosomas»). Se espera un poco tras cada cambio para no pisar
+  // el mensaje de lo que se acaba de hacer.
+  const ultimoCambio = useRef(0);
+  const aconsejado = useRef<string | null>(null);
+  useEffect(() => {
+    ultimoCambio.current = Date.now();
+    aconsejado.current = null;
+  }, [estado.unidades]);
+  useEffect(() => {
+    if (modo !== "libre" || revelacion || estado.rota || ahora - ultimoCambio.current < ESPERA_CONSEJO) return;
+    const c = consejoBarras(datos, estado, valores, ahora);
+    const clave = c ? `${c.barra}:${c.gravedad}` : null;
+    if (c && clave !== aconsejado.current) mostrar(mensajeConsejo(datos, c, real, plural), "aviso");
+    aconsejado.current = clave;
+  }, [ahora]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const paradosAntes = useRef(0);
   useEffect(() => {
     if (modo !== "averiada" && parados > 0 && paradosAntes.current === 0) {
@@ -363,6 +389,17 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       return;
     }
     const motivo = r.rechazo.motivo;
+    // Ya está el máximo: no es un error, se explica por qué no hace falta más (o qué probar).
+    if (motivo === "maximo") {
+      const o = version(datos, id, estado.tipoCelula, estado.nivel);
+      const alMaximo = real ? o.alMaximo : equivalente(datos, id, vista, estado.tipoCelula)?.alMaximo;
+      const especial = mensajeMaximo(datos, o, valores, { alMaximo, real, plural });
+      if (especial) {
+        mostrar(especial, "info");
+        setSeleccionado(null);
+        return;
+      }
+    }
     const texto = nombrar && (motivo === "requisito" || motivo === "maximo") ? mensajeRechazo(datos, r.rechazo, nombrar) : r.mensaje;
     // En las misiones, poner algo que no va en esa célula resta un poco.
     if (modo === "misiones" && enMision && motivo === "celulaIncorrecta") {

@@ -311,7 +311,8 @@
           }
         }
       },
-      "siFalta": "Sin ribosomas no se fabrican proteínas, y el retículo se queda sin nada que transportar."
+      "siFalta": "Sin ribosomas no se fabrican proteínas, y el retículo se queda sin nada que transportar.",
+      "alMaximo": "No hace falta añadir más ribosomas: con los que hay, la fabricación de proteínas está cubierta."
     },
     {
       "id": "mitocondrias",
@@ -408,7 +409,8 @@
             }
           ]
         }
-      }
+      },
+      "alMaximo": "No hace falta añadir más mitocondrias: con las que hay, la energía de la célula está asegurada."
     },
     {
       "id": "cloroplastos",
@@ -473,7 +475,8 @@
       "alQuitar": {
         "mensaje": "Sin cloroplastos no se fabrica alimento: la reserva se va gastando poco a poco.",
         "reserva": 12
-      }
+      },
+      "alMaximo": "No hace falta añadir más cloroplastos: con los que hay, la célula ya fabrica todo el alimento que necesita."
     },
     {
       "id": "vacuola",
@@ -644,7 +647,9 @@
           ]
         }
       },
-      "siFalta": "Sin aparato de Golgi no se forman lisosomas nuevos, y los que había se van gastando."
+      "siFalta": "Sin aparato de Golgi no se forman lisosomas nuevos, y los que había se van gastando.",
+      "alMaximo": "No hace falta añadir más aparatos de Golgi: con los que hay, las proteínas se empaquetan y se envían sin problema.",
+      "nombrePlural": "Aparatos de Golgi"
     },
     {
       "id": "lisosomas",
@@ -697,7 +702,8 @@
           ],
           "aguante": 15
         }
-      ]
+      ],
+      "alMaximo": "No hace falta añadir más lisosomas: con los que hay, la célula se mantiene limpia."
     }
   ]
 }

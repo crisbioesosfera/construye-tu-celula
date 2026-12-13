@@ -2,7 +2,7 @@
 // - «construir»: se arrastran a la célula o se tocan (y luego se toca la célula).
 // - «adivinar» (célula averiada): solo se tocan, para decir cuál falta.
 import type { FC } from "react";
-import { comprobarColocacion, organulosDelNivel, unidades, version } from "../motor/reglas";
+import { comprobarColocacion, organulosDelNivel, unidades } from "../motor/reglas";
 import { conArticulo, rellenar, valoresDe } from "../motor/textos";
 import type { Datos, EstadoCelula } from "../motor/tipos";
 import { aspecto, enOtrasVistas } from "../motor/vistas";
@@ -42,8 +42,8 @@ export const Bandeja: FC<Props> = ({
         // Candado solo por requisitos: si no es de esta célula, no se delata (la célula lo rechazará).
         const bloqueado = !adivinar && (rechazo?.motivo === "requisito" || rechazo?.motivo === "rota");
         const n = unidades(estado, o.id);
-        const max = version(datos, o.id, estado.tipoCelula).maxUnidades;
-        const cuenta = adivinar ? "" : max > 1 ? `${n}/${max}` : n ? "✓" : "";
+        // Sin números: solo se marca si ya hay alguno puesto.
+        const cuenta = !adivinar && n ? "✓" : "";
         const marca = marcas[o.id];
         const a = aspecto(datos, o.id, vista, estado.tipoCelula);
         const clases = [
