@@ -141,6 +141,8 @@ export interface Barra {
 
 export interface AjustesJuego {
   titulo: string;
+  /** Nombre de cada nivel en el selector («1 (iniciales)», «2 (ampliados)»). */
+  nombresNiveles?: Record<string, string>;
   /** Pantalla de inicio. El título va en partes: la última se resalta (Cell + Up). */
   portada?: { titulo: string[]; subtitulo: string; texto: string; boton: string; pie?: string };
   celulaInicial: string;

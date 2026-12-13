@@ -421,6 +421,7 @@ button { font: inherit; color: inherit; }
 .lista-revelacion .flecha { font-weight: 800; color: var(--tinta-suave); }
 .lista-revelacion.nuevos li { grid-template-columns: 40px auto 1fr; }
 .lista-revelacion.nuevos li span { color: var(--tinta-suave); font-size: 0.9rem; }
+.pildoras-rotulo { align-self: center; font-weight: 700; font-size: 0.85rem; margin-right: 0.15rem; }
 .pildoras.niveles button.elegida { background: var(--sol); color: var(--tinta); border-color: var(--tinta); }
 
 /* ---------- Parejas ---------- */

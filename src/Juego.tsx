@@ -536,6 +536,21 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     return { id: String(n), icono: "⭐".repeat(n), nombre: rellenar(t.nivel, { n }) };
   });
 
+  // Selector de la cabecera: todos los niveles con orgánulos para esta célula; los que faltan por desbloquear, con candado.
+  const nivelesCabecera = Array.from({ length: ultimoNivel - datos.juego.nivelInicial + 1 }, (_, i) => datos.juego.nivelInicial + i)
+    .filter((n) => n === datos.juego.nivelInicial || datos.organelos.some((o) => o.nivel === n && o.celulas.includes(estado.tipoCelula)))
+    .map((n) => {
+      const bloqueada = n > progreso.nivelMax;
+      const nombre = datos.juego.nombresNiveles?.[String(n)];
+      return {
+        id: String(n),
+        icono: bloqueada ? "🔒" : "⭐".repeat(n),
+        nombre: nombre ? rellenar(t.nivelOpcion, { n, nombre }) : String(n),
+        bloqueada,
+        titulo: bloqueada ? rellenar(t.nivelBloqueado, { anterior: n - 1 }) : undefined,
+      };
+    });
+
   const estrellasTotales = Object.values(progreso.estrellas).reduce((a, b) => a + b, 0);
   const modos = [
     { id: "libre", icono: "🧱", nombre: t.modoLibre, texto: t.modoLibreTexto },
@@ -590,11 +605,21 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           }}
         >
           <span aria-hidden>{modoActual.icono}</span> {modoActual.nombre}
-          {niveles.length > 1 && <span className="cambiar-nivel"> · {"⭐".repeat(nivel)}</span>}
           <span className="cambiar-texto">{t.cambiarJuego}</span>
         </button>
         {modo === "libre" && (
           <SelectorCelula datos={datos} actual={partida.actual} bloqueado={!!estado.rota} alElegir={elegirCelula} />
+        )}
+        {modo !== "parejas" && nivelesCabecera.length > 1 && (
+          <Pildoras
+            opciones={nivelesCabecera}
+            actual={String(nivel)}
+            etiqueta={t.nivelOrganulos}
+            rotulo
+            bloqueado={!!estado.rota || !!revelacion}
+            alElegir={elegirNivel}
+            variante="niveles"
+          />
         )}
       </header>
 
