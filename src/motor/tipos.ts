@@ -7,7 +7,7 @@ export type Articulo = "el" | "la" | "los" | "las";
  * Dónde se dibuja el orgánulo: «exterior» (por fuera de la membrana, como la pared),
  * «contorno» (el borde: la membrana), «fondo» (el relleno) o «pieza» (algo que flota dentro).
  */
-export type Capa = "exterior" | "contorno" | "fondo" | "pieza";
+export type Capa = "exterior" | "contorno" | "fondo" | "pieza" | "apendice";
 
 /** Animaciones de partículas disponibles (catálogo cerrado, ver componentes/Particulas). */
 export type TipoParticulas =
@@ -84,6 +84,10 @@ export interface Organulo {
   capa: Capa;
   /** Escala del dibujo dentro de la célula (1 = normal). */
   tamano?: number;
+  /** Capa «fondo»: dibujo del suelo en la vista célula (p. ej. «fibras»; si no, «granitos»). */
+  patron?: string;
+  /** Capa «apendice» (p. ej. el flagelo): en qué punto del borde sale, en grados (0 = derecha, 180 = izquierda). */
+  angulo?: number;
   /** Sitio de cada unidad dentro de la célula (solo capa "pieza"). */
   posiciones?: Posicion[];
   /**
@@ -148,6 +152,11 @@ export interface AjustesJuego {
   titulo: string;
   /** Nombre de cada nivel en el selector («1 (iniciales)», «2 (ampliados)»). */
   nombresNiveles?: Record<string, string>;
+  /**
+   * Escala de las piezas a partir de un nivel (p. ej. {"3": 0.86}): en los niveles con muchos
+   * orgánulos se dibujan algo más pequeñas para que quepan todas.
+   */
+  escalaPiezas?: Record<string, number>;
   /** Si es true, todos los niveles se pueden elegir desde el principio (sin desbloquearlos). */
   nivelesAbiertos?: boolean;
   /** Pantalla de inicio. El título va en partes: la última se resalta (Cell + Up). */

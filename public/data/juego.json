@@ -79,6 +79,17 @@
         "peligro": "hay demasiada basura",
         "debil": "todavía hay bastante basura"
       }
+    },
+    {
+      "id": "desintoxicacion",
+      "nombre": "Desintoxicación",
+      "icono": "🧪",
+      "color": "#8FA31E",
+      "descripcion": "Las sustancias tóxicas se destruyen antes de que hagan daño.",
+      "siBaja": {
+        "peligro": "hay demasiadas sustancias tóxicas",
+        "debil": "todavía quedan sustancias tóxicas"
+      }
     }
   ],
   "ritmo": {
@@ -204,7 +215,11 @@
   },
   "nombresNiveles": {
     "1": "iniciales",
-    "2": "ampliados"
+    "2": "ampliados",
+    "3": "expertos"
   },
-  "nivelesAbiertos": true
+  "nivelesAbiertos": true,
+  "escalaPiezas": {
+    "3": 0.86
+  }
 }

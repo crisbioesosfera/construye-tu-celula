@@ -3,7 +3,7 @@
 import { conexionesDisponibles, dibujosDisponibles } from "../componentes/dibujos/nombres";
 import type { Datos, Organulo } from "../motor/tipos";
 
-const CAPAS = ["exterior", "contorno", "fondo", "pieza"];
+const CAPAS = ["exterior", "contorno", "fondo", "pieza", "apendice"];
 const FORMAS = ["redondeada", "poligonal", "bacilo"];
 const PARTICULAS = ["nutrientes", "proteinas", "transporte", "envio", "energia", "glucosa"];
 
@@ -29,6 +29,7 @@ export function validarDatos(datos: Datos): string[] {
     for (const c of o.celulas ?? []) if (!celulas.has(c)) errores.push(`${donde}: la célula «${c}» no está en celulas.json.`);
     if (!(o.maxUnidades >= 1)) errores.push(`${donde}: «maxUnidades» tiene que ser 1 o más.`);
     if (!CAPAS.includes(o.capa)) errores.push(`${donde}: la capa «${o.capa}» no existe (usa ${CAPAS.join(", ")}).`);
+    if (o.patron && !PATRONES.includes(o.patron)) errores.push(`${donde}: el patrón «${o.patron}» no existe (usa ${PATRONES.join(", ")}).`);
     if (o.dibujo && !dibujosDisponibles.includes(o.dibujo))
       errores.push(`${donde}: no hay ningún dibujo llamado «${o.dibujo}» (hay: ${dibujosDisponibles.join(", ")}).`);
     if (o.particulas && !PARTICULAS.includes(o.particulas))
@@ -145,7 +146,7 @@ function validarMisiones(datos: Datos, existe: (id: string) => boolean, celulas:
 }
 
 const LINEAS = ["fina", "discontinua", "almenas", "postes", "ladrillos"];
-const PATRONES = ["granitos", "calles", "baldosas"];
+const PATRONES = ["granitos", "calles", "baldosas", "fibras", "vigas"];
 
 function validarVistas(datos: Datos, existe: (id: string) => boolean, celulas: Set<string>) {
   const errores: string[] = [];

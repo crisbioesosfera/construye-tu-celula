@@ -23,6 +23,11 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   transportador: { rx: 27, ry: 24 },
   golgi: { rx: 72, ry: 44 },
   lisosoma: { rx: 30, ry: 30 },
+  reticuloLiso: { rx: 72, ry: 46 },
+  peroxisoma: { rx: 27, ry: 27 },
+  centrosoma: { rx: 36, ry: 36 },
+  citoesqueleto: { rx: 95, ry: 95 },
+  flagelo: { rx: 98, ry: 28 },
   // Vista ciudad (ciudad.tsx). Estos no se giran dentro de la célula.
   ayuntamiento: { rx: 112, ry: 106 },
   planos: { rx: 112, ry: 70 },
@@ -37,6 +42,11 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   aduana: { rx: 33, ry: 26 },
   centroReparto: { rx: 70, ry: 52 },
   camion: { rx: 32, ry: 22 },
+  refineria: { rx: 60, ry: 52 },
+  bidonToxico: { rx: 24, ry: 28 },
+  grua: { rx: 48, ry: 54 },
+  vigas: { rx: 95, ry: 95 },
+  helice: { rx: 62, ry: 42 },
   // Vista fábrica (fabrica.tsx).
   despacho: { rx: 112, ry: 100 },
   manuales: { rx: 110, ry: 64 },
@@ -51,6 +61,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   barrera: { rx: 30, ry: 18 },
   empaquetado: { rx: 64, ry: 46 },
   reciclaje: { rx: 27, ry: 29 },
+  lineaFiltros: { rx: 60, ry: 36 },
 };
 
 /** Radio que abarca el dibujo entero (para encajarlo en los iconos). */

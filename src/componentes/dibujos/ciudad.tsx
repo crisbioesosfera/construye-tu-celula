@@ -213,7 +213,71 @@ const Aduana: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+
+/** Retículo liso → refinería: depósitos redondos, tuberías y chimenea. Hace aceites y limpia tóxicos. */
+const Refineria: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={18} y={-46} width={14} height={50} fill={tono(color, -0.2)} stroke={TINTA} strokeWidth={3.5} />
+    <path d="M25 -46 c-6 -8 6 -10 0 -18" fill="none" stroke="#9AA0AA" strokeWidth={5} strokeLinecap="round" />
+    <path d="M-34 6 H40 M-6 -10 V6" fill="none" stroke={TINTA} strokeWidth={8} />
+    <path d="M-34 6 H40 M-6 -10 V6" fill="none" stroke="#B9BEC7" strokeWidth={4} />
+    <rect x={-54} y={-26} width={40} height={58} rx={18} fill={color} stroke={TINTA} strokeWidth={4} />
+    <rect x={-2} y={-6} width={52} height={40} rx={14} fill={tono(color, 0.3)} stroke={TINTA} strokeWidth={4} />
+    <path d="M-54 0 H-14 M-2 14 H50" stroke={tono(color, -0.3)} strokeWidth={3} />
+    <path d="M18 18 c0 -8 8 -8 8 0 c0 6 -8 6 -8 0" fill="#F5B82E" stroke={TINTA} strokeWidth={2} />
+  </g>
+);
+
+/** Peroxisomas → bidón de residuos tóxicos, con su señal de peligro. */
+const BidonToxico: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <rect x={-18} y={-22} width={36} height={46} rx={6} fill={color} stroke={TINTA} strokeWidth={4} />
+    <path d="M-18 -10 H18 M-18 12 H18" stroke={tono(color, -0.3)} strokeWidth={3} />
+    <path d="M0 -6 L9 9 H-9 Z" fill="#F5D33A" stroke={TINTA} strokeWidth={2.5} />
+    <path d="M0 -1 V4" stroke={TINTA} strokeWidth={2} />
+  </g>
+);
+
+/** Centrosoma → grúa: organiza la estructura (las vigas) y ayuda a repartirlo todo. */
+const Grua: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round" strokeLinecap="round">
+    <rect x={-30} y={34} width={30} height={12} fill={tono(color, -0.3)} stroke={TINTA} strokeWidth={3.5} />
+    <path d="M-15 34 V-36 M-42 -36 H44 M-15 -48 L-42 -36 M-15 -48 L40 -36" fill="none" stroke={TINTA} strokeWidth={10} />
+    <path d="M-15 34 V-36 M-42 -36 H44 M-15 -48 L-42 -36 M-15 -48 L40 -36" fill="none" stroke={color} strokeWidth={5} />
+    <path d="M-15 30 L-9 22 L-15 14 L-9 6 L-15 -2 L-9 -10 L-15 -18 L-9 -26" fill="none" stroke={TINTA} strokeWidth={2} />
+    <path d="M30 -36 V2" stroke={TINTA} strokeWidth={2.5} />
+    <rect x={22} y={2} width={16} height={12} fill="#B9BEC7" stroke={TINTA} strokeWidth={3} />
+    <rect x={-44} y={-42} width={10} height={14} fill={tono(color, -0.3)} stroke={TINTA} strokeWidth={2.5} />
+  </g>
+);
+
+/** Citoesqueleto → estructura de vigas metálicas (icono). */
+const Vigas: FC<PropsDibujo> = ({ color }) => (
+  <g fill="none" strokeLinecap="square">
+    <path d="M-80 -60 L80 60 M80 -60 L-80 60 M-80 0 H80 M0 -60 V60" stroke={color} strokeWidth={5} />
+    <path d="M-80 -60 H80 V60 H-80 Z M-80 0 H80 M0 -60 V60" stroke={TINTA} strokeWidth={14} />
+    <path d="M-80 -60 H80 V60 H-80 Z M-80 0 H80 M0 -60 V60" stroke={color} strokeWidth={8} />
+  </g>
+);
+
+/**
+ * Flagelo → hélice: un eje que sale del borde (x = -60) con una hélice al final, para
+ * que la ciudad o la fábrica puedan moverse.
+ */
+const Helice: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round" className="gira-helice">
+    <rect x={-60} y={-6} width={86} height={12} fill="#B9BEC7" stroke={TINTA} strokeWidth={3.5} />
+    <path d="M30 0 C24 -14 30 -36 42 -38 C50 -30 42 -10 30 0 Z M30 0 C24 14 30 36 42 38 C50 30 42 10 30 0 Z" fill={color} stroke={TINTA} strokeWidth={3.5} />
+    <circle cx={30} cy={0} r={9} fill={tono(color, -0.25)} stroke={TINTA} strokeWidth={3.5} />
+  </g>
+);
+
 export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
+  refineria: Refineria,
+  bidonToxico: BidonToxico,
+  grua: Grua,
+  vigas: Vigas,
+  helice: Helice,
   ayuntamiento: Ayuntamiento,
   planos: Planos,
   taller: Taller,

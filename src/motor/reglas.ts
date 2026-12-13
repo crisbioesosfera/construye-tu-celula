@@ -19,6 +19,13 @@ export function buscarCelula(datos: Datos, id: string): TipoCelula {
  * El orgánulo tal y como es en un tipo de célula (porCelula) y, si se dice el nivel,
  * con los cambios de los niveles alcanzados (porNivel).
  */
+/** Escala de las piezas en un nivel (la del nivel más alto de «escalaPiezas» que no lo pase). */
+export function escalaPiezas(datos: Datos, nivel: number): number {
+  const tabla = datos.juego.escalaPiezas ?? {};
+  const n = Object.keys(tabla).map(Number).filter((k) => k <= nivel).sort((a, b) => b - a)[0];
+  return n === undefined ? 1 : tabla[n];
+}
+
 export function version(datos: Datos, id: string, tipoCelula: string, nivel?: number): Organulo {
   const o = buscar(datos, id);
   const cambios = [o.porCelula?.[tipoCelula]];
@@ -32,7 +39,8 @@ export function version(datos: Datos, id: string, tipoCelula: string, nivel?: nu
     const { particulas, ...resto } = v;
     r = { ...r, ...resto, particulas: particulas === null ? undefined : (particulas ?? r.particulas) };
   }
-  return r;
+  const escala = nivel === undefined || r.capa !== "pieza" ? 1 : escalaPiezas(datos, nivel);
+  return escala === 1 ? r : { ...r, tamano: (r.tamano ?? 1) * escala };
 }
 
 export const unidades = (estado: EstadoCelula, id: string) => estado.unidades[id] ?? 0;
@@ -44,7 +52,8 @@ export const organulosDelNivel = (datos: Datos, nivel: number) =>
 
 /** Requisitos directos que aún no están puestos. */
 export function requisitosQueFaltan(datos: Datos, estado: EstadoCelula, id: string): Organulo[] {
-  return buscar(datos, id)
+  // Los requisitos pueden cambiar según la célula (p. ej. el flagelo: centrosoma en la animal).
+  return version(datos, id, estado.tipoCelula)
     .requisitos.filter((r) => !estaPuesto(estado, r))
     .map((r) => buscar(datos, r));
 }
@@ -69,7 +78,7 @@ export function comprobarColocacion(datos: Datos, estado: EstadoCelula, id: stri
 export function cadenaCompleta(datos: Datos, estado: EstadoCelula, id: string, vistos = new Set<string>()): boolean {
   if (vistos.has(id)) return true; // por si alguien escribe un ciclo en el JSON
   vistos.add(id);
-  return buscar(datos, id).requisitos.every(
+  return version(datos, id, estado.tipoCelula).requisitos.every(
     (r) => estaPuesto(estado, r) && cadenaCompleta(datos, estado, r, vistos),
   );
 }

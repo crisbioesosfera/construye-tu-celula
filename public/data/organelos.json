@@ -48,6 +48,22 @@
         "dibujo": "transportador",
         "nombre": "Transportadores de membrana",
         "color": "#8E6CCF"
+      },
+      "porNivel": {
+        "3": {
+          "animal": {
+            "barras": {
+              "integridad": 65,
+              "alimento": 100
+            }
+          },
+          "vegetal": {
+            "barras": {
+              "integridad": 50,
+              "alimento": 100
+            }
+          }
+        }
       }
     },
     {
@@ -74,6 +90,15 @@
       "capa": "exterior",
       "alQuitar": {
         "mensaje": "Sin pared, la célula pierde su forma fija y queda menos protegida."
+      },
+      "porNivel": {
+        "3": {
+          "vegetal": {
+            "barras": {
+              "integridad": 20
+            }
+          }
+        }
       }
     },
     {
@@ -712,6 +737,254 @@
         }
       ],
       "alMaximo": "No hace falta añadir más lisosomas: con los que hay, la célula se mantiene limpia."
+    },
+    {
+      "id": "citoesqueleto",
+      "nombre": "Citoesqueleto",
+      "articulo": "el",
+      "texto": "Red de fibras que sostiene la célula y por la que se mueven sus orgánulos.",
+      "explicacion": "Es una red de fibras de proteína que recorre todo el citoplasma, como un esqueleto por dentro. Da forma a la célula y la hace resistente, y además sirve de «raíles»: por sus fibras se desplazan los orgánulos y las vesículas.",
+      "alPoner": "Ya tienes citoesqueleto: una red de fibras sostiene la célula por dentro.",
+      "porQueAntes": "sus fibras recorren todo el citoplasma",
+      "requisitos": [
+        "citoplasma"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 3,
+      "maxUnidades": 1,
+      "barras": {
+        "integridad": 35
+      },
+      "dibujo": "citoesqueleto",
+      "color": "#5B7DB8",
+      "capa": "fondo",
+      "patron": "fibras",
+      "alQuitar": {
+        "mensaje": "Sin citoesqueleto, la célula pierde su sostén interno y se vuelve más frágil."
+      },
+      "siFalta": "Sin citoesqueleto, la célula no tiene sostén por dentro: está más frágil.",
+      "porCelula": {
+        "animal": {
+          "funcionaCon": [
+            {
+              "unoDe": [
+                "centrosoma"
+              ],
+              "aguante": 8
+            }
+          ]
+        },
+        "vegetal": {
+          "barras": {
+            "integridad": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "reticuloLiso",
+      "nombre": "Retículo endoplasmático liso",
+      "articulo": "el",
+      "texto": "Red de tubos sin ribosomas que fabrica lípidos y destruye sustancias tóxicas.",
+      "explicacion": "Es una red de tubos que continúa el retículo rugoso, pero sin ribosomas: por eso se ve liso. Fabrica lípidos (grasas), como los que forman las membranas, y destruye sustancias tóxicas. Las células del hígado, que limpian la sangre de tóxicos, tienen muchísimo.",
+      "alPoner": "Ya tienes retículo liso: fabrica lípidos y empieza a destruir sustancias tóxicas.",
+      "porQueAntes": "es una prolongación del retículo rugoso",
+      "requisitos": [
+        "reticulo"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 3,
+      "maxUnidades": 1,
+      "barras": {
+        "desintoxicacion": 40
+      },
+      "dibujo": "reticuloLiso",
+      "color": "#EBA3C6",
+      "capa": "pieza",
+      "tamano": 0.62,
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "reticulo"
+          ],
+          "aguante": 6
+        }
+      ],
+      "alQuitar": {
+        "mensaje": "Sin retículo liso, las sustancias tóxicas se acumulan y no se fabrican lípidos."
+      },
+      "siFalta": "Sin retículo rugoso, el liso deja de funcionar: es su continuación.",
+      "posiciones": [
+        {
+          "x": 487,
+          "y": 230,
+          "giro": -12
+        }
+      ],
+      "porCelula": {
+        "vegetal": {
+          "posiciones": [
+            {
+              "x": 282,
+              "y": 258,
+              "giro": -40
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "peroxisomas",
+      "nombre": "Peroxisomas",
+      "articulo": "los",
+      "texto": "Bolsitas que destruyen sustancias tóxicas, como el agua oxigenada.",
+      "explicacion": "Son bolsitas pequeñas, parecidas a los lisosomas, pero llenas de otras sustancias (enzimas). Destruyen sustancias tóxicas. Por ejemplo, convierten el agua oxigenada, que es dañina para la célula, en agua y oxígeno.",
+      "alPoner": "Ya tienes peroxisomas: destruyen sustancias tóxicas, como el agua oxigenada.",
+      "alPonerOtra": "Más peroxisomas, menos sustancias tóxicas.",
+      "porQueAntes": "sus enzimas se fabrican siguiendo las instrucciones del núcleo",
+      "requisitos": [
+        "nucleo"
+      ],
+      "celulas": [
+        "animal",
+        "vegetal"
+      ],
+      "nivel": 3,
+      "maxUnidades": 3,
+      "barras": {
+        "desintoxicacion": 20
+      },
+      "dibujo": "peroxisoma",
+      "color": "#7FA62B",
+      "capa": "pieza",
+      "tamano": 0.85,
+      "funcionaCon": [
+        {
+          "unoDe": [
+            "nucleo"
+          ],
+          "aguante": 15
+        }
+      ],
+      "alQuitar": {
+        "mensaje": "Sin peroxisomas, el agua oxigenada y otras sustancias tóxicas se van acumulando."
+      },
+      "alMaximo": "No hace falta añadir más peroxisomas: con los que hay, las sustancias tóxicas se destruyen a tiempo.",
+      "nombrePlural": "Peroxisomas",
+      "posiciones": [
+        {
+          "x": 587,
+          "y": 313,
+          "giro": -29
+        },
+        {
+          "x": 584,
+          "y": 423,
+          "giro": -15
+        },
+        {
+          "x": 566,
+          "y": 588,
+          "giro": -28
+        }
+      ],
+      "porCelula": {
+        "vegetal": {
+          "posiciones": [
+            {
+              "x": 634,
+              "y": 545,
+              "giro": 39
+            },
+            {
+              "x": 643,
+              "y": 286,
+              "giro": 33
+            },
+            {
+              "x": 524,
+              "y": 494,
+              "giro": -8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "centrosoma",
+      "nombre": "Centrosoma",
+      "articulo": "el",
+      "texto": "Organiza las fibras del citoesqueleto. Tiene dos centriolos.",
+      "explicacion": "Está cerca del núcleo y tiene dos centriolos: dos cilindros pequeños colocados en ángulo recto. Organiza las fibras del citoesqueleto y, cuando la célula se divide, ayuda a repartir el material del núcleo entre las dos células hijas. Las células vegetales no tienen centrosoma con centriolos.",
+      "alPoner": "Ya tienes centrosoma: organiza las fibras del citoesqueleto.",
+      "porQueAntes": "está junto al núcleo y organiza el citoesqueleto",
+      "requisitos": [
+        "nucleo"
+      ],
+      "celulas": [
+        "animal"
+      ],
+      "nivel": 3,
+      "maxUnidades": 1,
+      "barras": {},
+      "dibujo": "centrosoma",
+      "color": "#3BA8A0",
+      "capa": "pieza",
+      "tamano": 0.8,
+      "alQuitar": {
+        "mensaje": "Sin centrosoma, nadie organiza las fibras del citoesqueleto y la célula se debilita."
+      },
+      "siFalta": "Sin centrosoma, las fibras del citoesqueleto se desorganizan y dejan de sostener la célula.",
+      "posiciones": [
+        {
+          "x": 309,
+          "y": 366,
+          "giro": -3
+        }
+      ]
+    },
+    {
+      "id": "flagelo",
+      "nombre": "Flagelo",
+      "articulo": "el",
+      "texto": "Cola larga que se mueve y hace que la célula se desplace.",
+      "explicacion": "Es una prolongación larga que sale de la célula y se mueve como un látigo (o, en las bacterias, girando como una hélice). Sirve para nadar. No todas las células tienen flagelo: lo tienen, por ejemplo, los espermatozoides y muchas bacterias. Algunas células tienen muchos pelitos cortos parecidos, los cilios.",
+      "alPoner": "Ya tienes flagelo: tu célula puede nadar. Ojo: muchas células no tienen, pero los espermatozoides sí.",
+      "porQueAntes": "en las células animales crece a partir de un centriolo del centrosoma",
+      "requisitos": [
+        "centrosoma"
+      ],
+      "celulas": [
+        "animal",
+        "bacteria"
+      ],
+      "nivel": 3,
+      "maxUnidades": 1,
+      "barras": {},
+      "dibujo": "flagelo",
+      "color": "#C77DDB",
+      "capa": "apendice",
+      "tamano": 0.75,
+      "angulo": 215,
+      "alQuitar": {
+        "mensaje": "Sin flagelo, la célula ya no puede nadar (aunque puede seguir viviendo)."
+      },
+      "porCelula": {
+        "bacteria": {
+          "requisitos": [
+            "membrana"
+          ],
+          "angulo": 205,
+          "alPoner": "Ya tienes flagelo: gira como una hélice y la bacteria puede nadar. No todas las bacterias tienen.",
+          "porQueAntes": "sale de la membrana de la bacteria"
+        }
+      }
     }
   ]
 }

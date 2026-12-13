@@ -11,25 +11,32 @@ const leer = (f: string) => JSON.parse(readFileSync(new URL(`../../public/data/$
 const organelos: Organulo[] = leer("organelos.json").organelos;
 const celulas: TipoCelula[] = leer("celulas.json").celulas;
 const vistas: AjustesVistas = leer("vistas.json");
+const escalaPiezas: Record<string, number> = leer("juego.json").escalaPiezas ?? {};
+
+/** Escala de las piezas en un nivel (como escalaPiezas en el motor). */
+const escalaDe = (nivel: number) =>
+  escalaPiezas[Math.max(0, ...Object.keys(escalaPiezas).map(Number).filter((k) => k <= nivel))] ?? 1;
+const niveles = [...new Set(organelos.map((o) => o.nivel))].sort((a, b) => a - b);
 
 /** Hueco mínimo que queremos ver entre pieza y pieza, o entre pieza y membrana. */
 const AIRE = 6;
 
 interface Elipse { nombre: string; id: string; x: number; y: number; rx: number; ry: number; giro: number; rodea?: string }
 
-/** Las piezas de una célula llena. En las vistas ciudad y fábrica, con su dibujo y sin girar. */
-function piezasDe(celula: string, vista?: string): Elipse[] {
+/** Las piezas de una célula llena en un nivel. En las vistas ciudad y fábrica, con su dibujo y sin girar. */
+function piezasDe(celula: string, vista: string | undefined, nivel: number): Elipse[] {
+  const escala = escalaDe(nivel);
   return organelos
-    .filter((o) => o.capa === "pieza" && o.celulas.includes(celula))
+    .filter((o) => o.capa === "pieza" && o.celulas.includes(celula) && o.nivel <= nivel)
     .flatMap((base) => {
       const o = { ...base, ...base.porCelula?.[celula] } as Organulo;
       const e = vista ? vistas.equivalencias[o.id]?.[vista] : undefined;
       const m = medidasDibujo[e ? (e.porCelula?.[celula]?.dibujo ?? e.dibujo) : o.dibujo];
-      const t = o.tamano ?? 1;
+      const t = (o.tamano ?? 1) * escala;
       // En la vista célula, lo que envuelve a otra pieza (el retículo) es un círculo a su alrededor.
       if (!vista && o.envuelve) {
         const c = { ...organelos.find((x) => x.id === o.envuelve!.organulo)!, ...organelos.find((x) => x.id === o.envuelve!.organulo)!.porCelula?.[celula] } as Organulo;
-        const p = c.posiciones![0], r = ANILLO.exterior * (c.tamano ?? 1);
+        const p = c.posiciones![0], r = ANILLO.exterior * (c.tamano ?? 1) * escala;
         return [{ nombre: `${o.id} (alrededor de ${c.id})`, id: o.id, x: p.x, y: p.y, giro: 0, rx: r, ry: r, rodea: c.id }];
       }
       return (o.posiciones ?? []).slice(0, o.maxUnidades).map((p, i) => ({
@@ -64,13 +71,15 @@ function cabe(e: Elipse, c: TipoCelula, arrugada: boolean) {
   });
 }
 
-const casos = celulas.flatMap((c) => [
-  [c.id, c, undefined] as const,
-  ...vistas.vistas.slice(1).map((v) => [`${c.id} (vista ${v.id})`, c, v.id] as const),
-]);
+const casos = niveles.flatMap((n) =>
+  celulas.flatMap((c) => [
+    [`${c.id}, nivel ${n}`, c, undefined, n] as const,
+    ...vistas.vistas.slice(1).map((v) => [`${c.id}, nivel ${n} (vista ${v.id})`, c, v.id, n] as const),
+  ]),
+);
 
-describe.each(casos)("posiciones en la célula %s", (_, c, vista) => {
-  const piezas = piezasDe(c.id, vista);
+describe.each(casos)("posiciones en la célula %s", (_, c, vista, nivel) => {
+  const piezas = piezasDe(c.id, vista, nivel);
 
   it("ninguna toca la membrana (tenga o no pared)", () => {
     expect(piezas.filter((p) => !cabe(p, c, false)).map((p) => p.nombre)).toEqual([]);

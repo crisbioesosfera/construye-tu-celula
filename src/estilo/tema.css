@@ -718,3 +718,10 @@ button { font: inherit; color: inherit; }
   .tarjeta-juego-texto, .tarjeta-juego-extra { flex-basis: 100%; }
   .etiqueta-ultima { right: 1rem; }
 }
+
+/* Apéndices que se mueven solos: el flagelo ondea y la hélice gira. */
+.ondea { transform-origin: -92px 0; animation: ondear 0.7s ease-in-out infinite alternate; }
+@keyframes ondear { from { transform: rotate(-10deg) scaleY(1); } to { transform: rotate(10deg) scaleY(-1); } }
+.gira-helice path { transform-origin: 30px 0; animation: girar-helice 0.35s linear infinite; }
+@keyframes girar-helice { from { transform: scaleY(1); } 50% { transform: scaleY(0.15); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .ondea, .gira-helice path { animation: none; } }

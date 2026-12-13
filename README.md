@@ -172,3 +172,14 @@ más cercano): las proteínas dan la vuelta por los sacos y salen por ahí. En c
 propio sitio (`posiciones`). Las medidas del anillo están en `dibujos/nombres.ts` → `ANILLO`, y la prueba
 de posiciones lo trata como un círculo alrededor del núcleo.
 
+
+## Nivel 3 (orgánulos expertos)
+- Retículo liso, peroxisomas, centrosoma (solo animal), citoesqueleto y flagelo (animal y bacteria).
+  Barra nueva «Desintoxicación» (retículo liso + peroxisomas). En el nivel 3 la integridad se
+  reparte entre membrana, pared y citoesqueleto (`porNivel` de membrana y pared).
+- `juego.escalaPiezas` (`{"3": 0.86}`): a partir de ese nivel las piezas se dibujan más pequeñas
+  para que quepan las nuevas; las de antes conservan su sitio. `posiciones.test.ts` comprueba cada nivel.
+- Capa `fondo` con `patron` propio (`fibras`; en ciudad/fábrica `vigas`): los patrones de
+  `SOLO_TRAZO` se dibujan encima del citoplasma sin taparlo.
+- Capa nueva `apendice` (el flagelo): sale del borde en el ángulo `angulo` (grados), por fuera de
+  la pared si la hay. Su dibujo va tumbado, enganchado por la izquierda.

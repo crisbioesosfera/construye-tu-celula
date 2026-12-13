@@ -194,7 +194,22 @@ const Barrera: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+
+/** Retículo liso → línea de aceites y filtros: depósito de aceite, tubería y filtro. */
+const LineaFiltros: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <path d="M-20 4 H22" stroke={TINTA} strokeWidth={10} />
+    <path d="M-20 4 H22" stroke="#B9BEC7" strokeWidth={5} />
+    <rect x={-56} y={-30} width={40} height={60} rx={8} fill={color} stroke={TINTA} strokeWidth={4} />
+    <path d="M-48 -12 H-24" stroke={tono(color, -0.3)} strokeWidth={3} />
+    <path d="M-36 2 c-7 10 7 10 0 0 Z" fill="#F5B82E" stroke={TINTA} strokeWidth={2} />
+    <path d="M18 -26 H54 L44 0 V26 H28 V0 Z" fill={tono(color, 0.4)} stroke={TINTA} strokeWidth={4} />
+    <path d="M24 -16 H48 M28 -8 H44" stroke={tono(color, -0.25)} strokeWidth={2.5} />
+  </g>
+);
+
 export const dibujosFabrica: Record<string, FC<PropsDibujo>> = {
+  lineaFiltros: LineaFiltros,
   despacho: Despacho,
   manuales: Manuales,
   montaje: Montaje,

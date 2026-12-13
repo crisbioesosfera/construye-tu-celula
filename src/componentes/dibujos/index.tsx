@@ -250,6 +250,75 @@ const Transportador: FC<PropsDibujo> = ({ color }) => (
   </g>
 );
 
+
+/** Retículo liso: red de tubos ramificados, sin ribosomas. */
+const ReticuloLiso: FC<PropsDibujo> = ({ color }) => {
+  const d = "M-60 -14 C-40 -34 -20 -30 -6 -14 C8 2 26 4 40 -12 C50 -24 58 -26 62 -22 M-6 -14 C-14 6 -8 22 8 30 C22 36 40 30 52 20 M-54 22 C-40 6 -28 10 -14 2 M26 4 C30 -10 24 -26 14 -34";
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={TINTA} strokeWidth={20} />
+      <path d={d} stroke={color} strokeWidth={13} />
+      <path d={d} stroke={tono(color, 0.55)} strokeWidth={4} />
+    </g>
+  );
+};
+
+/** Peroxisoma: bolsita con un cristal de enzimas en el centro. */
+const Peroxisoma: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <circle r={22} fill={tono(color, 0.45)} stroke={TINTA} strokeWidth={5} />
+    <path d="M0 -10 L10 0 L0 10 L-10 0 Z" fill={tono(color, -0.25)} stroke={TINTA} strokeWidth={2.5} />
+    <path d="M-13 -11 A 17 17 0 0 1 -2 -17" fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+  </g>
+);
+
+/** Centrosoma: dos centriolos (cilindros de tubos) en ángulo recto, dentro de un halo. */
+const Centrosoma: FC<PropsDibujo> = ({ color }) => {
+  const centriolo = (x: number, y: number, w: number, h: number, k: string) => (
+    <g key={k}>
+      <rect x={x} y={y} width={w} height={h} rx={4} fill={color} stroke={TINTA} strokeWidth={4} />
+      {w > h
+        ? [1, 2, 3].map((i) => <path key={i} d={`M${x + (w * i) / 4} ${y + 3} V${y + h - 3}`} stroke={tono(color, -0.35)} strokeWidth={2.5} />)
+        : [1, 2, 3].map((i) => <path key={i} d={`M${x + 3} ${y + (h * i) / 4} H${x + w - 3}`} stroke={tono(color, -0.35)} strokeWidth={2.5} />)}
+    </g>
+  );
+  return (
+    <g>
+      <circle r={32} fill={tono(color, 0.7)} stroke={tono(color, 0.2)} strokeWidth={3} strokeDasharray="5 5" />
+      {centriolo(-24, -18, 32, 14, "a")}
+      {centriolo(4, -10, 14, 32, "b")}
+    </g>
+  );
+};
+
+/** Citoesqueleto (icono): fibras largas que se cruzan dentro de la célula. */
+const Citoesqueleto: FC<PropsDibujo> = ({ color }) => (
+  <g fill="none" strokeLinecap="round">
+    <ellipse rx={88} ry={72} fill="#E8F3FA" stroke={TINTA} strokeWidth={BORDE} />
+    {["M-80 -20 Q-10 -60 78 -10", "M-60 50 Q0 -20 70 40", "M-30 -66 Q10 0 -10 70", "M30 -64 Q-20 10 40 66", "M-84 16 Q0 20 84 8"].map((d, i) => (
+      <g key={i}>
+        <path d={d} stroke={TINTA} strokeWidth={i % 2 ? 6 : 9} />
+        <path d={d} stroke={color} strokeWidth={i % 2 ? 3 : 5} />
+      </g>
+    ))}
+  </g>
+);
+
+/**
+ * Flagelo: cola larga y ondulada. Va tumbado: sale del borde de la célula por la izquierda
+ * (x = -95) y se aleja hacia la derecha (hacia fuera).
+ */
+const Flagelo: FC<PropsDibujo> = ({ color }) => {
+  const d = "M-92 0 C-70 -22 -50 -22 -30 0 C-10 22 10 22 30 0 C50 -22 70 -22 90 -4";
+  return (
+    <g fill="none" strokeLinecap="round" className="ondea">
+      <path d={d} stroke={TINTA} strokeWidth={17} />
+      <path d={d} stroke={color} strokeWidth={10} />
+      <circle cx={-90} cy={0} r={9} fill={tono(color, -0.2)} stroke={TINTA} strokeWidth={3.5} />
+    </g>
+  );
+};
+
 /** Componente de cada dibujo. Su radio está en nombres.ts (radiosDibujo). */
 const componentes: Record<string, FC<PropsDibujo>> = {
   membrana: Membrana,
@@ -266,6 +335,11 @@ const componentes: Record<string, FC<PropsDibujo>> = {
   transportador: Transportador,
   golgi: Golgi,
   lisosoma: Lisosoma,
+  reticuloLiso: ReticuloLiso,
+  peroxisoma: Peroxisoma,
+  centrosoma: Centrosoma,
+  citoesqueleto: Citoesqueleto,
+  flagelo: Flagelo,
   ...dibujosCiudad,
   ...dibujosFabrica,
 };

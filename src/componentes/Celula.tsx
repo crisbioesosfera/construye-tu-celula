@@ -158,8 +158,44 @@ function Trazo({ d, color, grosor, linea }: { d: string; color: string; grosor: 
   );
 }
 
-/** Dibujo del suelo dentro de la célula: granitos (citoplasma), calles o baldosas. */
+/** Patrones que se dibujan encima de otro fondo, sin rellenar (p. ej. el citoesqueleto). */
+const SOLO_TRAZO = new Set(["fibras", "vigas"]);
+
+/** Red de fibras del citoesqueleto: unas líneas largas que cruzan la célula y se mueven un poco. */
+const FIBRAS = Array.from({ length: 16 }, (_, i) => {
+  const r = aleatorio(i * 7 + 3);
+  r(); const a = ((i * 0.618 + r() * 0.3) % 1) * Math.PI, x = CENTRO.x + (r() - 0.5) * 760, y = CENTRO.y + (r() - 0.5) * 520;
+  return { x, y, dx: Math.cos(a) * 520, dy: Math.sin(a) * 520, curva: (r() - 0.5) * 140, fase: r() * 6 };
+});
+
+/** Dibujo del suelo dentro de la célula: granitos (citoplasma), calles, baldosas, fibras o vigas. */
 function Patron({ patron, color, t }: { patron: string; color: string; t: number }) {
+  if (patron === "fibras") {
+    return (
+      <g fill="none" strokeLinecap="round" opacity={0.45}>
+        {FIBRAS.map((f, i) => {
+          const c = f.curva * (1 + 0.15 * Math.sin(t * 0.6 + f.fase));
+          const d = `M${f.x - f.dx} ${f.y - f.dy} Q${f.x - f.dy * c / 520} ${f.y + f.dx * c / 520} ${f.x + f.dx} ${f.y + f.dy}`;
+          return <path key={i} d={d} stroke={color} strokeWidth={i % 3 ? 2.5 : 5} />;
+        })}
+      </g>
+    );
+  }
+  if (patron === "vigas") {
+    const d = [
+      ...Array.from({ length: 6 }, (_, i) => `M${CENTRO.x - 450 + i * 180} 0 V800`),
+      ...Array.from({ length: 5 }, (_, i) => `M0 ${CENTRO.y - 360 + i * 180} H1000`),
+    ].join(" ");
+    const cruces = Array.from({ length: 5 }, (_, i) => CENTRO.x - 450 + i * 180).flatMap((x) =>
+      Array.from({ length: 4 }, (_, j) => CENTRO.y - 360 + j * 180).map((y) => `M${x} ${y} L${x + 180} ${y + 180} M${x + 180} ${y} L${x} ${y + 180}`));
+    return (
+      <g fill="none" opacity={0.5}>
+        <path d={cruces.join(" ")} stroke={color} strokeWidth={2.5} />
+        <path d={d} stroke={TINTA} strokeWidth={9} />
+        <path d={d} stroke={color} strokeWidth={5} />
+      </g>
+    );
+  }
   if (patron === "calles") {
     const horizontales = [CENTRO.y - 140, CENTRO.y + 125];
     const verticales = [CENTRO.x - 190, CENTRO.x + 10, CENTRO.x + 210];
@@ -258,6 +294,7 @@ export const Celula: FC<Props> = ({
   const membrana = datos.organelos.find((o) => o.capa === "contorno")!;
   const pared = datos.organelos.find((o) => o.capa === "exterior" && estaPuesto(estado, o.id));
   const fondos = datos.organelos.filter((o) => o.capa === "fondo");
+  const apendices = datos.organelos.filter((o) => o.capa === "apendice").map(v);
   const piezas = datos.organelos.filter((o) => o.capa === "pieza").map(v).sort((a, b) => area(b) - area(a));
   const hayCelula = estaPuesto(estado, membrana.id);
 
@@ -309,7 +346,7 @@ export const Celula: FC<Props> = ({
       girar: a.real,
       titulo: `${a.nombre} — ${enOtrasVistas(datos, o.id, vistaId, estado.tipoCelula)}`,
       linea: e?.linea ?? (o.capa === "contorno" ? "fina" : "discontinua"),
-      patron: e?.patron ?? "granitos",
+      patron: e?.patron ?? o.patron ?? "granitos",
     };
   };
 
@@ -373,7 +410,7 @@ export const Celula: FC<Props> = ({
                 <path d={borde} fill="#FBFCFD" />
                 {fondos.filter((o) => estaPuesto(estado, o.id)).map((o) => (
                   <g key={o.id} clipPath="url(#interior)" className={`fondo ${situacionUnidad(datos, estado, o.id, 0, ahora)}`}>
-                    <path d={borde} fill={a(o).color} />
+                    {!SOLO_TRAZO.has(a(o).patron!) && <path d={borde} fill={a(o).color} />}
                     <Patron patron={a(o).patron!} color={a(o).color} t={t} />
                   </g>
                 ))}
@@ -433,6 +470,23 @@ export const Celula: FC<Props> = ({
               const a = aspectoEn(vista)(o);
               return { largo: medidasDibujo[a.dibujo]?.rx ?? 70, girar: a.girar, conexion: !!equivalente(datos, o.id, vista, estado.tipoCelula)?.conexion };
             }} />
+          {/* Apéndices (el flagelo): salen del borde hacia fuera, por debajo de él. */}
+          {capas.map((c) =>
+            apendices.filter((o) => estaPuesto(estado, o.id)).map((o) => {
+              const a = aspectoEn(c.vista)(o);
+              const D = dibujos[a.dibujo]?.Dibujo;
+              const p = puntoDelBorde(((o.angulo ?? 180) * Math.PI) / 180, t, { ...forma, arrugada, hacia: pared ? SEPARACION_PARED : 0 });
+              return D && (
+                <g key={`ap-${c.vista}-${o.id}`} opacity={c.opacidad * c.pieza(0)}
+                  className={`pieza ${situacionUnidad(datos, estado, o.id, 0, ahora)}`}
+                  transform={`translate(${p.x} ${p.y}) rotate(${p.haciaFuera}) scale(${o.tamano ?? 1}) translate(${(medidasDibujo[a.dibujo]?.rx ?? 0) - 4} 0)`}
+                  onPointerDown={(e) => empezarArrastre(e, o.id, "celula")}>
+                  <title>{a.titulo}</title>
+                  <D color={a.color} />
+                </g>
+              );
+            }),
+          )}
           {/* El borde (membrana, muralla, valla), encima de todo. */}
           {capas.map((c) => (
             <g key={`borde-${c.vista}`} opacity={c.opacidad}>

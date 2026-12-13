@@ -276,6 +276,102 @@
         "alPoner": "Ya hay equipo de reciclaje: la fábrica empieza a estar limpia.",
         "alMaximo": "No hacen falta más equipos de reciclaje: con los que hay, todo está limpio."
       }
+    },
+    "citoesqueleto": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Estructura de vigas",
+        "dibujo": "vigas",
+        "color": "#7C8794",
+        "patron": "vigas",
+        "texto": "Vigas de acero que sostienen la ciudad y por las que se mueven las cosas.",
+        "alPoner": "Ya hay estructura de vigas: la ciudad está sostenida por dentro."
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Estructura metálica",
+        "dibujo": "vigas",
+        "color": "#7C8794",
+        "patron": "vigas",
+        "texto": "Vigas y raíles que sostienen la nave y por los que se mueven las cosas.",
+        "alPoner": "Ya hay estructura metálica: la nave está sostenida por dentro."
+      }
+    },
+    "reticuloLiso": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Refinería",
+        "dibujo": "refineria",
+        "color": "#EBA3C6",
+        "texto": "Fabrica aceites y grasas y limpia las sustancias tóxicas.",
+        "alPoner": "Ya hay refinería: se fabrican aceites y se limpian los tóxicos."
+      },
+      "fabrica": {
+        "articulo": "la",
+        "nombre": "Línea de aceites y filtros",
+        "dibujo": "lineaFiltros",
+        "color": "#EBA3C6",
+        "texto": "Prepara aceites y grasas, y filtra las sustancias tóxicas.",
+        "alPoner": "Ya hay línea de aceites y filtros: se preparan aceites y se filtran los tóxicos."
+      }
+    },
+    "peroxisomas": {
+      "ciudad": {
+        "articulo": "los",
+        "nombre": "Contenedores de residuos tóxicos",
+        "dibujo": "bidonToxico",
+        "color": "#7FA62B",
+        "texto": "Recogen y neutralizan los productos peligrosos.",
+        "alPoner": "Ya hay contenedores de residuos tóxicos: los productos peligrosos se neutralizan.",
+        "alMaximo": "No hacen falta más contenedores de tóxicos: con los que hay, todo se neutraliza a tiempo.",
+        "nombrePlural": "Contenedores de residuos tóxicos"
+      },
+      "fabrica": {
+        "articulo": "los",
+        "nombre": "Bidones neutralizadores",
+        "dibujo": "bidonToxico",
+        "color": "#7FA62B",
+        "texto": "Neutralizan los productos químicos peligrosos.",
+        "alPoner": "Ya hay bidones neutralizadores: los productos peligrosos dejan de serlo.",
+        "alMaximo": "No hacen falta más bidones neutralizadores: con los que hay, todo se neutraliza a tiempo.",
+        "nombrePlural": "Bidones neutralizadores"
+      }
+    },
+    "centrosoma": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Grúa de obras",
+        "dibujo": "grua",
+        "color": "#3BA8A0",
+        "texto": "Coloca y organiza las vigas de la ciudad.",
+        "alPoner": "Ya hay grúa de obras: las vigas de la ciudad están bien colocadas."
+      },
+      "fabrica": {
+        "articulo": "el",
+        "nombre": "Puente grúa",
+        "dibujo": "grua",
+        "color": "#3BA8A0",
+        "texto": "Coloca y organiza la estructura metálica de la nave.",
+        "alPoner": "Ya hay puente grúa: la estructura metálica está bien colocada."
+      }
+    },
+    "flagelo": {
+      "ciudad": {
+        "articulo": "la",
+        "nombre": "Hélice",
+        "dibujo": "helice",
+        "color": "#C77DDB",
+        "texto": "Mueve la ciudad entera de un sitio a otro.",
+        "alPoner": "Ya hay hélice: ¡la ciudad puede viajar!"
+      },
+      "fabrica": {
+        "articulo": "el",
+        "nombre": "Motor de hélice",
+        "dibujo": "helice",
+        "color": "#C77DDB",
+        "texto": "Mueve la fábrica entera de un sitio a otro.",
+        "alPoner": "Ya hay motor de hélice: ¡la fábrica puede moverse!"
+      }
     }
   },
   "parejas": {
