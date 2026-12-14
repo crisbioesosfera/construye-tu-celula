@@ -240,6 +240,11 @@ button { font: inherit; color: inherit; }
   padding: 0 0.5rem;
 }
 .mensaje { pointer-events: auto; }
+/* Franja fija para los avisos encima de la célula (en pantallas anchas): la célula empieza debajo. */
+@media (min-width: 901px) {
+  .zona-celula { padding-top: 3.4rem; }
+  .mensajes { min-height: 3rem; align-items: center; }
+}
 .mensaje {
   margin: 0;
   max-width: 46rem;

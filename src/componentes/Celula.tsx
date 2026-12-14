@@ -4,6 +4,7 @@ import { useMemo, useRef, type FC } from "react";
 import { barrasVisibles, calcularBarras, estaArrugada, tieneFormaRigida } from "../motor/barras";
 import { buscarCelula, estaPuesto, segundosParaDeshacerse, situacionUnidad, unidadesActivas, version } from "../motor/reglas";
 import type { Datos, EstadoCelula, Organulo } from "../motor/tipos";
+import { aMinuscula, rellenar } from "../motor/textos";
 import { aspecto, enOtrasVistas, equivalente, puertasEn, vistaReal } from "../motor/vistas";
 import { useReloj } from "../hooks/useReloj";
 import type { Origen } from "../hooks/useArrastrar";
@@ -394,7 +395,10 @@ export const Celula: FC<Props> = ({
           <ellipse cx={CENTRO.x} cy={CENTRO.y} rx={RADIOS.x} ry={RADIOS.y} pointerEvents="all"
             className={`hueco ${recibiendo ? "recibiendo" : ""}`} />
           <text x={CENTRO.x} y={CENTRO.y} className="hueco-texto" textAnchor="middle" dominantBaseline="middle">
-            {datos.juego.textos.arrastraAqui}
+            {(() => {
+              const b = aspecto(datos, membrana.id, vista, estado.tipoCelula);
+              return rellenar(datos.juego.textos.arrastraAqui, { borde: `${b.articulo} ${aMinuscula(b.nombre)}` });
+            })()}
           </text>
         </g>
       ) : (

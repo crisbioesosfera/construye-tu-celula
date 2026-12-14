@@ -119,7 +119,7 @@
     "quitasUnidad": "Has quitado una unidad de {nombre}.",
     "seApagan": "Se apagan {lista}, que lo necesitaban.",
     "vuelvenAFuncionar": "Todo lo que dependía de {articulo} {nombre} vuelve a funcionar.",
-    "arrastraAqui": "Arrastra aquí la membrana para empezar",
+    "arrastraAqui": "Arrastra aquí {borde} para empezar",
     "empezarDeNuevo": "Empezar de nuevo",
     "verInfo": "Información sobre {articulo} {nombre}",
     "infoParaQue": "Para qué sirve",
