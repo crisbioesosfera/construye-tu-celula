@@ -203,7 +203,7 @@
         "nombre": "Depósito de agua",
         "dibujo": "deposito",
         "color": "#7FC4E8",
-        "texto": "Guarda agua y otras cosas. Lleno, mantiene la ciudad firme.",
+        "texto": "Guarda agua y mantiene la ciudad firme. También recoge y trata las aguas sucias y los desechos.",
         "alPoner": "El depósito se llena de agua: la ciudad queda firme."
       },
       "fabrica": {
@@ -211,7 +211,7 @@
         "nombre": "Almacén",
         "dibujo": "almacen",
         "color": "#7FC4E8",
-        "texto": "Guarda agua y materiales. Lleno, mantiene la fábrica firme.",
+        "texto": "Guarda agua y materiales y mantiene la fábrica firme. También guarda y trata los desechos.",
         "alPoner": "El almacén se llena: la fábrica queda firme."
       }
     },

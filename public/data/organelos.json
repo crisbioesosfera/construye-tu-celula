@@ -507,9 +507,9 @@
       "id": "vacuola",
       "nombre": "Vacuola grande",
       "articulo": "la",
-      "texto": "Almacena agua y sustancias y mantiene la célula hinchada.",
-      "explicacion": "Es como una bolsa llena de agua con sustancias disueltas, rodeada por una membrana. En las células vegetales puede ocupar casi todo el interior. Cuando está llena, empuja la membrana contra la pared y la célula queda firme. Si a la planta le falta agua, las vacuolas se vacían, las células se arrugan y la planta se pone mustia. También guarda sustancias de desecho. Las células animales tienen vacuolas, pero pequeñas.",
-      "alPoner": "La vacuola se llena de agua: la célula queda hinchada y firme.",
+      "texto": "Almacena agua y mantiene la célula hinchada. Además, limpia: guarda los desechos y los digiere.",
+      "explicacion": "Es como una bolsa llena de agua con sustancias disueltas, rodeada por una membrana. En las células vegetales puede ocupar casi todo el interior. Cuando está llena, empuja la membrana contra la pared y la célula queda firme. Si a la planta le falta agua, las vacuolas se vacían, las células se arrugan y la planta se pone mustia. Además, es la encargada de la limpieza: guarda las sustancias de desecho y tiene enzimas que digieren y reciclan restos, como hacen los lisosomas en las células animales. Las células animales tienen vacuolas, pero pequeñas.",
+      "alPoner": "La vacuola se llena de agua: la célula queda hinchada y firme. ¡Y además empieza a limpiar los desechos!",
       "requisitos": [
         "citoplasma"
       ],
