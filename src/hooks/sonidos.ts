@@ -12,14 +12,16 @@ export const SONIDOS = {
   poner: [[1047, 0.06], [1568, 0.16]],
   /** Quitar una pieza: un «blip» que baja. */
   quitar: [[784, 0.06], [523, 0.12]],
+  /** Equivocarse (pieza que no va, falta algo antes): un «bop-bop» grave y suave, nada de castigo. */
+  error: [[330, 0.08], [0, 0.03], [262, 0.14]],
   /** Paso de la guía terminado: arpegio alegre. */
   logro: [[784, 0.09], [988, 0.09], [1175, 0.09], [1568, 0.28]],
 } satisfies Record<string, Patron>;
 
 /** Timbre de cada sonido: los de piezas, redondos (seno); los avisos, más llamativos (triángulo). */
-const ONDA: Partial<Record<keyof typeof SONIDOS, OscillatorType>> = { poner: "sine", quitar: "sine", logro: "sine" };
+const ONDA: Partial<Record<keyof typeof SONIDOS, OscillatorType>> = { poner: "sine", quitar: "sine", logro: "sine", error: "sine" };
 /** Volumen relativo (los de piezas suenan muchas veces: más bajitos). */
-const VOLUMEN: Partial<Record<keyof typeof SONIDOS, number>> = { poner: 0.8, quitar: 0.7 };
+const VOLUMEN: Partial<Record<keyof typeof SONIDOS, number>> = { poner: 0.8, quitar: 0.7, error: 0.9 };
 /** Sonidos que cambian un pelín de tono cada vez, para que poner 5 seguidas no suene a máquina. */
 const VARIA: Partial<Record<keyof typeof SONIDOS, boolean>> = { poner: true };
 

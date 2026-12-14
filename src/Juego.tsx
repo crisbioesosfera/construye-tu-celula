@@ -168,7 +168,9 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     [datos, mostrar],
   );
 
-  const sacudir = () => {
+  /** La célula tiembla y suena el «bop-bop» de error (salvo si el mensaje ya trae su pitido de aviso). */
+  const sacudir = (conSonido = true) => {
+    if (conSonido) efecto("error");
     setSacudida(true);
     setTimeout(() => setSacudida(false), 450);
   };
@@ -249,7 +251,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       const cuanto = datos.misiones.puntuacion.comprobarMal;
       setEnMision({ ...enMision, puntos: restar(datos, enMision.puntos, cuanto) });
       mostrar(juntar(r.fallos[0], rellenar(t.restaPuntos, { n: cuanto })), "aviso");
-      sacudir();
+      sacudir(false);
     }
   };
 

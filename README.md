@@ -201,4 +201,5 @@ de posiciones lo trata como un círculo alrededor del núcleo.
 ## Sonidos
 - Todos se generan en el navegador (`src/hooks/sonidos.ts`, Web Audio), sin archivos. Se silencian con 🔊.
 - `poner`: «plin» al poner una pieza (cambia un pelín de tono cada vez); `quitar`: «blip» al quitar
-  una de varias; `logro`: arpegio al terminar un paso de la guía; `aviso` y `peligro`: con los mensajes.
+  una de varias; `logro`: arpegio al terminar un paso de la guía; `error`: «bop-bop» grave
+  cuando la célula tiembla por un fallo; `aviso` y `peligro`: con los mensajes.
