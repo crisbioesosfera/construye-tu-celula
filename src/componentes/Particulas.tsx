@@ -160,6 +160,19 @@ function Proteinas({ o, n, t, arrugada, destinos }: PropsTipo & { destinos: Punt
 }
 
 /**
+ * Proteínas que viajan desde «desde» a todos los destinos (p. ej. a cada aparato de Golgi), no solo
+ * al más cercano: 3 por destino, repartidas en el tiempo para que lleguen sin parar a todos.
+ */
+function viajesA(desde: Punto, destinos: Punto[], t: number, curva: number, clave: string) {
+  const orden = [...destinos].sort((a, b) => Math.hypot(a.x - desde.x, a.y - desde.y) - Math.hypot(b.x - desde.x, b.y - desde.y));
+  const total = 3 * orden.length;
+  return Array.from({ length: total }, (_, j) => (
+    <Viaje key={`${clave}${j}`} desde={desde} hasta={orden[j % orden.length]} p={frac(t * 0.28 + j / total)}
+      curva={((j % 3) - 1) * curva} />
+  ));
+}
+
+/**
  * Transporte (retículo): las proteínas recorren el orgánulo y viajan a su destino
  * (el Golgi). Si no hay destino, se quedan atascadas y se amontonan a su lado.
  */
@@ -181,9 +194,7 @@ function Transporte({ o, n, t, arrugada, destinos, atasco, forma }: PropsTipo & 
       );
     }
     if (destinos.length) {
-      const hasta = masCercano(base, destinos);
-      for (let j = 0; j < 3; j++)
-        cosas.push(<Viaje key={`v${u}-${j}`} desde={base} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={forma?.conexion ? 0 : (j - 1) * 20} />);
+      cosas.push(...viajesA(base, destinos, t, forma?.conexion ? 0 : 20, `v${u}-`));
     } else {
       // Proteínas atascadas: se amontonan a lo largo de la pieza (una fila, luego otra encima)
       // y tiemblan un poco. Cuanto más larga la pieza (p. ej. la cinta), más caben por fila.
@@ -218,9 +229,7 @@ function TransporteAnillo({ o, t, arrugada, destinos, atasco }: { o: Organulo; t
   }
   const salida = { x: p.x + Math.cos(g) * r, y: p.y + Math.sin(g) * r };
   if (destinos.length) {
-    const hasta = masCercano(salida, destinos);
-    for (let j = 0; j < 3; j++)
-      cosas.push(<Viaje key={`v${j}`} desde={salida} hasta={hasta} p={frac(t * 0.28 + j / 3)} curva={(j - 1) * 14} />);
+    cosas.push(...viajesA(salida, destinos, t, 14, "v"));
   } else {
     for (let k = 0; k < Math.floor(atasco); k++) {
       const a = k * 2.4 + 1, rr = 10 + 6 * Math.sqrt(k);
