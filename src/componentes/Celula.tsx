@@ -344,7 +344,10 @@ export const Celula: FC<Props> = ({
   const m = acumulado.current.manchas;
   acumulado.current.manchas = manchasObjetivo > m ? Math.min(manchasObjetivo, m + dt * 0.5) : Math.max(manchasObjetivo, m - dt * 3);
   const manchas = acumulado.current.manchas;
-  const viveza = 0.4 + 0.6 * ritmo;
+  // Sin energía la célula se ve apagada (gris y algo oscura); cada unidad de energía le devuelve color.
+  const minimo = datos.juego.ritmo.minimo;
+  const energia = Math.max(0, Math.min(1, (ritmo - minimo) / (1 - minimo)));
+  const colores = `saturate(${0.15 + 0.85 * energia}) brightness(${0.86 + 0.14 * energia})`;
 
   /** Cómo se dibuja cada cosa en una vista. */
   const aspectoEn = (vistaId: string) => (o: Organulo): AspectoPieza & { linea?: string; patron?: string } => {
@@ -405,7 +408,7 @@ export const Celula: FC<Props> = ({
         </g>
       ) : (
         <g data-zona="celula" onClick={clic} className={recibiendo ? "recibiendo" : ""}
-          style={{ filter: `saturate(${viveza})` }} pointerEvents={revelacion ? "none" : undefined}>
+          style={{ filter: colores, transition: "filter 0.8s ease" }} pointerEvents={revelacion ? "none" : undefined}>
           <defs>
             <clipPath id="interior"><path d={borde} /></clipPath>
           </defs>

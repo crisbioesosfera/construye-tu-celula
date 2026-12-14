@@ -195,3 +195,5 @@ de posiciones lo trata como un círculo alrededor del núcleo.
 ## Destello de energía
 - Cuando sube la barra de ritmo (`juego.ritmo.barra`, la energía), la célula se ilumina un momento
   con un halo amarillo (clase `.destello`).
+- Además, sin energía la célula se ve gris y algo oscura; cada unidad de energía le devuelve color
+  poco a poco (filtro `saturate` + `brightness` en `Celula.tsx`).
