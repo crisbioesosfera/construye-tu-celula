@@ -298,6 +298,24 @@ export interface AjustesVistas {
   };
 }
 
+/** Un paso de la construcción guiada: qué pedir y cuántas unidades hacen falta. */
+export interface PasoGuiado {
+  /** Nivel de orgánulos en el que va este paso (al cambiar, la célula sube de nivel). */
+  nivel: number;
+  organulo: string;
+  /** Unidades que tiene que haber para pasar al siguiente paso (1 si no se dice). */
+  cuantos?: number;
+  /** Lo que se le pide al alumno. */
+  pide: string;
+  /** Lo que se le dice al conseguirlo (si no, el «alPoner» del orgánulo). */
+  bien?: string;
+}
+
+/** Construcción guiada (guiada.json): los pasos de cada célula y el mensaje final. */
+export interface AjustesGuiada {
+  celulas: Record<string, { pasos: PasoGuiado[]; final: string }>;
+}
+
 export interface Datos {
   organelos: Organulo[];
   celulas: TipoCelula[];
@@ -305,6 +323,8 @@ export interface Datos {
   juego: AjustesJuego;
   misiones: AjustesMisiones;
   vistas: AjustesVistas;
+  /** Construcción guiada (opcional: sin guiada.json no sale ese modo). */
+  guiada?: AjustesGuiada;
 }
 
 export type NivelIndicador = "sinCelula" | "bien" | "debil" | "peligro";

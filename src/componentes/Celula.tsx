@@ -32,6 +32,8 @@ interface Props {
   /** Se está arrastrando esta pieza fuera de la célula. */
   sacando: string | null;
   sacudida: boolean;
+  /** Destello de luz (p. ej. al subir la energía con las mitocondrias). */
+  destello?: boolean;
   empezarArrastre: (e: React.PointerEvent, id: string, origen: Origen) => void;
   alTocarCelula: () => void;
   /** Vista en la que se dibuja (célula, ciudad, fábrica…). */
@@ -294,7 +296,7 @@ function CelulaRota({ datos, estado, rota, ahora, forma, aspectoDe }: {
 }
 
 export const Celula: FC<Props> = ({
-  datos, estado, ritmo, recibiendo, sacando, sacudida, empezarArrastre, alTocarCelula, vista, revelacion, seDeshacen = false,
+  datos, estado, ritmo, recibiendo, sacando, sacudida, destello = false, empezarArrastre, alTocarCelula, vista, revelacion, seDeshacen = false,
 }) => {
   const { t, ahora } = useReloj(ritmo);
   const tipo = buscarCelula(datos, estado.tipoCelula);
@@ -383,7 +385,7 @@ export const Celula: FC<Props> = ({
 
   return (
     <svg
-      className={`celula ${sacudida ? "sacudida" : ""}`}
+      className={`celula ${sacudida ? "sacudida" : ""} ${destello && !sacudida ? "destello" : ""}`}
       viewBox={`${VISTA.x} ${VISTA.y} ${VISTA.ancho} ${VISTA.alto}`}
       role="img"
       aria-label={tipo.nombre}

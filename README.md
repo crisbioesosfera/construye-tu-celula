@@ -183,3 +183,15 @@ de posiciones lo trata como un círculo alrededor del núcleo.
   `SOLO_TRAZO` se dibujan encima del citoplasma sin taparlo.
 - Capa nueva `apendice` (el flagelo): sale del borde en el ángulo `angulo` (grados), por fuera de
   la pared si la hay. Su dibujo va tumbado, enganchado por la izquierda.
+
+## Construcción guiada
+- `public/data/guiada.json`: para cada célula, la lista de `pasos` (`nivel`, `organulo`, `cuantos`,
+  `pide`, `bien`) y el mensaje `final`. El motor (`src/motor/guiada.ts`) solo sigue la lista.
+- Solo se puede poner lo que pide el paso (brilla en la bandeja); no se quitan piezas; al cambiar
+  de `nivel` entre pasos, la célula sube de nivel con lo que tiene. Se ve siempre la vista célula.
+- Se guarda por qué paso va cada célula (`progreso.guiada`) y al volver se retoma ahí.
+- `guiada.test.ts` comprueba que cada guía se puede completar y que cada nivel acaba con la célula «bien».
+
+## Destello de energía
+- Cuando sube la barra de ritmo (`juego.ritmo.barra`, la energía), la célula se ilumina un momento
+  con un halo amarillo (clase `.destello`).

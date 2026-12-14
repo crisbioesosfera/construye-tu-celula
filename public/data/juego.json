@@ -208,7 +208,19 @@
     "sonidoQuitar": "Quitar el sonido",
     "sonidoPoner": "Poner el sonido",
     "elegirCelulaTitulo": "¿Con qué célula quieres jugar?",
-    "volver": "Volver"
+    "volver": "Volver",
+    "modoGuiada": "Construcción guiada",
+    "modoGuiadaTexto": "Te vamos diciendo qué poner, paso a paso, y por qué.",
+    "guiadaPaso": "Paso {n} de {total}",
+    "guiadaLlevas": "Llevas {n} de {de}",
+    "guiadaSiguiente": "Siguiente",
+    "guiadaOtra": "Construir otra célula",
+    "guiadaFinTitulo": "¡Célula terminada!",
+    "guiadaAhoraToca": "Todavía no: ahora toca añadir {lo}. Mira la lista: brilla lo que toca.",
+    "guiadaUnoMas": "¡Bien! Llevas {n} de {de}: sigue añadiendo.",
+    "guiadaNoQuitar": "En la construcción guiada no se quitan piezas. Si quieres probar a quitar cosas, juega en modo libre.",
+    "guiadaYaEsta": "¡Ya está! Pulsa «Siguiente» para continuar.",
+    "confirmarGuiada": "¿Seguro que quieres empezar la construcción guiada desde el principio?"
   },
   "suciedad": {
     "barra": "limpieza"

@@ -17,7 +17,8 @@ interface Props {
   seleccionado: string | null;
   empezarArrastre: (e: React.PointerEvent, id: string, origen: Origen) => void;
   alTocar: (id: string) => void;
-  alQuitar: (id: string) => void;
+  /** Sin él, no sale el botón «−» (p. ej. en la construcción guiada). */
+  alQuitar?: (id: string) => void;
   /** Abre la ficha de información; si no se pasa, no hay botón «i». */
   alInfo?: (id: string) => void;
   modo?: "construir" | "adivinar";
@@ -94,7 +95,7 @@ export const Bandeja: FC<Props> = ({
               <span className="nombre">{a.nombre}</span>
               {nuevos.includes(o.id) && <span className="etiqueta-nuevo">{datos.juego.textos.nuevo}</span>}
             </button>
-            {n > 0 && !adivinar && (
+            {n > 0 && !adivinar && alQuitar && (
               <button className="quitar" onClick={() => alQuitar(o.id)} aria-label={`Quitar ${conArticulo(o)}`} title="Quitar">
                 −
               </button>

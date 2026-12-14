@@ -96,10 +96,35 @@ export function validarDatos(datos: Datos): string[] {
       errores.push(`errores.json: «${e.organulo}» sí va en «${e.celula}», así que ese mensaje de rechazo nunca saldría.`);
   }
   errores.push(...validarMisiones(datos, existe, celulas, barras));
+  errores.push(...validarGuiada(datos, celulas));
   errores.push(...validarVistas(datos, existe, celulas));
   if (datos.juego.suciedad && !barras.has(datos.juego.suciedad.barra))
     errores.push(`juego.json: la barra de suciedad «${datos.juego.suciedad.barra}» no existe.`);
   if (!barras.has(datos.juego.ritmo.barra)) errores.push(`juego.json: la barra de ritmo «${datos.juego.ritmo.barra}» no existe.`);
+  return errores;
+}
+
+/** Construcción guiada: cada paso pide un orgánulo de esa célula, de su nivel o antes, y sin bajar de nivel. */
+function validarGuiada(datos: Datos, celulas: Set<string>) {
+  const errores: string[] = [];
+  for (const [tipo, g] of Object.entries(datos.guiada?.celulas ?? {})) {
+    if (!celulas.has(tipo)) errores.push(`guiada.json: la célula «${tipo}» no existe.`);
+    if (!g.pasos?.length) errores.push(`guiada.json («${tipo}»): no tiene pasos.`);
+    if (!g.final) errores.push(`guiada.json («${tipo}»): falta el mensaje «final».`);
+    let nivel = 0;
+    (g.pasos ?? []).forEach((p, i) => {
+      const donde = `guiada.json («${tipo}», paso ${i + 1})`;
+      const o = datos.organelos.find((x) => x.id === p.organulo);
+      if (!o) return errores.push(`${donde}: el orgánulo «${p.organulo}» no existe.`);
+      if (!o.celulas.includes(tipo)) errores.push(`${donde}: «${p.organulo}» no va en la célula ${tipo}.`);
+      if (o.nivel > p.nivel) errores.push(`${donde}: «${p.organulo}» es del nivel ${o.nivel}, pero el paso es del ${p.nivel}.`);
+      if (p.nivel < nivel) errores.push(`${donde}: los niveles no pueden bajar.`);
+      nivel = p.nivel;
+      const max = o.porCelula?.[tipo]?.maxUnidades ?? o.maxUnidades;
+      if ((p.cuantos ?? 1) > max) errores.push(`${donde}: pide ${p.cuantos} y como mucho caben ${max}.`);
+      if (!p.pide) errores.push(`${donde}: falta el texto «pide».`);
+    });
+  }
   return errores;
 }
 

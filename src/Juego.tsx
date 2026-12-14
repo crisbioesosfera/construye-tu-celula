@@ -9,6 +9,7 @@ import { cargar, descubiertosDe, guardar, type Partida } from "./motor/guardado"
 import {
   comprobarMision, crearAveria, elegirMision, estadoDeMision, estrellas, reponer, restar, unidadesModelo, vaEnLaCelula,
 } from "./motor/misiones";
+import { alPaso, cuantosPide, estadoGuiado, pasoHecho, pasosDe } from "./motor/guiada";
 import { cargarProgreso, guardarProgreso, RECORDAR, type Modo, type Progreso } from "./motor/progreso";
 import {
   buscar, buscarCelula, cadenaCompleta, comprobarColocacion, necesarioQueFalta, unidades, unidadesActivas, version,
@@ -25,6 +26,7 @@ import { IconoOrganulo } from "./componentes/dibujos";
 import { FichaInfo } from "./componentes/FichaInfo";
 import { PanelAveria } from "./componentes/PanelAveria";
 import { PanelMision } from "./componentes/PanelMision";
+import { PanelGuia } from "./componentes/PanelGuia";
 import { Parejas } from "./componentes/Parejas";
 import { BarrasEstado, Indicador } from "./componentes/PanelEstado";
 import { Pildoras } from "./componentes/Pildoras";
@@ -58,9 +60,21 @@ interface EnAveria {
   fin: null | "reparada" | "rendida";
 }
 
+/** Una construcción guiada en curso: por qué paso va y si ya está hecho. */
+interface EnGuiada {
+  tipo: string;
+  paso: number;
+  estado: EstadoCelula;
+  fase: "pide" | "hecho" | "final";
+  /** Lo último conseguido (texto «bien» del paso), mientras se espera a «Siguiente». */
+  logro?: string;
+}
+
 /** Cuánto dura la animación de la célula rota antes de empezar de nuevo. */
 const DURACION_ROTURA = 2800;
 const nada = () => {};
+/** Lo que dura el destello de luz al subir la energía. */
+const DURACION_DESTELLO = 1300;
 /** Milisegundos tras un cambio antes de dar un consejo de «Añade más…». */
 const ESPERA_CONSEJO = 4000;
 
@@ -86,18 +100,22 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     return { ...p, porTipo: Object.fromEntries(Object.entries(p.porTipo).map(([k, e]) => [k, cambiarNivel(datos, e, nivel)])) };
   });
   const modo = progreso.modo;
-  const vista = datos.vistas.vistas.some((v) => v.id === progreso.vista) ? progreso.vista : vistaReal(datos);
+  // En la construcción guiada se ve siempre la célula de verdad (los textos hablan de orgánulos).
+  const vista =
+    modo !== "guiada" && datos.vistas.vistas.some((v) => v.id === progreso.vista) ? progreso.vista : vistaReal(datos);
   const real = esVistaReal(datos, vista);
   /** Revelación en marcha (la ciudad se convierte en célula) y, al terminar, de qué vista venía. */
   const [revelacion, setRevelacion] = useState<{ desde: number; de: string } | null>(null);
   const [revelada, setRevelada] = useState<string | null>(null);
   const [enMision, setEnMision] = useState<EnMision | null>(null);
   const [enAveria, setEnAveria] = useState<EnAveria | null>(null);
+  const [enGuiada, setEnGuiada] = useState<EnGuiada | null>(null);
 
   // La célula que se ve depende del modo.
   const estado =
     (modo === "misiones" && enMision?.estado) ||
     (modo === "averiada" && enAveria?.estado) ||
+    (modo === "guiada" && enGuiada?.estado) ||
     partida.porTipo[partida.actual];
 
   /** Cambia la célula del modo actual. */
@@ -106,6 +124,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       const aplicar = (e: EstadoCelula) => (typeof cambio === "function" ? cambio(e) : cambio);
       if (modo === "misiones") setEnMision((m) => m && { ...m, estado: aplicar(m.estado) });
       else if (modo === "averiada") setEnAveria((a) => a && { ...a, estado: aplicar(a.estado) });
+      else if (modo === "guiada") setEnGuiada((g) => g && { ...g, estado: aplicar(g.estado) });
       else setPartida((p) => ({ ...p, porTipo: { ...p.porTipo, [p.actual]: aplicar(p.porTipo[p.actual]) } }));
     },
     [modo],
@@ -115,6 +134,8 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const [mensaje, setMensaje] = useState<Mensaje | null>(null);
   const [seleccionado, setSeleccionado] = useState<string | null>(null);
   const [sacudida, setSacudida] = useState(false);
+  /** Momento del último destello de energía (la célula se ilumina al subir la energía). */
+  const [destello, setDestello] = useState(0);
   const [infoDe, setInfoDe] = useState<string | null>(null);
 
   // Las barras cambian con el tiempo (p. ej. sin núcleo los orgánulos se van parando).
@@ -285,6 +306,31 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     mostrar(rellenar(t.averiaRendida, { lista }), "info");
   };
 
+  // ---------- Construcción guiada ----------
+  /** Empieza (o retoma por donde iba) la guía de una célula. */
+  const empezarGuiada = (tipo: string, desde?: number) => {
+    const pasos = pasosDe(datos, tipo);
+    const i = Math.min(desde ?? progreso.guiada?.pasos[tipo] ?? 0, pasos.length);
+    const e = estadoGuiado(datos, tipo, i, Date.now(), descubiertosDe(partida));
+    setEnGuiada({ tipo, paso: i, estado: e, fase: i >= pasos.length ? "final" : "pide" });
+    setProgreso((p) => ({ ...p, guiada: { tipo, pasos: { ...p.guiada?.pasos, [tipo]: i } } }));
+    setSeleccionado(null);
+    setMensaje(null);
+  };
+
+  const siguientePaso = () => {
+    if (!enGuiada) return;
+    const pasos = pasosDe(datos, enGuiada.tipo);
+    const i = enGuiada.paso + 1;
+    setProgreso((p) => ({ ...p, guiada: { tipo: enGuiada.tipo, pasos: { ...p.guiada?.pasos, [enGuiada.tipo]: i } } }));
+    setMensaje(null);
+    if (i >= pasos.length) {
+      setEnGuiada({ ...enGuiada, paso: i, fase: "final", logro: undefined });
+      return;
+    }
+    setEnGuiada({ ...enGuiada, paso: i, estado: alPaso(datos, enGuiada.estado, enGuiada.tipo, i), fase: "pide", logro: undefined });
+  };
+
   // ---------- Cambiar de modo ----------
   const elegirModo = (m: string) => {
     if (estado.rota || revelacion || m === modo) return;
@@ -391,7 +437,36 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   }, [parados, datos, estado, modo]);
 
   const intentarPoner = (id: string) => {
+    // En la guía solo se puede poner lo que toca en este paso.
+    const pasoGuia = modo === "guiada" && enGuiada ? pasosDe(datos, enGuiada.tipo)[enGuiada.paso] : undefined;
+    if (modo === "guiada" && enGuiada) {
+      if (enGuiada.fase !== "pide" || !pasoGuia) {
+        mostrar(enGuiada.fase === "hecho" ? t.guiadaYaEsta : "", "info");
+        setSeleccionado(null);
+        return;
+      }
+      if (id !== pasoGuia.organulo) {
+        mostrar(rellenar(t.guiadaAhoraToca, { lo: conArticulo(version(datos, pasoGuia.organulo, estado.tipoCelula)) }), "info");
+        setSeleccionado(null);
+        sacudir();
+        return;
+      }
+    }
     const r = poner(datos, estado, id, Date.now());
+    if (r.ok && pasoGuia && enGuiada) {
+      const hecho = pasoHecho(r.estado, pasoGuia);
+      setEnGuiada({
+        ...enGuiada,
+        estado: r.estado,
+        fase: hecho ? "hecho" : "pide",
+        logro: hecho ? pasoGuia.bien ?? r.mensaje : undefined,
+      });
+      if (hecho) setSeleccionado(null);
+      // Al terminar el paso, lo que se ha conseguido sale en el panel (no hace falta repetirlo arriba).
+      if (hecho) setMensaje(null);
+      else mostrar(rellenar(t.guiadaUnoMas, { n: unidades(r.estado, id), de: cuantosPide(pasoGuia) }), "bien");
+      return;
+    }
     if (r.ok) {
       setEstado(r.estado);
       // En la ciudad o la fábrica, el primer mensaje habla de su edificio o máquina.
@@ -423,6 +498,11 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   };
 
   const quitarUno = (id: string) => {
+    if (modo === "guiada") {
+      mostrar(t.guiadaNoQuitar, "info");
+      setSeleccionado(null);
+      return;
+    }
     const r = quitar(datos, estado, id, Date.now());
     setEstado(r.estado);
     // Quitar una de varias es solo información; quitar la última (o romper la célula) es un aviso.
@@ -480,6 +560,11 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       setMensaje(null);
       return;
     }
+    if (modo === "guiada" && enGuiada) {
+      if (!window.confirm(t.confirmarGuiada)) return;
+      empezarGuiada(enGuiada.tipo, 0);
+      return;
+    }
     if (!window.confirm(`¿Seguro que quieres vaciar la ${celula.nombre.toLocaleLowerCase("es")} y empezar de nuevo?`)) return;
     setEstado(estadoInicial(datos, Date.now(), estado.descubiertos, estado.tipoCelula, estado.nivel));
     setSeleccionado(null);
@@ -493,6 +578,14 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const misionActiva = modo === "misiones" ? enMision : null;
   const averiaActiva = modo === "averiada" ? enAveria : null;
   const nEstrellas = misionActiva ? estrellas(datos, misionActiva.puntos) : 0;
+
+  // Cuando sube la barra de ritmo (la energía: p. ej. al poner mitocondrias), la célula se ilumina.
+  const energia = Math.round(valores[datos.juego.ritmo.barra] ?? 0);
+  const energiaAntes = useRef(energia);
+  useEffect(() => {
+    if (energia >= energiaAntes.current + 5 && !revelacion) setDestello(Date.now());
+    energiaAntes.current = energia;
+  }, [energia]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- Niveles ----------
   // Al cambiar de nivel, las células del modo libre pasan a ese nivel, y la misión o la
@@ -535,7 +628,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   };
   // Orgánulos del nivel actual que aún no se han puesto: se marcan como «Nuevo» en la bandeja.
   const nuevosEnBandeja =
-    nivel > datos.juego.nivelInicial && modo !== "averiada"
+    nivel > datos.juego.nivelInicial && modo !== "averiada" && modo !== "guiada"
       ? datos.organelos.filter((o) => o.nivel === nivel && unidades(estado, o.id) === 0).map((o) => o.id)
       : [];
   const [nivelNuevo, setNivelNuevo] = useState<{ n: number; nuevos: string[] } | null>(null);
@@ -567,6 +660,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const estrellasTotales = Object.values(progreso.estrellas).reduce((a, b) => a + b, 0);
   const modos = [
     { id: "libre", icono: "🧱", nombre: t.modoLibre, texto: t.modoLibreTexto },
+    ...(datos.guiada ? [{ id: "guiada", icono: "🧭", nombre: t.modoGuiada, texto: t.modoGuiadaTexto }] : []),
     {
       id: "misiones", icono: "🎯", nombre: t.modoMisiones, texto: t.modoMisionesTexto,
       extra: estrellasTotales ? rellenar(t.estrellasConseguidas, { n: estrellasTotales }) : undefined,
@@ -587,6 +681,14 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     Object.keys(unidadesModelo(datos, estado.tipoCelula, nivel)).every((id) => unidades(estado, id) > 0);
   const celulaRevelada = buscarCelula(datos, estado.tipoCelula);
 
+  // En la guía, la ficha que toca se desliza a la vista en la bandeja (puede estar abajo del todo).
+  const pideAhora = modo === "guiada" && enGuiada?.fase === "pide" ? `${enGuiada.tipo}:${enGuiada.paso}` : null;
+  useEffect(() => {
+    if (!pideAhora) return;
+    const id = setTimeout(() => document.querySelector(".pieza-bandeja.iluminado")?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 300);
+    return () => clearTimeout(id);
+  }, [pideAhora]);
+
   if (eligiendo)
     return (
       <ElegirJuego
@@ -598,7 +700,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         alElegir={(m) => {
           elegirModo(m);
           setEligiendo(false);
-          if (m === "libre") setEligiendoCelula(true);
+          if (m === "libre" || m === "guiada") setEligiendoCelula(true);
         }}
         niveles={{ opciones: niveles, actual: String(nivel), etiqueta: t.elegirNivel, alElegir: elegirNivel }}
       />
@@ -616,10 +718,17 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           </div>
         }
         titulo={t.elegirCelulaTitulo}
-        opciones={datos.celulas.map((c) => ({ id: c.id, icono: c.icono, nombre: c.nombre, texto: c.intro }))}
-        ultimo={partida.actual}
+        opciones={datos.celulas
+          .filter((c) => modo !== "guiada" || pasosDe(datos, c.id).length > 0)
+          .map((c) => ({ id: c.id, icono: c.icono, nombre: c.nombre, texto: c.intro }))}
+        ultimo={modo === "guiada" ? progreso.guiada?.tipo ?? partida.actual : partida.actual}
         textoUltimo={t.ultimaVez}
         alElegir={(tipo) => {
+          if (modo === "guiada") {
+            empezarGuiada(tipo);
+            setEligiendoCelula(false);
+            return;
+          }
           if (tipo === partida.actual) presentar(tipo);
           else elegirCelula(tipo);
           setEligiendoCelula(false);
@@ -627,7 +736,9 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
       />
     );
 
-  const celulaActual = buscarCelula(datos, partida.actual);
+  const celulaActual = buscarCelula(datos, modo === "guiada" && enGuiada ? enGuiada.tipo : partida.actual);
+  const pasosGuia = enGuiada ? pasosDe(datos, enGuiada.tipo) : [];
+  const pasoGuia = enGuiada ? pasosGuia[enGuiada.paso] : undefined;
 
   return (
     <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
@@ -644,12 +755,12 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           }}
         >
           <span aria-hidden>{modoActual.icono}</span> {modoActual.nombre}
-          {modo === "libre" && (
+          {(modo === "libre" || modo === "guiada") && (
             <span className="cambiar-celula"> · <span aria-hidden>{celulaActual.icono}</span> {celulaActual.nombre}</span>
           )}
           <span className="cambiar-texto">{t.cambiarJuego}</span>
         </button>
-        {modo !== "parejas" && nivelesCabecera.length > 1 && (
+        {modo !== "parejas" && modo !== "guiada" && nivelesCabecera.length > 1 && (
           <Pildoras
             opciones={nivelesCabecera}
             actual={String(nivel)}
@@ -661,7 +772,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           />
         )}
         <div className="barra-derecha">
-          {modo !== "parejas" && vistas.length > 1 && (
+          {modo !== "parejas" && modo !== "guiada" && vistas.length > 1 && (
             <Pildoras
               opciones={vistas}
               actual={vista}
@@ -680,7 +791,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           >
             {progreso.sonido ? "🔊" : "🔇"}
           </button>
-          {(modo === "libre" || modo === "misiones") && (
+          {(modo === "libre" || modo === "misiones" || modo === "guiada") && (
             <button className="boton-redondo" onClick={empezarDeNuevo} aria-label={t.empezarDeNuevo} title={t.empezarDeNuevo}>
               ↺
             </button>
@@ -711,10 +822,14 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           seleccionado={seleccionado}
           empezarArrastre={empezar}
           alTocar={(id) => alTocar(id, "bandeja")}
-          alQuitar={quitarUno}
+          alQuitar={modo === "guiada" ? undefined : quitarUno}
           alInfo={datos.juego.botonInfo ? setInfoDe : undefined}
           modo={averiaActiva ? "adivinar" : "construir"}
-          iluminado={misionActiva && misionActiva.pistas >= 3 ? misionActiva.mision.pistas.ilumina : null}
+          iluminado={
+            modo === "guiada"
+              ? enGuiada?.fase === "pide" ? pasoGuia?.organulo ?? null : null
+              : misionActiva && misionActiva.pistas >= 3 ? misionActiva.mision.pistas.ilumina : null
+          }
           marcas={averiaActiva?.marcas}
           vista={vista}
           nuevos={nuevosEnBandeja}
@@ -737,6 +852,24 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
                 ? { texto: `${segundaVista.icono} ${rellenar(t.verEnLaVista, { vista: aMinuscula(segundaVista.nombre) })}`, alPulsar: () => elegirVista(segundaVista.id) }
                 : null
             }
+          />
+        )}
+        {modo === "guiada" && enGuiada && (
+          <PanelGuia
+            datos={datos}
+            paso={Math.min(enGuiada.paso + 1, pasosGuia.length)}
+            total={pasosGuia.length}
+            nivel={enGuiada.estado.nivel}
+            organulo={pasoGuia && version(datos, pasoGuia.organulo, enGuiada.tipo)}
+            llevas={pasoGuia && cuantosPide(pasoGuia) > 1 ? { n: unidades(enGuiada.estado, pasoGuia.organulo), de: cuantosPide(pasoGuia) } : undefined}
+            texto={
+              enGuiada.fase === "final"
+                ? datos.guiada!.celulas[enGuiada.tipo].final
+                : enGuiada.fase === "hecho" ? enGuiada.logro ?? "" : pasoGuia?.pide ?? ""
+            }
+            fase={enGuiada.fase}
+            alSiguiente={siguientePaso}
+            alOtra={() => setEligiendoCelula(true)}
           />
         )}
         {averiaActiva && (
@@ -791,6 +924,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           recibiendo={arrastre?.origen === "bandeja" || seleccionado !== null}
           sacando={arrastre?.origen === "celula" ? arrastre.id : null}
           sacudida={sacudida}
+          destello={ahora - destello < DURACION_DESTELLO}
           empezarArrastre={averiaActiva ? nada : empezar}
           seDeshacen={seDeshacen}
           alTocarCelula={() => seleccionado && intentarPoner(seleccionado)}

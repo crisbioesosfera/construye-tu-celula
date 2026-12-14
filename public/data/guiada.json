@@ -1,0 +1,204 @@
+{
+  "celulas": {
+    "animal": {
+      "pasos": [
+        {
+          "nivel": 1,
+          "organulo": "membrana",
+          "pide": "¡Bienvenidos a la célula! Aunque todavía está vacía, no tiene nada que la separe del exterior. ¿Qué tal si añadimos la membrana para separar la célula de lo que hay fuera?",
+          "bien": "¡Ya hay célula! La membrana la rodea y decide qué entra y qué sale: fíjate en los nutrientes, que solo pasan por los transportadores."
+        },
+        {
+          "nivel": 1,
+          "organulo": "citoplasma",
+          "pide": "La célula ya tiene un límite, pero por dentro está vacía. Vamos a rellenarla con citoplasma: el líquido, con mucha agua, donde flotarán todos los orgánulos."
+        },
+        {
+          "nivel": 1,
+          "organulo": "nucleo",
+          "pide": "Una célula necesita instrucciones para saber qué hacer. Añade el núcleo: dentro guarda el ADN, que tiene las instrucciones de todo.",
+          "bien": "¡Ya hay núcleo! Las células que tienen núcleo se llaman eucariotas, como las de tu cuerpo."
+        },
+        {
+          "nivel": 1,
+          "organulo": "ribosomas",
+          "cuantos": 5,
+          "pide": "Con las instrucciones del núcleo hay que fabricar proteínas, que son las piezas con las que se construye y funciona la célula. Añade ribosomas: son las máquinas que las montan. ¡Pon 5!",
+          "bien": "¡Muy bien! Mira las proteínas que salen de los ribosomas."
+        },
+        {
+          "nivel": 1,
+          "organulo": "mitocondrias",
+          "cuantos": 5,
+          "pide": "Fabricar todo eso gasta mucha energía. Añade mitocondrias: sacan la energía del alimento usando oxígeno (es la respiración celular). ¡Pon 5!",
+          "bien": "¡Nivel 1 completado! Tu célula animal ya está viva: tiene límite, instrucciones, fábricas de proteínas y energía."
+        },
+        {
+          "nivel": 2,
+          "organulo": "reticulo",
+          "pide": "¡Nivel 2! Las proteínas se quedan sueltas, y muchas tienen que salir de la célula. Vamos a montarles un camino. Añade el retículo endoplasmático rugoso: rodea el núcleo y está cubierto de ribosomas que meten las proteínas dentro.",
+          "bien": "Mira cómo las proteínas dan la vuelta al núcleo por dentro del retículo… y se atascan en la salida: les falta adónde ir."
+        },
+        {
+          "nivel": 2,
+          "organulo": "golgi",
+          "cuantos": 2,
+          "pide": "Las proteínas salen del retículo y no tienen adónde ir. Añade el aparato de Golgi justo al lado: las empaqueta en bolsitas (vesículas) y las envía a su destino. ¡Pon 2!",
+          "bien": "¡Ya fluye todo! Ribosomas → retículo → Golgi → vesículas que salen por la membrana."
+        },
+        {
+          "nivel": 2,
+          "organulo": "lisosomas",
+          "cuantos": 4,
+          "pide": "Al trabajar, la célula acumula restos y piezas viejas. Del aparato de Golgi salen los lisosomas: bolsitas con sustancias que lo digieren todo. ¡Pon 4!",
+          "bien": "¡Nivel 2 completado! Tu célula ya fabrica, envía y limpia."
+        },
+        {
+          "nivel": 3,
+          "organulo": "centrosoma",
+          "pide": "¡Nivel 3, para expertos! Empezamos por el centrosoma: está junto al núcleo y tiene dos centriolos. Es clave cuando la célula animal se divide, porque reparte el material del núcleo entre las dos células hijas."
+        },
+        {
+          "nivel": 3,
+          "organulo": "citoesqueleto",
+          "pide": "Ahora, el citoesqueleto: una red de fibras que recorre todo el citoplasma, sostiene la célula y sirve de raíles para moverse por dentro. El centrosoma se encarga de tenerlas ordenadas.",
+          "bien": "¡Mira las fibras! Gracias al centrosoma están ordenadas y sostienen la célula."
+        },
+        {
+          "nivel": 3,
+          "organulo": "reticuloLiso",
+          "pide": "En la célula también aparecen sustancias tóxicas. Añade el retículo endoplasmático liso: continúa al rugoso, pero no tiene ribosomas. Fabrica lípidos (grasas) y destruye tóxicos."
+        },
+        {
+          "nivel": 3,
+          "organulo": "peroxisomas",
+          "cuantos": 3,
+          "pide": "Para terminar con los tóxicos, añade peroxisomas: bolsitas que destruyen sustancias dañinas, como el agua oxigenada. ¡Pon 3!"
+        },
+        {
+          "nivel": 3,
+          "organulo": "flagelo",
+          "pide": "Por último: algunas células animales, como los espermatozoides, nadan. Añade un flagelo, que crece a partir de un centriolo, y mira cómo se mueve. (Ojo: la mayoría de las células de tu cuerpo no tienen.)"
+        }
+      ],
+      "final": "¡Enhorabuena! Has construido una célula animal completa, orgánulo a orgánulo. Ahora puedes verla como ciudad o como fábrica, o jugar en modo libre."
+    },
+    "vegetal": {
+      "pasos": [
+        {
+          "nivel": 1,
+          "organulo": "membrana",
+          "pide": "¡Bienvenidos a la célula vegetal, como las de una hoja! Todavía no tiene nada que la separe del exterior. ¿Qué tal si empezamos por la membrana?"
+        },
+        {
+          "nivel": 1,
+          "organulo": "pared",
+          "pide": "Las células de las plantas tienen algo más por fuera de la membrana: la pared celular. Es rígida, está hecha de celulosa y les da forma de cajita. ¡Añádela!",
+          "bien": "¡Mira cómo cambia de forma! La pared hace que la célula vegetal sea rígida."
+        },
+        {
+          "nivel": 1,
+          "organulo": "citoplasma",
+          "pide": "Ahora, rellena la célula con citoplasma: el líquido donde flotarán todos los orgánulos."
+        },
+        {
+          "nivel": 1,
+          "organulo": "nucleo",
+          "pide": "Añade el núcleo: guarda el ADN, con las instrucciones de todo lo que hace la célula. Las plantas también son eucariotas."
+        },
+        {
+          "nivel": 1,
+          "organulo": "vacuola",
+          "pide": "Las células vegetales tienen una vacuola enorme. Guarda agua y sustancias, y mantiene la célula hinchada y firme. ¡Añádela!",
+          "bien": "¡Qué grande! Por eso las plantas sin agua se marchitan: su vacuola se vacía."
+        },
+        {
+          "nivel": 1,
+          "organulo": "cloroplastos",
+          "cuantos": 5,
+          "pide": "Las plantas fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. ¡Pon 5!"
+        },
+        {
+          "nivel": 1,
+          "organulo": "mitocondrias",
+          "cuantos": 3,
+          "pide": "Las plantas también necesitan energía. Igual que las células animales, la sacan del alimento en las mitocondrias. ¡Pon 3!",
+          "bien": "Sí: las células vegetales tienen cloroplastos y además mitocondrias."
+        },
+        {
+          "nivel": 1,
+          "organulo": "ribosomas",
+          "cuantos": 3,
+          "pide": "Faltan las fábricas de proteínas. Añade ribosomas. ¡Pon 3!",
+          "bien": "¡Nivel 1 completado! Tu célula vegetal ya está viva y fabrica su propio alimento."
+        },
+        {
+          "nivel": 2,
+          "organulo": "reticulo",
+          "pide": "¡Nivel 2! Vamos a montar el camino de las proteínas. Añade el retículo endoplasmático rugoso: rodea el núcleo y está cubierto de ribosomas."
+        },
+        {
+          "nivel": 2,
+          "organulo": "golgi",
+          "pide": "Las proteínas salen del retículo. Añade el aparato de Golgi a su lado para empaquetarlas en vesículas y enviarlas.",
+          "bien": "¡Nivel 2 completado! Las proteínas ya viajan del retículo al Golgi y salen de la célula."
+        },
+        {
+          "nivel": 3,
+          "organulo": "citoesqueleto",
+          "pide": "¡Nivel 3, para expertos! Añade el citoesqueleto: una red de fibras que sostiene la célula por dentro. Las células vegetales no tienen centrosoma, pero sí citoesqueleto."
+        },
+        {
+          "nivel": 3,
+          "organulo": "reticuloLiso",
+          "pide": "Añade el retículo endoplasmático liso: continúa al rugoso, sin ribosomas. Fabrica lípidos y destruye sustancias tóxicas."
+        },
+        {
+          "nivel": 3,
+          "organulo": "peroxisomas",
+          "cuantos": 3,
+          "pide": "Para terminar, añade peroxisomas: destruyen sustancias tóxicas, como el agua oxigenada. ¡Pon 3!"
+        }
+      ],
+      "final": "¡Enhorabuena! Has construido una célula vegetal completa. Recuerda lo que la hace especial: pared, cloroplastos y una gran vacuola."
+    },
+    "bacteria": {
+      "pasos": [
+        {
+          "nivel": 1,
+          "organulo": "membrana",
+          "pide": "¡Bienvenidos a la bacteria, la célula más sencilla que existe! Empecemos por lo primero: la membrana que la separa del exterior."
+        },
+        {
+          "nivel": 1,
+          "organulo": "pared",
+          "pide": "Las bacterias también tienen pared por fuera de la membrana, aunque de un material distinto al de las plantas. Le da forma y la protege. ¡Añádela!"
+        },
+        {
+          "nivel": 1,
+          "organulo": "citoplasma",
+          "pide": "Rellena la bacteria con citoplasma, el líquido donde está todo lo demás."
+        },
+        {
+          "nivel": 1,
+          "organulo": "adnLibre",
+          "pide": "Aquí viene la gran diferencia: las bacterias no tienen núcleo. Su ADN está suelto en el citoplasma. ¡Añádelo!",
+          "bien": "Por no tener núcleo, las bacterias son células procariotas."
+        },
+        {
+          "nivel": 1,
+          "organulo": "ribosomas",
+          "cuantos": 5,
+          "pide": "Para fabricar proteínas, las bacterias también tienen ribosomas, aunque más pequeños que los de nuestras células. ¡Pon 5!",
+          "bien": "¡Bacteria completa! Fíjate en lo poco que tiene: membrana, pared, citoplasma, ADN y ribosomas. Su membrana también le saca energía al alimento."
+        },
+        {
+          "nivel": 3,
+          "organulo": "flagelo",
+          "pide": "¡Nivel 3, para expertos! Muchas bacterias se mueven nadando con un flagelo, que gira como una hélice. ¡Añade uno!"
+        }
+      ],
+      "final": "¡Enhorabuena! Has construido una bacteria. Compárala con la célula animal: no tiene núcleo ni orgánulos con membrana."
+    }
+  }
+}
