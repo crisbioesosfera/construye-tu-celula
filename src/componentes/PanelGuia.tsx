@@ -24,12 +24,12 @@ export const PanelGuia: FC<Props> = ({ datos, paso, total, nivel, organulo, llev
   const t = datos.juego.textos;
   return (
     <section className={`panel-modo guia ${fase}`} aria-live="polite">
+      {organulo && fase !== "final" ? (
+        <span className="guia-icono" aria-hidden><IconoOrganulo dibujo={organulo.dibujo} color={organulo.color} tamano={34} /></span>
+      ) : (
+        <span className="guia-icono" aria-hidden>🏆</span>
+      )}
       <div className="panel-cabecera">
-        {organulo && fase !== "final" ? (
-          <span className="guia-icono" aria-hidden><IconoOrganulo dibujo={organulo.dibujo} color={organulo.color} tamano={34} /></span>
-        ) : (
-          <span className="panel-icono" aria-hidden>🏆</span>
-        )}
         <h2>{fase === "final" ? t.guiadaFinTitulo : rellenar(t.guiadaPaso, { n: paso, total })}</h2>
         <span className="guia-nivel">{"⭐".repeat(nivel)} {rellenar(t.nivel, { n: nivel })}</span>
         {llevas && fase === "pide" && <span className="guia-llevas">{rellenar(t.guiadaLlevas, llevas)}</span>}

@@ -834,4 +834,24 @@ button { font: inherit; color: inherit; }
 .guia-icono { display: grid; place-items: center; background: var(--blanco); border: 2px solid var(--tinta); border-radius: 50%; width: 42px; height: 42px; }
 .guia-nivel, .guia-llevas { font-size: 0.8rem; font-weight: 700; border: 2px solid var(--tinta); border-radius: 999px; padding: 0.05rem 0.5rem; background: var(--blanco); }
 .guia-llevas { background: var(--sol); }
-.panel-modo.guia .panel-texto { font-size: 1rem; line-height: 1.35; }
+/* Compacto: el icono a la izquierda, la cabecera y el texto al lado, y el botón a la derecha,
+   para que el panel ocupe poco alto y la célula no se encoja aunque el texto sea largo. */
+.panel-modo.guia {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icono cabecera botones" "icono texto botones";
+  gap: 0.1rem 0.8rem;
+}
+.panel-modo.guia .guia-icono { grid-area: icono; align-self: start; }
+.panel-modo.guia .panel-cabecera h2 { font-size: 1rem; }
+.panel-modo.guia .panel-texto { font-size: 0.95rem; line-height: 1.3; }
+.panel-modo.guia .panel-botones:empty { display: none; }
+/* En la guía, el panel va arriba del todo (sin la franja de avisos encima): los avisos cortos
+   salen abajo, sobre la célula. */
+@media (min-width: 901px) {
+  .juego.modo-guiada .zona-celula { padding-top: 0; }
+  .juego.modo-guiada .mensajes { align-self: end; min-height: 0; margin-bottom: 0.6rem; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .panel-modo.guia .panel-texto { font-size: 0.86rem; line-height: 1.25; }
+  .panel-modo.guia .guia-icono { width: 34px; height: 34px; }
+}

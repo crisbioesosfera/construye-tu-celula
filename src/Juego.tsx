@@ -751,7 +751,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
   const pasoGuia = enGuiada ? pasosGuia[enGuiada.paso] : undefined;
 
   return (
-    <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""}`}>
+    <div className={`juego ${arrastre ? "arrastrando" : ""} ${modo === "parejas" ? "modo-parejas" : ""} ${modo === "guiada" ? "modo-guiada" : ""}`}>
       <header className="barra-superior">
         <h1 title={datos.juego.titulo}>{datos.juego.portada?.titulo.join("") ?? datos.juego.titulo}</h1>
         <button
