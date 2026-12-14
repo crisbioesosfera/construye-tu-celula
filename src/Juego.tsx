@@ -151,6 +151,9 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     if (texto) setMensaje({ texto, tipo, clave: Date.now() });
   }, []);
 
+  /** Sonidito de las piezas (si no se ha quitado el sonido). */
+  const efecto = (s: Sonido) => progreso.sonido && sonar(s);
+
   // Los avisos y peligros suenan (si no se ha quitado el sonido).
   useEffect(() => {
     const s = mensaje && ALARMA[mensaje.tipo];
@@ -462,6 +465,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         logro: hecho ? pasoGuia.bien ?? r.mensaje : undefined,
       });
       if (hecho) setSeleccionado(null);
+      efecto(hecho ? "logro" : "poner");
       // Al terminar el paso, lo que se ha conseguido sale en el panel (no hace falta repetirlo arriba).
       if (hecho) setMensaje(null);
       else mostrar(rellenar(t.guiadaUnoMas, { n: unidades(r.estado, id), de: cuantosPide(pasoGuia) }), "bien");
@@ -469,6 +473,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     }
     if (r.ok) {
       setEstado(r.estado);
+      efecto("poner");
       // En la ciudad o la fábrica, el primer mensaje habla de su edificio o máquina.
       const enLaVista = !real && unidades(estado, id) === 0 ? equivalente(datos, id, vista, estado.tipoCelula)?.alPoner : undefined;
       mostrar(enLaVista ?? r.mensaje, "bien");
@@ -506,7 +511,10 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     const r = quitar(datos, estado, id, Date.now());
     setEstado(r.estado);
     // Quitar una de varias es solo información; quitar la última (o romper la célula) es un aviso.
-    mostrar(r.mensaje, r.rompe ? "peligro" : unidades(r.estado, id) > 0 ? "info" : "aviso");
+    const tipo = r.rompe ? "peligro" : unidades(r.estado, id) > 0 ? "info" : "aviso";
+    // Los avisos ya tienen su pitido: el «blip» de quitar solo suena cuando no hay aviso.
+    if (r.mensaje && tipo === "info") efecto("quitar");
+    mostrar(r.mensaje, tipo);
     setSeleccionado(null);
   };
 

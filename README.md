@@ -197,3 +197,8 @@ de posiciones lo trata como un círculo alrededor del núcleo.
   con un halo amarillo (clase `.destello`).
 - Además, sin energía la célula se ve gris y algo oscura; cada unidad de energía le devuelve color
   poco a poco (filtro `saturate` + `brightness` en `Celula.tsx`).
+
+## Sonidos
+- Todos se generan en el navegador (`src/hooks/sonidos.ts`, Web Audio), sin archivos. Se silencian con 🔊.
+- `poner`: «plin» al poner una pieza (cambia un pelín de tono cada vez); `quitar`: «blip» al quitar
+  una de varias; `logro`: arpegio al terminar un paso de la guía; `aviso` y `peligro`: con los mensajes.
