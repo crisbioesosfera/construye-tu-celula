@@ -684,8 +684,8 @@
       "id": "lisosomas",
       "nombre": "Lisosomas",
       "articulo": "los",
-      "texto": "Digieren los residuos y las piezas viejas de la célula.",
-      "explicacion": "Son bolsitas pequeñas que salen del aparato de Golgi, llenas de sustancias que digieren (enzimas). Deshacen los residuos y las piezas gastadas de la célula, y lo que se puede aprovechar se recicla.",
+      "texto": "Digieren la basura y las piezas viejas de la célula para reciclarlas.",
+      "explicacion": "Son bolsitas que salen del aparato de Golgi, llenas de sustancias que digieren (enzimas). Son el «estómago» y el punto de reciclaje de la célula: deshacen la basura, las piezas gastadas y lo que la célula captura de fuera, y lo que sirve se vuelve a aprovechar.",
       "alPoner": "Ya tienes lisosomas: la basura de la célula empieza a desaparecer.",
       "alPonerOtra": "Más lisosomas, más limpieza.",
       "requisitos": [
@@ -788,9 +788,9 @@
       "id": "reticuloLiso",
       "nombre": "Retículo endoplasmático liso",
       "articulo": "el",
-      "texto": "Red de tubos sin ribosomas que fabrica lípidos y destruye sustancias tóxicas.",
-      "explicacion": "Es una red de tubos que continúa el retículo rugoso, pero sin ribosomas: por eso se ve liso. Fabrica lípidos (grasas), como los que forman las membranas, y destruye sustancias tóxicas. Las células del hígado, que limpian la sangre de tóxicos, tienen muchísimo.",
-      "alPoner": "Ya tienes retículo liso: fabrica lípidos y empieza a destruir sustancias tóxicas.",
+      "texto": "La fábrica de lípidos (grasas) de las membranas. También desactiva tóxicos que vienen de fuera.",
+      "explicacion": "Es una red de tubos que continúa el retículo rugoso, pero sin ribosomas: por eso se ve liso. No fabrica proteínas, sino lípidos (grasas), como los que forman todas las membranas de la célula: mira las gotitas que viajan hasta la membrana. Además, desactiva sustancias tóxicas que vienen de fuera, como medicamentos o alcohol: por eso las células del hígado tienen muchísimo.",
+      "alPoner": "Ya tienes retículo liso: mira las gotitas de lípidos que viajan hasta la membrana para formar parte de ella.",
       "porQueAntes": "es una prolongación del retículo rugoso",
       "requisitos": [
         "reticulo"
@@ -836,15 +836,16 @@
             }
           ]
         }
-      }
+      },
+      "particulas": "lipidos"
     },
     {
       "id": "peroxisomas",
       "nombre": "Peroxisomas",
       "articulo": "los",
-      "texto": "Bolsitas que destruyen sustancias tóxicas, como el agua oxigenada.",
-      "explicacion": "Son bolsitas pequeñas, parecidas a los lisosomas, pero llenas de otras sustancias (enzimas). Destruyen sustancias tóxicas. Por ejemplo, convierten el agua oxigenada, que es dañina para la célula, en agua y oxígeno.",
-      "alPoner": "Ya tienes peroxisomas: destruyen sustancias tóxicas, como el agua oxigenada.",
+      "texto": "Bolsitas que eliminan el agua oxigenada, un producto peligroso que se forma en la propia célula.",
+      "explicacion": "Por fuera se parecen a los lisosomas, pero hacen otro trabajo: no digieren basura. Se encargan de un producto químico peligroso que se forma en la propia célula, el agua oxigenada, y lo convierten en agua y oxígeno, que no hacen daño. Cuando echas agua oxigenada en una herida y hace burbujas, es una sustancia de tus células (la catalasa, la misma que hay en los peroxisomas) liberando oxígeno.",
+      "alPoner": "Ya tienes peroxisomas: convierten el agua oxigenada, que es peligrosa, en agua y oxígeno.",
       "alPonerOtra": "Más peroxisomas, menos sustancias tóxicas.",
       "porQueAntes": "sus enzimas se fabrican siguiendo las instrucciones del núcleo",
       "requisitos": [

@@ -17,6 +17,8 @@ export type TipoParticulas =
   | "transporte"
   /** Vesículas que salen hacia la membrana (exportan lo fabricado). */
   | "envio"
+  /** Gotitas de lípidos que viajan hasta la membrana y se unen a ella (retículo liso). */
+  | "lipidos"
   | "energia"
   | "glucosa";
 

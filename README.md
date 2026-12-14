@@ -203,3 +203,8 @@ de posiciones lo trata como un círculo alrededor del núcleo.
 - `poner`: «plin» al poner una pieza (cambia un pelín de tono cada vez); `quitar`: «blip» al quitar
   una de varias; `logro`: arpegio al terminar un paso de la guía; `error`: «bop-bop» grave
   cuando la célula tiembla por un fallo; `aviso` y `peligro`: con los mensajes.
+
+## Partículas de exocitosis y lípidos
+- `envio` (Golgi): la vesícula viaja a la membrana, se aplana dentro de ella, la membrana se abre y
+  las proteínas salen fuera (esa parte se dibuja sin el recorte del interior).
+- `lipidos` (retículo liso): gotitas amarillas que viajan al punto más cercano de la membrana y se unen a ella.

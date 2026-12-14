@@ -481,7 +481,7 @@ export const Celula: FC<Props> = ({
               ))}
             </g>
           )}
-          <Particulas organelos={organulosAhora.map((o) => enVista(o, vista))} activas={activas} t={t} tipos={["proteinas", "transporte", "envio", "energia", "glucosa"]}
+          <Particulas organelos={organulosAhora.map((o) => enVista(o, vista))} activas={activas} t={t} tipos={["proteinas", "transporte", "envio", "lipidos", "energia", "glucosa"]}
             forma={forma} arrugada={arrugada} atasco={acumulado.current.atasco}
             formaPieza={(o) => {
               const a = aspectoEn(vista)(o);

@@ -67,13 +67,15 @@
         {
           "nivel": 3,
           "organulo": "reticuloLiso",
-          "pide": "En la célula también aparecen sustancias tóxicas. Añade el retículo endoplasmático liso: continúa al rugoso, pero no tiene ribosomas. Fabrica lípidos (grasas) y destruye tóxicos."
+          "pide": "La membrana está hecha sobre todo de lípidos (grasas), y la célula necesita fabricar más para crecer y repararla. Añade el retículo endoplasmático liso: es la fábrica de lípidos. Sigue al rugoso, pero no tiene ribosomas; por eso se ve liso.",
+          "bien": "¡Mira las gotitas de lípidos viajando hasta la membrana! Además, en células como las del hígado, el retículo liso desactiva tóxicos que vienen de fuera, como medicamentos o alcohol."
         },
         {
           "nivel": 3,
           "organulo": "peroxisomas",
           "cuantos": 3,
-          "pide": "Para terminar con los tóxicos, añade peroxisomas: bolsitas que destruyen sustancias dañinas, como el agua oxigenada. ¡Pon 3!"
+          "pide": "Con tanto trabajo, en la célula se forma un producto químico muy peligroso: el agua oxigenada. Los lisosomas no sirven para esto (ellos digieren basura). Hacen falta especialistas: los peroxisomas, bolsitas que convierten el agua oxigenada en agua y oxígeno, que no hacen daño. ¡Pon 3!",
+          "bien": "¡Agua oxigenada eliminada! Recuerda la diferencia: los lisosomas digieren la basura, los peroxisomas eliminan el agua oxigenada y el retículo liso fabrica lípidos."
         },
         {
           "nivel": 3,
@@ -152,13 +154,15 @@
         {
           "nivel": 3,
           "organulo": "reticuloLiso",
-          "pide": "Añade el retículo endoplasmático liso: continúa al rugoso, sin ribosomas. Fabrica lípidos y destruye sustancias tóxicas."
+          "pide": "La membrana está hecha sobre todo de lípidos (grasas), y la célula necesita fabricar más para crecer y repararla. Añade el retículo endoplasmático liso: es la fábrica de lípidos. Sigue al rugoso, pero no tiene ribosomas; por eso se ve liso.",
+          "bien": "¡Mira las gotitas de lípidos viajando hasta la membrana! Además, en células como las del hígado, el retículo liso desactiva tóxicos que vienen de fuera, como medicamentos o alcohol."
         },
         {
           "nivel": 3,
           "organulo": "peroxisomas",
           "cuantos": 3,
-          "pide": "Para terminar, añade peroxisomas: destruyen sustancias tóxicas, como el agua oxigenada. ¡Pon 3!"
+          "pide": "Con tanto trabajo, en la célula se forma un producto químico muy peligroso: el agua oxigenada. Los lisosomas no sirven para esto (ellos digieren basura). Hacen falta especialistas: los peroxisomas, bolsitas que convierten el agua oxigenada en agua y oxígeno, que no hacen daño. ¡Pon 3!",
+          "bien": "¡Agua oxigenada eliminada! Recuerda la diferencia: los lisosomas digieren la basura, los peroxisomas eliminan el agua oxigenada y el retículo liso fabrica lípidos."
         }
       ],
       "final": "¡Enhorabuena! Has construido una célula vegetal completa. Recuerda lo que la hace especial: pared, cloroplastos y una gran vacuola."

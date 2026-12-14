@@ -242,28 +242,86 @@ function TransporteAnillo({ o, t, arrugada, destinos, atasco }: { o: Organulo; t
   return <g>{cosas}</g>;
 }
 
-/** Envío (Golgi): vesículas que viajan hasta la membrana y se funden con ella para salir. */
-function Envio({ o, n, t, arrugada, forma }: PropsTipo & { forma: OpcionesBorde }) {
-  const vesiculas = [];
+/** Avance suavizado (arranca y frena despacio). */
+const suave = (x: number) => x * x * (3 - 2 * x);
+/** Tramo «x» dentro de [a, b], de 0 a 1. */
+const tramo = (x: number, a: number, b: number) => Math.max(0, Math.min(1, (x - a) / (b - a)));
+
+/**
+ * Envío (Golgi): exocitosis. Cada vesícula viaja hasta la membrana, se funde con ella (se aplana
+ * y se abre) y suelta su contenido (proteínas) fuera de la célula. «parte»: lo de dentro de la
+ * célula (recortado por la membrana) o lo que sale fuera.
+ */
+function Envio({ o, n, t, arrugada, forma, parte }: PropsTipo & { forma: OpcionesBorde; parte: "dentro" | "fuera" }) {
+  const cosas = [];
+  const borde = { ...forma, arrugada };
   for (let u = 0; u < n; u++) {
     const base = posicionPieza(o.posiciones![u], u, t, arrugada);
     const haciaFuera = Math.atan2(base.y - CENTRO.y, base.x - CENTRO.x);
     for (let j = 0; j < 2; j++) {
-      const p = frac(t * 0.22 + u * 0.37 + j * 0.5);
+      const p = frac(t * 0.16 + u * 0.37 + j * 0.5);
       const a = haciaFuera + (j ? 0.35 : -0.35);
-      const [mx, my] = puntoEnAngulo(a, 0.93, { ...forma, arrugada });
-      const x = base.x + (mx - base.x) * p, y = base.y + (my - base.y) * p;
-      // Al llegar a la membrana se aplasta y desaparece (se funde con ella).
-      const funde = p > 0.85 ? (p - 0.85) / 0.15 : 0;
-      vesiculas.push(
-        <g key={`${u}-${j}`} transform={`translate(${x} ${y}) scale(${1 + funde * 0.5} ${1 - funde * 0.6})`} opacity={Math.min(1, p * 6) * (1 - funde)}>
-          <circle r={12} fill={tono(o.color, 0.55)} stroke={TINTA} strokeWidth={3} />
-          <circle r={4.5} fill="#5B8DEF" />
+      const giro = (a * 180) / Math.PI;
+      const [ix, iy] = puntoEnAngulo(a, 0.9, borde);
+      const [mx, my] = puntoEnAngulo(a, 1, borde);
+      if (parte === "dentro") {
+        // 1) viaja hasta justo dentro de la membrana; 2) entra en ella y se aplana (se funde).
+        const viaje = suave(tramo(p, 0, 0.62)), funde = tramo(p, 0.62, 0.8);
+        if (p >= 0.8) continue;
+        const x = base.x + (ix - base.x) * viaje + (mx - ix) * funde, y = base.y + (iy - base.y) * viaje + (my - iy) * funde;
+        cosas.push(
+          <g key={`${u}-${j}`} transform={`translate(${x} ${y}) rotate(${giro}) scale(${1 - funde * 0.7} ${1 + funde * 0.8})`}
+            opacity={Math.min(1, p * 8)}>
+            <circle r={12} fill={tono(o.color, 0.55)} stroke={TINTA} strokeWidth={3} />
+            <circle r={4.5} fill="#5B8DEF" />
+          </g>,
+        );
+      } else if (p >= 0.74) {
+        // 3) la membrana se abre (la vesícula ya es parte de ella) y el contenido sale y se aleja.
+        const abre = tramo(p, 0.74, 0.86), sale = suave(tramo(p, 0.78, 1));
+        const ancho = 16 * Math.sin(Math.min(1, abre) * Math.PI * 0.5) * (1 - tramo(p, 0.9, 1));
+        cosas.push(
+          <g key={`${u}-${j}`}>
+            <path d={`M ${mx - Math.sin(a) * ancho} ${my + Math.cos(a) * ancho} Q ${mx + Math.cos(a) * 9} ${my + Math.sin(a) * 9} ${mx + Math.sin(a) * ancho} ${my - Math.cos(a) * ancho}`}
+              fill="none" stroke={tono(o.color, 0.55)} strokeWidth={5} strokeLinecap="round" opacity={1 - tramo(p, 0.9, 1)} />
+            {[-1, 1].map((k) => (
+              <circle key={k} cx={mx + Math.cos(a + k * 0.25) * (6 + sale * 55)} cy={my + Math.sin(a + k * 0.25) * (6 + sale * 55)}
+                r={4.5} fill="#5B8DEF" stroke={TINTA} strokeWidth={2} opacity={sale > 0 ? 1 - tramo(p, 0.85, 1) : 0} />
+            ))}
+          </g>,
+        );
+      }
+    }
+  }
+  return <g>{cosas}</g>;
+}
+
+/**
+ * Lípidos (retículo liso): gotitas amarillas que salen del orgánulo, viajan hasta el punto de la
+ * membrana más cercano y se unen a ella (se aplanan y desaparecen dentro de la línea).
+ */
+function Lipidos({ o, n, t, arrugada, forma }: PropsTipo & { forma: OpcionesBorde }) {
+  const gotas = [];
+  const borde = { ...forma, arrugada };
+  for (let u = 0; u < n; u++) {
+    const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    const haciaFuera = Math.atan2(base.y - CENTRO.y, base.x - CENTRO.x);
+    for (let j = 0; j < 4; j++) {
+      const p = frac(t * 0.2 + u * 0.29 + j / 4);
+      const a = haciaFuera + (j - 1.5) * 0.28;
+      const [mx, my] = puntoEnAngulo(a, 0.985, borde);
+      const viaje = suave(tramo(p, 0, 0.8)), une = tramo(p, 0.8, 1);
+      const x = base.x + (mx - base.x) * viaje, y = base.y + (my - base.y) * viaje;
+      gotas.push(
+        <g key={`${u}-${j}`} transform={`translate(${x} ${y}) rotate(${(a * 180) / Math.PI}) scale(${1 - une * 0.6} ${1 + une * 0.9})`}
+          opacity={Math.min(1, p * 6) * (1 - une)}>
+          <ellipse rx={8.5} ry={10} fill="#F7D154" stroke={TINTA} strokeWidth={2.5} />
+          <ellipse cx={-2.5} cy={-3.5} rx={2.4} ry={3.2} fill="#FFF6C8" />
         </g>,
       );
     }
   }
-  return <g>{vesiculas}</g>;
+  return <g>{gotas}</g>;
 }
 
 /** Chispas alrededor de cada unidad activa: rayos (energía) o hexágonos (glucosa). */
@@ -293,8 +351,16 @@ function Chispas({ o, n, t, arrugada, forma }: PropsTipo & { forma: "rayo" | "he
 }
 
 export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arrugada, atasco = {}, formaPieza }) => (
-  // Las de dentro se recortan con la forma de la célula para que no se salgan.
-  <g pointerEvents="none" clipPath={tipos.includes("nutrientes") ? undefined : "url(#interior)"}>
+  <g pointerEvents="none">
+  {/* Lo que sale de la célula (exocitosis): fuera del recorte. */}
+  {tipos.includes("envio") &&
+    organelos.map((o) =>
+      o.particulas === "envio" && activas[o.id] ? (
+        <Envio key={`fuera-${o.id}`} o={o} n={activas[o.id]} t={t} arrugada={arrugada} forma={forma} parte="fuera" />
+      ) : null,
+    )}
+  {/* Las de dentro se recortan con la forma de la célula para que no se salgan. */}
+  <g clipPath={tipos.includes("nutrientes") ? undefined : "url(#interior)"}>
     {organelos.map((o) => {
       const n = activas[o.id] ?? 0;
       if (!n || !o.particulas || !tipos.includes(o.particulas)) return null;
@@ -310,10 +376,12 @@ export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arr
           );
         case "proteinas": return <Proteinas key={o.id} {...props} destinos={destinos()} />;
         case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} forma={formaPieza?.(o)} />;
-        case "envio": return <Envio key={o.id} {...props} forma={forma} />;
+        case "envio": return <Envio key={o.id} {...props} forma={forma} parte="dentro" />;
+        case "lipidos": return <Lipidos key={o.id} {...props} forma={forma} />;
         case "energia": return <Chispas key={o.id} {...props} forma="rayo" />;
         case "glucosa": return <Chispas key={o.id} {...props} forma="hexagono" />;
       }
     })}
+  </g>
   </g>
 );

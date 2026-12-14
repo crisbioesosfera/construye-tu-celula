@@ -5,7 +5,7 @@ import type { Datos, Organulo } from "../motor/tipos";
 
 const CAPAS = ["exterior", "contorno", "fondo", "pieza", "apendice"];
 const FORMAS = ["redondeada", "poligonal", "bacilo"];
-const PARTICULAS = ["nutrientes", "proteinas", "transporte", "envio", "energia", "glucosa"];
+const PARTICULAS = ["nutrientes", "proteinas", "transporte", "envio", "lipidos", "energia", "glucosa"];
 
 export function validarDatos(datos: Datos): string[] {
   const errores: string[] = [];
