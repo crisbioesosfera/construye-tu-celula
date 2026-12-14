@@ -194,7 +194,8 @@ de posiciones lo trata como un círculo alrededor del núcleo.
 
 ## Destello de energía
 - Cuando sube la barra de ritmo (`juego.ritmo.barra`, la energía), los orgánulos que suman a esa
-  barra (las mitocondrias) emiten un halo de luz amarilla (`.halo-energia`, `.onda-energia`),
+  barra (las mitocondrias) emiten un halo de luz amarilla y toda la célula se ilumina un momento
+  (`.celula.destello`); mientras funcionan, se quedan «encendidas» con un resplandor que late (`.encendido`). El halo de luz (`.halo-energia`, `.onda-energia`) va
   dibujado fuera del filtro de color para que brille aunque la célula siga apagada.
 - Sin energía la célula se ve algo apagada (menos saturada y un poco más oscura) y recupera el
   color poco a poco (filtro `saturate` + `brightness` en `Celula.tsx`).

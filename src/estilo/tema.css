@@ -220,6 +220,19 @@ button { font: inherit; color: inherit; }
 .hueco-texto { font-size: 32px; font-weight: 600; fill: var(--tinta-suave); pointer-events: none; }
 .recibiendo > path:first-of-type { fill: #fffbea; }
 .sacudida { animation: sacudida 0.45s; }
+/* Al subir la energía, toda la célula se ilumina un momento con un halo amarillo… */
+.celula.destello { animation: destello 1.3s ease-out; }
+@keyframes destello {
+  0% { filter: brightness(1) drop-shadow(0 0 0 rgba(245, 184, 46, 0)); }
+  25% { filter: brightness(1.15) drop-shadow(0 0 22px rgba(245, 184, 46, 0.9)); }
+  100% { filter: brightness(1) drop-shadow(0 0 0 rgba(245, 184, 46, 0)); }
+}
+/* …y las mitocondrias que funcionan se quedan encendidas, latiendo despacio. */
+.encendido { transform-box: fill-box; transform-origin: center; animation: encendido 2.4s ease-in-out infinite; }
+@keyframes encendido {
+  0%, 100% { opacity: 0.7; transform: scale(0.97); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
 /* Destello de energía: los orgánulos que dan energía (las mitocondrias) emiten un halo de luz. */
 .halo-energia, .onda-energia { transform-box: fill-box; transform-origin: center; }
 .halo-energia { animation: halo-energia 1.3s ease-out forwards; }
@@ -361,6 +374,7 @@ button { font: inherit; color: inherit; }
   .celula .apagado, .celula .parado { animation: none; opacity: 0.5; }
   .sacudida, .mensaje { animation: none; }
   .halo-energia, .onda-energia { animation: none; opacity: 0; }
+  .celula.destello, .encendido { animation: none; }
 }
 
 /* ---------- Modos: misiones y célula averiada ---------- */

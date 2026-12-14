@@ -393,7 +393,7 @@ export const Celula: FC<Props> = ({
 
   return (
     <svg
-      className={`celula ${sacudida ? "sacudida" : ""}`}
+      className={`celula ${sacudida ? "sacudida" : ""} ${destello !== null && !sacudida ? "destello" : ""}`}
       viewBox={`${VISTA.x} ${VISTA.y} ${VISTA.ancho} ${VISTA.alto}`}
       role="img"
       aria-label={tipo.nombre}
@@ -416,6 +416,10 @@ export const Celula: FC<Props> = ({
           style={{ filter: colores, transition: "filter 0.8s ease" }} pointerEvents={revelacion ? "none" : undefined}>
           <defs>
             <clipPath id="interior"><path d={borde} /></clipPath>
+            <radialGradient id="luz-encendida">
+              <stop offset="0.45" stopColor="#FFE066" stopOpacity="1" />
+              <stop offset="1" stopColor="#F5B82E" stopOpacity="0" />
+            </radialGradient>
             <radialGradient id="luz-energia">
               <stop offset="0.3" stopColor="#FFF3B0" stopOpacity="0" />
               <stop offset="0.62" stopColor="#FFD23F" stopOpacity="0.8" />
@@ -466,6 +470,20 @@ export const Celula: FC<Props> = ({
               });
             }),
           )}
+          {/* Los orgánulos que dan energía (las mitocondrias) se quedan «encendidos» mientras funcionan:
+              un resplandor suave detrás de cada uno, que late despacio. */}
+          {!revelacion &&
+            emisores.map((x) => enVista(x, vista)).flatMap((o) =>
+              Array.from({ length: Math.min(estado.unidades[o.id] ?? 0, o.posiciones?.length ?? 0) }, (_, u) => {
+                if (situacionUnidad(datos, estado, o.id, u, ahora) !== "activo") return null;
+                const p = posicionPieza(o.posiciones![u], u, t, arrugada);
+                const r = (medidasDibujo[aspectoEn(vista)(o).dibujo]?.rx ?? 60) * (o.tamano ?? 1) * 1.15;
+                return (
+                  <circle key={`encendido-${o.id}-${u}`} className="encendido" cx={p.x} cy={p.y} r={r}
+                    fill="url(#luz-encendida)" pointerEvents="none" style={{ animationDelay: `${-u * 0.7}s` }} />
+                );
+              }),
+            )}
           {capas.map((c) => {
             const a = aspectoEn(c.vista);
             return unidadesEnOrden.map(({ o, u }, k) => {
