@@ -113,7 +113,7 @@
           "organulo": "mitocondrias",
           "cuantos": 3,
           "pide": "Como cualquier célula, la célula vegetal necesita energía para funcionar. La sacan las mitocondrias a partir del alimento, igual que en las células animales. ¡Pon 3!",
-          "bien": "¡Mira cómo se iluminan! Y recuerda: las células vegetales también tienen mitocondrias, no solo cloroplastos."
+          "bien": "¡Mira cómo se iluminan! Las mitocondrias usan el alimento, junto con el oxígeno, para obtener energía. Y sí: las células vegetales también tienen mitocondrias, no solo cloroplastos."
         },
         {
           "nivel": 1,
@@ -125,7 +125,8 @@
           "nivel": 1,
           "organulo": "cloroplastos",
           "cuantos": 5,
-          "pide": "Y ahora, lo especial de las plantas: fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. Ese alimento es el que usan las mitocondrias para sacar energía. ¡Pon 5!"
+          "pide": "Y ahora, lo especial de las plantas: fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. Ese alimento es el que usan las mitocondrias para sacar energía. ¡Pon 5!",
+          "bien": "¡Mira cómo sube el alimento! Fíjate: la célula vegetal tiene cloroplastos para fabricar el alimento y mitocondrias para usar ese alimento, junto con el oxígeno, y obtener energía."
         },
         {
           "nivel": 1,
