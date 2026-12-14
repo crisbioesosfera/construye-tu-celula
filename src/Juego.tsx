@@ -934,7 +934,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           recibiendo={arrastre?.origen === "bandeja" || seleccionado !== null}
           sacando={arrastre?.origen === "celula" ? arrastre.id : null}
           sacudida={sacudida}
-          destello={ahora - destello < DURACION_DESTELLO}
+          destello={ahora - destello < DURACION_DESTELLO ? destello : null}
           empezarArrastre={averiaActiva ? nada : empezar}
           seDeshacen={seDeshacen}
           alTocarCelula={() => seleccionado && intentarPoner(seleccionado)}

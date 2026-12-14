@@ -193,10 +193,11 @@ de posiciones lo trata como un círculo alrededor del núcleo.
 - `guiada.test.ts` comprueba que cada guía se puede completar y que cada nivel acaba con la célula «bien».
 
 ## Destello de energía
-- Cuando sube la barra de ritmo (`juego.ritmo.barra`, la energía), la célula se ilumina un momento
-  con un halo amarillo (clase `.destello`).
-- Además, sin energía la célula se ve gris y algo oscura; cada unidad de energía le devuelve color
-  poco a poco (filtro `saturate` + `brightness` en `Celula.tsx`).
+- Cuando sube la barra de ritmo (`juego.ritmo.barra`, la energía), los orgánulos que suman a esa
+  barra (las mitocondrias) emiten un halo de luz amarilla (`.halo-energia`, `.onda-energia`),
+  dibujado fuera del filtro de color para que brille aunque la célula siga apagada.
+- Sin energía la célula se ve algo apagada (menos saturada y un poco más oscura) y recupera el
+  color poco a poco (filtro `saturate` + `brightness` en `Celula.tsx`).
 
 ## Sonidos
 - Todos se generan en el navegador (`src/hooks/sonidos.ts`, Web Audio), sin archivos. Se silencian con 🔊.

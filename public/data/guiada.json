@@ -110,6 +110,13 @@
         },
         {
           "nivel": 1,
+          "organulo": "mitocondrias",
+          "cuantos": 3,
+          "pide": "Como cualquier célula, la célula vegetal necesita energía para funcionar. La sacan las mitocondrias a partir del alimento, igual que en las células animales. ¡Pon 3!",
+          "bien": "¡Mira cómo se iluminan! Y recuerda: las células vegetales también tienen mitocondrias, no solo cloroplastos."
+        },
+        {
+          "nivel": 1,
           "organulo": "vacuola",
           "pide": "Las células vegetales tienen una vacuola enorme. Guarda agua y sustancias, y mantiene la célula hinchada y firme. ¡Añádela!",
           "bien": "¡Qué grande! Por eso las plantas sin agua se marchitan: su vacuola se vacía."
@@ -118,14 +125,7 @@
           "nivel": 1,
           "organulo": "cloroplastos",
           "cuantos": 5,
-          "pide": "Las plantas fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. ¡Pon 5!"
-        },
-        {
-          "nivel": 1,
-          "organulo": "mitocondrias",
-          "cuantos": 3,
-          "pide": "Las plantas también necesitan energía. Igual que las células animales, la sacan del alimento en las mitocondrias. ¡Pon 3!",
-          "bien": "Sí: las células vegetales tienen cloroplastos y además mitocondrias."
+          "pide": "Y ahora, lo especial de las plantas: fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. Ese alimento es el que usan las mitocondrias para sacar energía. ¡Pon 5!"
         },
         {
           "nivel": 1,
@@ -161,8 +161,8 @@
           "nivel": 3,
           "organulo": "peroxisomas",
           "cuantos": 3,
-          "pide": "Con tanto trabajo, en la célula se forma un producto químico muy peligroso: el agua oxigenada. Los lisosomas no sirven para esto (ellos digieren basura). Hacen falta especialistas: los peroxisomas, bolsitas que convierten el agua oxigenada en agua y oxígeno, que no hacen daño. ¡Pon 3!",
-          "bien": "¡Agua oxigenada eliminada! Recuerda la diferencia: los lisosomas digieren la basura, los peroxisomas eliminan el agua oxigenada y el retículo liso fabrica lípidos."
+          "pide": "Con tanto trabajo, en la célula se forma un producto químico muy peligroso: el agua oxigenada. Hacen falta especialistas: los peroxisomas, bolsitas que convierten el agua oxigenada en agua y oxígeno, que no hacen daño. ¡Pon 3!",
+          "bien": "¡Agua oxigenada eliminada! Recuerda la diferencia: los peroxisomas eliminan el agua oxigenada y el retículo liso fabrica lípidos."
         }
       ],
       "final": "¡Enhorabuena! Has construido una célula vegetal completa. Recuerda lo que la hace especial: pared, cloroplastos y una gran vacuola."

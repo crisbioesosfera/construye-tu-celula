@@ -32,8 +32,9 @@ interface Props {
   /** Se está arrastrando esta pieza fuera de la célula. */
   sacando: string | null;
   sacudida: boolean;
-  /** Destello de luz (p. ej. al subir la energía con las mitocondrias). */
-  destello?: boolean;
+  /** Destello de luz al subir la energía: identificador de cada destello (o null). Brillan los
+   *  orgánulos que dan esa energía (los que suman a la barra de ritmo, p. ej. las mitocondrias). */
+  destello?: number | null;
   empezarArrastre: (e: React.PointerEvent, id: string, origen: Origen) => void;
   alTocarCelula: () => void;
   /** Vista en la que se dibuja (célula, ciudad, fábrica…). */
@@ -296,7 +297,7 @@ function CelulaRota({ datos, estado, rota, ahora, forma, aspectoDe }: {
 }
 
 export const Celula: FC<Props> = ({
-  datos, estado, ritmo, recibiendo, sacando, sacudida, destello = false, empezarArrastre, alTocarCelula, vista, revelacion, seDeshacen = false,
+  datos, estado, ritmo, recibiendo, sacando, sacudida, destello = null, empezarArrastre, alTocarCelula, vista, revelacion, seDeshacen = false,
 }) => {
   const { t, ahora } = useReloj(ritmo);
   const tipo = buscarCelula(datos, estado.tipoCelula);
@@ -347,7 +348,11 @@ export const Celula: FC<Props> = ({
   // Sin energía la célula se ve apagada (gris y algo oscura); cada unidad de energía le devuelve color.
   const minimo = datos.juego.ritmo.minimo;
   const energia = Math.max(0, Math.min(1, (ritmo - minimo) / (1 - minimo)));
-  const colores = `saturate(${0.15 + 0.85 * energia}) brightness(${0.86 + 0.14 * energia})`;
+  // Sin energía sigue teniendo color, pero más apagado.
+  const colores = `saturate(${0.45 + 0.55 * energia}) brightness(${0.93 + 0.07 * energia})`;
+  // Lo que da la energía (p. ej. las mitocondrias) es lo que se ilumina al subir.
+  const barraRitmo = datos.juego.ritmo.barra;
+  const emisores = piezas.filter((o) => (o.barras?.[barraRitmo] ?? 0) > 0);
 
   /** Cómo se dibuja cada cosa en una vista. */
   const aspectoEn = (vistaId: string) => (o: Organulo): AspectoPieza & { linea?: string; patron?: string } => {
@@ -388,7 +393,7 @@ export const Celula: FC<Props> = ({
 
   return (
     <svg
-      className={`celula ${sacudida ? "sacudida" : ""} ${destello && !sacudida ? "destello" : ""}`}
+      className={`celula ${sacudida ? "sacudida" : ""}`}
       viewBox={`${VISTA.x} ${VISTA.y} ${VISTA.ancho} ${VISTA.alto}`}
       role="img"
       aria-label={tipo.nombre}
@@ -411,6 +416,11 @@ export const Celula: FC<Props> = ({
           style={{ filter: colores, transition: "filter 0.8s ease" }} pointerEvents={revelacion ? "none" : undefined}>
           <defs>
             <clipPath id="interior"><path d={borde} /></clipPath>
+            <radialGradient id="luz-energia">
+              <stop offset="0.3" stopColor="#FFF3B0" stopOpacity="0" />
+              <stop offset="0.62" stopColor="#FFD23F" stopOpacity="0.8" />
+              <stop offset="1" stopColor="#F5B82E" stopOpacity="0" />
+            </radialGradient>
           </defs>
           {capas.map((c) => {
             const a = aspectoEn(c.vista);
@@ -519,6 +529,21 @@ export const Celula: FC<Props> = ({
           ))}
         </g>
       )}
+      {/* Destello: cada orgánulo que da energía emite luz. Va fuera del filtro de color (brilla aunque
+          la célula aún esté apagada) y encima, con el centro transparente para que se vea el orgánulo. */}
+      {destello !== null && !revelacion &&
+        emisores.map((x) => enVista(x, vista)).flatMap((o) =>
+          Array.from({ length: Math.min(estado.unidades[o.id] ?? 0, o.posiciones?.length ?? 0) }, (_, u) => {
+            const p = posicionPieza(o.posiciones![u], u, t, arrugada);
+            const r = (medidasDibujo[aspectoEn(vista)(o).dibujo]?.rx ?? 60) * (o.tamano ?? 1) * 1.25;
+            return (
+              <g key={`luz-${destello}-${o.id}-${u}`} transform={`translate(${p.x} ${p.y})`} pointerEvents="none">
+                <circle className="halo-energia" r={r} fill="url(#luz-energia)" />
+                <circle className="onda-energia" r={r * 0.8} fill="none" stroke="#F5B82E" strokeWidth={5} />
+              </g>
+            );
+          }),
+        )}
     </svg>
   );
 };
