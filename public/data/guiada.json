@@ -36,14 +36,14 @@
         {
           "nivel": 2,
           "organulo": "reticulo",
-          "pide": "¡Nivel 2! Las proteínas se quedan sueltas, y muchas tienen que salir de la célula. Vamos a montarles un camino. Añade el retículo endoplasmático rugoso: rodea el núcleo y está cubierto de ribosomas que meten las proteínas dentro.",
-          "bien": "Mira cómo las proteínas dan la vuelta al núcleo por dentro del retículo… y se atascan en la salida: les falta adónde ir."
+          "pide": "¡Nivel 2! Hasta ahora los ribosomas fabrican proteínas que se quedan libres en el citoplasma. Pero muchas necesitan un lugar donde procesarlas: darles su forma final y mejorarlas antes de enviarlas a su destino, por ejemplo fuera de la célula. Añade el retículo endoplasmático rugoso: una red de sacos y tubos alrededor del núcleo, con ribosomas pegados que fabrican las proteínas directamente dentro de él.",
+          "bien": "Mira cómo las proteínas recorren el retículo mientras se preparan… y se atascan a la salida: todavía les falta adónde ir."
         },
         {
           "nivel": 2,
           "organulo": "golgi",
           "cuantos": 2,
-          "pide": "Las proteínas salen del retículo y no tienen adónde ir. Añade el aparato de Golgi justo al lado: las empaqueta en bolsitas (vesículas) y las envía a su destino. ¡Pon 2!",
+          "pide": "Las proteínas ya salen preparadas del retículo, pero no tienen adónde ir. Añade el aparato de Golgi justo al lado: les da los últimos retoques, las empaqueta en bolsitas (vesículas) y las envía a su destino. ¡Pon 2!",
           "bien": "¡Ya fluye todo! Ribosomas → retículo → Golgi → vesículas que salen por la membrana."
         },
         {
@@ -135,12 +135,13 @@
         {
           "nivel": 2,
           "organulo": "reticulo",
-          "pide": "¡Nivel 2! Vamos a montar el camino de las proteínas. Añade el retículo endoplasmático rugoso: rodea el núcleo y está cubierto de ribosomas."
+          "pide": "¡Nivel 2! Hasta ahora los ribosomas fabrican proteínas que se quedan libres en el citoplasma. Pero muchas necesitan un lugar donde procesarlas: darles su forma final y mejorarlas antes de enviarlas a su destino, por ejemplo fuera de la célula. Añade el retículo endoplasmático rugoso: una red de sacos y tubos alrededor del núcleo, con ribosomas pegados que fabrican las proteínas directamente dentro de él.",
+          "bien": "Mira cómo las proteínas recorren el retículo mientras se preparan… y se atascan a la salida: todavía les falta adónde ir."
         },
         {
           "nivel": 2,
           "organulo": "golgi",
-          "pide": "Las proteínas salen del retículo. Añade el aparato de Golgi a su lado para empaquetarlas en vesículas y enviarlas.",
+          "pide": "Las proteínas ya salen preparadas del retículo, pero no tienen adónde ir. Añade el aparato de Golgi justo al lado: les da los últimos retoques, las empaqueta en bolsitas (vesículas) y las envía a su destino.",
           "bien": "¡Nivel 2 completado! Las proteínas ya viajan del retículo al Golgi y salen de la célula."
         },
         {
