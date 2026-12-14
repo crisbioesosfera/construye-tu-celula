@@ -120,8 +120,10 @@ export interface Organulo {
   /**
    * En la vista célula, se dibuja alrededor de otro orgánulo (el retículo rodea el núcleo), con
    * ese dibujo en anillo y la abertura hacia su «rutaHacia». En las otras vistas va en su sitio.
+   * «orientarHacia»: para girarlo hacia otro orgánulo si no tiene «rutaHacia» (el retículo liso
+   * se orienta como el rugoso, hacia el Golgi, para quedar justo detrás de él).
    */
-  envuelve?: { organulo: string; dibujo: string };
+  envuelve?: { organulo: string; dibujo: string; orientarHacia?: string };
 }
 
 export interface TipoCelula {

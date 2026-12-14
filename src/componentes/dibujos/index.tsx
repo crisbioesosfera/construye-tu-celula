@@ -5,7 +5,7 @@ import type { FC } from "react";
 import { BORDE, TINTA, tono, type PropsDibujo } from "./comun";
 import { dibujosCiudad } from "./ciudad";
 import { dibujosFabrica } from "./fabrica";
-import { ANILLO, radiosDibujo } from "./nombres";
+import { ANILLO, ANILLO_LISO, radiosDibujo } from "./nombres";
 
 export { tono, type PropsDibujo };
 
@@ -251,6 +251,33 @@ const Transportador: FC<PropsDibujo> = ({ color }) => (
 );
 
 
+/**
+ * Retículo liso en anillo: continúa el rugoso por fuera, en el lado contrario a su abertura.
+ * Dos tubos ondulados unidos por ramas, del mismo estilo que el rugoso pero sin ribosomas.
+ */
+const ReticuloLisoAnillo: FC<PropsDibujo> = ({ color }) => {
+  const { tubos, desde, hasta } = ANILLO_LISO;
+  const rad = (a: number) => (a * Math.PI) / 180;
+  const punto = (r: number, a: number) => `${(Math.cos(rad(a)) * r).toFixed(1)} ${(Math.sin(rad(a)) * r).toFixed(1)}`;
+  const tubo = (r: number, a0: number, a1: number, ondas: number) => {
+    const n = 40;
+    return "M" + Array.from({ length: n + 1 }, (_, i) => {
+      const a = a0 + ((a1 - a0) * i) / n;
+      return punto(r + 5 * Math.sin(rad(a) * ondas), a);
+    }).join(" L");
+  };
+  // Ramas que unen el tubo de dentro con el de fuera, y el de dentro con el rugoso (es continuo con él).
+  const ramas = [138, 175, 212].map((a) => `M${punto(tubos[0] - 14, a)} Q${punto((tubos[0] + tubos[1]) / 2, a + 8)} ${punto(tubos[1], a + 4)}`);
+  const d = [tubo(tubos[0], desde, hasta, 14), tubo(tubos[1], desde + 10, hasta - 10, 17), ...ramas].join(" ");
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} stroke={TINTA} strokeWidth={17} />
+      <path d={d} stroke={color} strokeWidth={11} />
+      <path d={d} stroke={tono(color, 0.55)} strokeWidth={3.5} />
+    </g>
+  );
+};
+
 /** Retículo liso: red de tubos ramificados, sin ribosomas. */
 const ReticuloLiso: FC<PropsDibujo> = ({ color }) => {
   const d = "M-60 -14 C-40 -34 -20 -30 -6 -14 C8 2 26 4 40 -12 C50 -24 58 -26 62 -22 M-6 -14 C-14 6 -8 22 8 30 C22 36 40 30 52 20 M-54 22 C-40 6 -28 10 -14 2 M26 4 C30 -10 24 -26 14 -34";
@@ -332,6 +359,7 @@ const componentes: Record<string, FC<PropsDibujo>> = {
   adn: Adn,
   reticulo: Reticulo,
   reticuloNucleo: ReticuloNucleo,
+  reticuloLisoAnillo: ReticuloLisoAnillo,
   transportador: Transportador,
   golgi: Golgi,
   lisosoma: Lisosoma,

@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { AjustesVistas, Organulo, TipoCelula } from "../motor/tipos";
-import { ANILLO, medidasDibujo } from "./dibujos/nombres";
+import { ANILLO, ANILLO_LISO, medidasDibujo } from "./dibujos/nombres";
 import { BALANCEO, CENTRO, MEDIO_GROSOR_MEMBRANA, ARRUGADA, radioSeguro } from "./formaCelula";
 
 const leer = (f: string) => JSON.parse(readFileSync(new URL(`../../public/data/${f}`, import.meta.url), "utf8"));
@@ -36,7 +36,23 @@ function piezasDe(celula: string, vista: string | undefined, nivel: number): Eli
       // En la vista célula, lo que envuelve a otra pieza (el retículo) es un círculo a su alrededor.
       if (!vista && o.envuelve) {
         const c = { ...organelos.find((x) => x.id === o.envuelve!.organulo)!, ...organelos.find((x) => x.id === o.envuelve!.organulo)!.porCelula?.[celula] } as Organulo;
-        const p = c.posiciones![0], r = ANILLO.exterior * (c.tamano ?? 1) * escala;
+        const p = c.posiciones![0], s = (c.tamano ?? 1) * escala;
+        if (o.envuelve.dibujo === "reticuloLisoAnillo") {
+          // Banda de tubos por fuera del rugoso, en el lado contrario a su abertura: la probamos
+          // como una fila de círculos a lo largo del arco.
+          const haciaId = o.envuelve.orientarHacia ?? o.rutaHacia;
+          const d = organelos.find((x) => x.id === haciaId);
+          const sitios = d && d.celulas.includes(celula) && d.nivel <= nivel ? ({ ...d, ...d.porCelula?.[celula] } as Organulo).posiciones ?? [] : [];
+          const cerca = sitios.reduce<{ x: number; y: number } | null>((m, q) => (!m || Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? q : m), null);
+          const g = cerca ? Math.atan2(cerca.y - p.y, cerca.x - p.x) : 0;
+          const rm = ((ANILLO_LISO.interior + ANILLO_LISO.exterior) / 2) * s, rr = ((ANILLO_LISO.exterior - ANILLO_LISO.interior) / 2) * s;
+          const angs = Array.from({ length: 13 }, (_, i) => ANILLO_LISO.desde + ((ANILLO_LISO.hasta - ANILLO_LISO.desde) * i) / 12);
+          return angs.map((a) => ({
+            nombre: `${o.id} (alrededor de ${c.id}, ${Math.round(a)}°)`, id: o.id, giro: 0, rx: rr, ry: rr, rodea: c.id,
+            x: p.x + Math.cos(g + (a * Math.PI) / 180) * rm, y: p.y + Math.sin(g + (a * Math.PI) / 180) * rm,
+          }));
+        }
+        const r = ANILLO.exterior * s;
         return [{ nombre: `${o.id} (alrededor de ${c.id})`, id: o.id, x: p.x, y: p.y, giro: 0, rx: r, ry: r, rodea: c.id }];
       }
       return (o.posiciones ?? []).slice(0, o.maxUnidades).map((p, i) => ({
@@ -98,6 +114,7 @@ describe.each(casos)("posiciones en la célula %s", (_, c, vista, nivel) => {
     piezas.forEach((a, i) =>
       piezas.slice(i + 1).forEach((b) => {
         if (a.rodea === b.id || b.rodea === a.id) return; // el anillo rodea a esa pieza a propósito
+        if (a.rodea && a.rodea === b.rodea) return; // los dos anillos del retículo van pegados a propósito
         const choca = borde(a, m).some(([x, y]) => dentroDe(x, y, b, m)) || borde(b, m).some(([x, y]) => dentroDe(x, y, a, m));
         if (choca) solapes.push(`${a.nombre} con ${b.nombre}`);
       }),

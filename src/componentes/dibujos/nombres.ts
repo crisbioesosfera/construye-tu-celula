@@ -7,6 +7,12 @@
  * centrada en el ángulo 0, que se gira hacia el destino).
  */
 export const ANILLO = { medio: 128, exterior: 152, abertura: 42 };
+/**
+ * Retículo liso alrededor del rugoso (a continuación de él, por fuera): dos tubos ondulados entre
+ * los radios «interior» y «exterior» (contorno incluido), en el arco de «desde» a «hasta» grados
+ * (el 0 es la abertura del rugoso, hacia el Golgi: el liso queda en el lado contrario).
+ */
+export const ANILLO_LISO = { tubos: [160, 180], interior: 148, exterior: 192, desde: 118, hasta: 242 };
 
 export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   membrana: { rx: 95, ry: 95 },
@@ -20,6 +26,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   adn: { rx: 118, ry: 72 },
   reticulo: { rx: 96, ry: 48 },
   reticuloNucleo: { rx: ANILLO.exterior, ry: ANILLO.exterior },
+  reticuloLisoAnillo: { rx: ANILLO_LISO.exterior, ry: ANILLO_LISO.exterior },
   transportador: { rx: 27, ry: 24 },
   golgi: { rx: 72, ry: 44 },
   lisosoma: { rx: 30, ry: 30 },

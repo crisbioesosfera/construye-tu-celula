@@ -3,7 +3,7 @@
 import type { FC } from "react";
 import type { Organulo, TipoParticulas } from "../motor/tipos";
 import { tono } from "./dibujos/comun";
-import { ANILLO } from "./dibujos/nombres";
+import { ANILLO, ANILLO_LISO } from "./dibujos/nombres";
 import { esAnillo } from "./envolver";
 import { angulosPuertas, CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
 
@@ -301,14 +301,25 @@ function Envio({ o, n, t, arrugada, forma, parte }: PropsTipo & { forma: Opcione
  * membrana más cercano y se unen a ella (se aplanan y desaparecen dentro de la línea).
  */
 function Lipidos({ o, n, t, arrugada, forma }: PropsTipo & { forma: OpcionesBorde }) {
-  const gotas = [];
+  const gotas: React.ReactElement[] = [];
   const borde = { ...forma, arrugada };
-  for (let u = 0; u < n; u++) {
+  // En anillo (alrededor del rugoso), las gotitas salen de varios puntos de sus tubos.
+  const salidas = (u: number) => {
     const base = posicionPieza(o.posiciones![u], u, t, arrugada);
+    if (!esAnillo(o)) return [base];
+    const s = o.tamano ?? 1, g = (base.giro * Math.PI) / 180;
+    return [140, 180, 220].map((a) => {
+      const r = ANILLO_LISO.tubos[1] * s, ang = g + (a * Math.PI) / 180;
+      return { x: base.x + Math.cos(ang) * r, y: base.y + Math.sin(ang) * r, giro: base.giro };
+    });
+  };
+  const origenes = Array.from({ length: n }, (_, u) => salidas(u)).flat();
+  const porOrigen = origenes.length > 1 ? 2 : 4;
+  origenes.forEach((base, u) => {
     const haciaFuera = Math.atan2(base.y - CENTRO.y, base.x - CENTRO.x);
-    for (let j = 0; j < 4; j++) {
-      const p = frac(t * 0.2 + u * 0.29 + j / 4);
-      const a = haciaFuera + (j - 1.5) * 0.28;
+    for (let j = 0; j < porOrigen; j++) {
+      const p = frac(t * 0.2 + u * 0.29 + j / porOrigen);
+      const a = haciaFuera + (j - (porOrigen - 1) / 2) * 0.28;
       const [mx, my] = puntoEnAngulo(a, 0.985, borde);
       const viaje = suave(tramo(p, 0, 0.8)), une = tramo(p, 0.8, 1);
       const x = base.x + (mx - base.x) * viaje, y = base.y + (my - base.y) * viaje;
@@ -320,7 +331,7 @@ function Lipidos({ o, n, t, arrugada, forma }: PropsTipo & { forma: OpcionesBord
         </g>,
       );
     }
-  }
+  });
   return <g>{gotas}</g>;
 }
 

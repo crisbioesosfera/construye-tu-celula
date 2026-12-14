@@ -14,7 +14,8 @@ export function envolver(o: Organulo, organelos: Organulo[], unidades: Record<st
   const centro = organelos.find((x) => x.id === o.envuelve!.organulo);
   const p = centro?.posiciones?.[0];
   if (!centro || !p || !(unidades[centro.id] > 0)) return null;
-  const destino = o.rutaHacia ? organelos.find((x) => x.id === o.rutaHacia) : undefined;
+  const haciaId = o.envuelve.orientarHacia ?? o.rutaHacia;
+  const destino = haciaId ? organelos.find((x) => x.id === haciaId) : undefined;
   const sitios = (destino?.posiciones ?? []).slice(0, unidades[destino?.id ?? ""] ?? 0);
   const cerca = sitios.reduce<{ x: number; y: number } | null>(
     (m, s) => (!m || Math.hypot(s.x - p.x, s.y - p.y) < Math.hypot(m.x - p.x, m.y - p.y) ? s : m),

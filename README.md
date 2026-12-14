@@ -171,7 +171,10 @@ dibuja alrededor de ese orgánulo (si está puesto), con la abertura girada haci
 más cercano): las proteínas dan la vuelta por los sacos y salen por ahí. En ciudad y fábrica sigue en su
 propio sitio (`posiciones`). Las medidas del anillo están en `dibujos/nombres.ts` → `ANILLO`, y la prueba
 de posiciones lo trata como un círculo alrededor del núcleo.
-
+- El retículo liso también «envuelve» el núcleo (dibujo `reticuloLisoAnillo`): son tubos sin
+  ribosomas por fuera del rugoso, en el lado contrario a su abertura (`orientarHacia: "golgi"`).
+  Su arco está en `ANILLO_LISO` (nombres.ts) y la prueba de posiciones lo comprueba como una fila
+  de círculos. En la ciudad y la fábrica sigue en su sitio de siempre.
 
 ## Nivel 3 (orgánulos expertos)
 - Retículo liso, peroxisomas, centrosoma (solo animal), citoesqueleto y flagelo (animal y bacteria).

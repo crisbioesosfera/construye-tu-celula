@@ -289,8 +289,8 @@
               "giro": -25
             },
             {
-              "x": 470,
-              "y": 270,
+              "x": 474,
+              "y": 266,
               "giro": 36
             }
           ]
@@ -837,7 +837,12 @@
           ]
         }
       },
-      "particulas": "lipidos"
+      "particulas": "lipidos",
+      "envuelve": {
+        "organulo": "nucleo",
+        "dibujo": "reticuloLisoAnillo",
+        "orientarHacia": "golgi"
+      }
     },
     {
       "id": "peroxisomas",
@@ -879,13 +884,13 @@
       "nombrePlural": "Peroxisomas",
       "posiciones": [
         {
-          "x": 587,
-          "y": 313,
+          "x": 599,
+          "y": 309,
           "giro": -29
         },
         {
-          "x": 584,
-          "y": 423,
+          "x": 612,
+          "y": 387,
           "giro": -15
         },
         {
