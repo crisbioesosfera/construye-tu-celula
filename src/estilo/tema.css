@@ -539,14 +539,23 @@ button { font: inherit; color: inherit; }
 @media (max-width: 900px) {
   .juego {
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     grid-template-areas:
       "barra"
+      "mensajes"
       "celula"
       "bandeja"
       "estado";
     gap: 0.6rem;
+    /* La página crece hacia abajo si hace falta (en el nivel 3 hay muchas fichas): la célula
+       nunca baja de un tamaño mínimo; si sobra sitio, lo ocupa ella. */
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
+  .juego:not(.modo-parejas) .celula { min-height: min(80vw, 52vh); }
+  /* Los avisos van en su propia franja, encima de la célula y sus paneles (sin taparlos). */
+  .mensajes { grid-area: mensajes; justify-self: stretch; min-height: 2.6rem; align-items: center; }
   .mensaje { font-size: 0.95rem; }
   .barra-superior { gap: 0.35rem 0.6rem; }
   .barra-superior h1 { font-size: 1.05rem; }
