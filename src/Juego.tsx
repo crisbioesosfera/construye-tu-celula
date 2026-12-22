@@ -100,9 +100,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
     return { ...p, porTipo: Object.fromEntries(Object.entries(p.porTipo).map(([k, e]) => [k, cambiarNivel(datos, e, nivel)])) };
   });
   const modo = progreso.modo;
-  // En la construcción guiada se ve siempre la célula de verdad (los textos hablan de orgánulos).
-  const vista =
-    modo !== "guiada" && datos.vistas.vistas.some((v) => v.id === progreso.vista) ? progreso.vista : vistaReal(datos);
+  const vista = datos.vistas.vistas.some((v) => v.id === progreso.vista) ? progreso.vista : vistaReal(datos);
   const real = esVistaReal(datos, vista);
   /** Revelación en marcha (la ciudad se convierte en célula) y, al terminar, de qué vista venía. */
   const [revelacion, setRevelacion] = useState<{ desde: number; de: string } | null>(null);
@@ -451,7 +449,8 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         return;
       }
       if (id !== pasoGuia.organulo) {
-        mostrar(rellenar(t.guiadaAhoraToca, { lo: conArticulo(version(datos, pasoGuia.organulo, estado.tipoCelula)) }), "info");
+        const pedido = version(datos, pasoGuia.organulo, estado.tipoCelula);
+        mostrar(rellenar(t.guiadaAhoraToca, { lo: nombrar ? `${nombrar(pedido).articulo} ${nombrar(pedido).nombre}` : conArticulo(pedido) }), "info");
         setSeleccionado(null);
         sacudir();
         return;
@@ -782,7 +781,7 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
           />
         )}
         <div className="barra-derecha">
-          {modo !== "parejas" && modo !== "guiada" && vistas.length > 1 && (
+          {modo !== "parejas" && vistas.length > 1 && (
             <Pildoras
               opciones={vistas}
               actual={vista}
@@ -871,6 +870,11 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
             total={pasosGuia.length}
             nivel={enGuiada.estado.nivel}
             organulo={pasoGuia && version(datos, pasoGuia.organulo, enGuiada.tipo)}
+            equivalente={
+              pasoGuia && !real
+                ? { vista: vistaActual, aspecto: aspecto(datos, pasoGuia.organulo, vista, enGuiada.tipo) }
+                : undefined
+            }
             llevas={pasoGuia && cuantosPide(pasoGuia) > 1 ? { n: unidades(enGuiada.estado, pasoGuia.organulo), de: cuantosPide(pasoGuia) } : undefined}
             texto={
               enGuiada.fase === "final"

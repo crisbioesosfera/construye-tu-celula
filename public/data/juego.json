@@ -220,7 +220,8 @@
     "guiadaUnoMas": "¡Bien! Llevas {n} de {de}: sigue añadiendo.",
     "guiadaNoQuitar": "En la construcción guiada no se quitan piezas. Si quieres probar a quitar cosas, juega en modo libre.",
     "guiadaYaEsta": "¡Ya está! Pulsa «Siguiente» para continuar.",
-    "confirmarGuiada": "¿Seguro que quieres empezar la construcción guiada desde el principio?"
+    "confirmarGuiada": "¿Seguro que quieres empezar la construcción guiada desde el principio?",
+    "guiadaEnVista": "(vista {vista})"
   },
   "suciedad": {
     "barra": "limpieza"

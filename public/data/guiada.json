@@ -24,7 +24,7 @@
           "organulo": "ribosomas",
           "cuantos": 5,
           "pide": "Con las instrucciones del núcleo hay que fabricar proteínas, que son las piezas con las que se construye y funciona la célula. Añade ribosomas: son las máquinas que las montan. ¡Pon 5!",
-          "bien": "¡Muy bien! Mira las proteínas que salen de los ribosomas."
+          "bien": "¡Muy bien! Mira las proteínas que salen de los ribosomas: son esas cadenitas azules. Las proteínas son las piezas y las herramientas de la célula: con ellas se construyen partes del cuerpo (como el pelo o los músculos), llevan cosas de un sitio a otro (como el oxígeno en la sangre) y ayudan a que todo funcione."
         },
         {
           "nivel": 1,
@@ -132,7 +132,7 @@
           "nivel": 1,
           "organulo": "ribosomas",
           "cuantos": 3,
-          "pide": "Faltan las fábricas de proteínas. Añade ribosomas. ¡Pon 3!",
+          "pide": "Faltan las fábricas de proteínas. Las proteínas son las piezas y las herramientas de la célula: con ellas se construye y funciona todo. Añade ribosomas: son las máquinas que las montan siguiendo las instrucciones del núcleo. ¡Pon 3!",
           "bien": "¡Nivel 1 completado! Tu célula vegetal ya está viva y fabrica su propio alimento."
         },
         {
@@ -195,7 +195,7 @@
           "nivel": 1,
           "organulo": "ribosomas",
           "cuantos": 5,
-          "pide": "Para fabricar proteínas, las bacterias también tienen ribosomas, aunque más pequeños que los de nuestras células. ¡Pon 5!",
+          "pide": "Toda célula necesita proteínas: son las piezas y las herramientas con las que se construye y funciona. Las fabrican los ribosomas; las bacterias también los tienen, aunque más pequeños que los de nuestras células. ¡Pon 5!",
           "bien": "¡Bacteria completa! Fíjate en lo poco que tiene: membrana, pared, citoplasma, ADN y ribosomas. Su membrana también le saca energía al alimento."
         },
         {

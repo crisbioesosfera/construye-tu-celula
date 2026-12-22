@@ -838,9 +838,16 @@ button { font: inherit; color: inherit; }
    para que el panel ocupe poco alto y la célula no se encoja aunque el texto sea largo. */
 .panel-modo.guia {
   grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "icono cabecera botones" "icono texto botones";
+  grid-template-areas: "icono cabecera botones" "icono equivale botones" "icono texto botones";
   gap: 0.1rem 0.8rem;
 }
+/* En la ciudad o la fábrica: «Mitocondrias = Central eléctrica», para comparar. */
+.guia-equivale {
+  grid-area: equivale; justify-self: start; margin: 0.15rem 0; display: flex; align-items: center; gap: 0.35rem;
+  flex-wrap: wrap; font-size: 0.85rem; background: var(--blanco); border: 2px solid var(--tinta); border-radius: 999px;
+  padding: 0.05rem 0.7rem 0.05rem 0.3rem;
+}
+.guia-equivale-vista { color: var(--tinta-suave); font-size: 0.78rem; }
 .panel-modo.guia .guia-icono { grid-area: icono; align-self: start; }
 .panel-modo.guia .panel-cabecera h2 { font-size: 0.92rem; }
 .panel-modo.guia .panel-texto { font-size: 0.85rem; line-height: 1.28; }

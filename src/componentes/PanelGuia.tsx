@@ -3,6 +3,7 @@ import type { FC } from "react";
 import { IconoOrganulo } from "./dibujos";
 import { rellenar } from "../motor/textos";
 import type { Datos, Organulo } from "../motor/tipos";
+import type { Aspecto } from "../motor/vistas";
 
 interface Props {
   datos: Datos;
@@ -14,13 +15,15 @@ interface Props {
   organulo?: Organulo;
   /** Unidades puestas y pedidas (si pide más de una). */
   llevas?: { n: number; de: number };
+  /** En la ciudad o la fábrica: lo que es ese orgánulo en esa vista, para compararlos. */
+  equivalente?: { vista: { icono: string; nombre: string }; aspecto: Aspecto };
   texto: string;
   fase: "pide" | "hecho" | "final";
   alSiguiente: () => void;
   alOtra: () => void;
 }
 
-export const PanelGuia: FC<Props> = ({ datos, paso, total, nivel, organulo, llevas, texto, fase, alSiguiente, alOtra }) => {
+export const PanelGuia: FC<Props> = ({ datos, paso, total, nivel, organulo, equivalente, llevas, texto, fase, alSiguiente, alOtra }) => {
   const t = datos.juego.textos;
   return (
     <section className={`panel-modo guia ${fase}`} aria-live="polite">
@@ -34,6 +37,16 @@ export const PanelGuia: FC<Props> = ({ datos, paso, total, nivel, organulo, llev
         <span className="guia-nivel">{"⭐".repeat(nivel)} {rellenar(t.nivel, { n: nivel })}</span>
         {llevas && fase === "pide" && <span className="guia-llevas">{rellenar(t.guiadaLlevas, llevas)}</span>}
       </div>
+      {equivalente && organulo && fase !== "final" && (
+        <p className="guia-equivale">
+          <IconoOrganulo dibujo={organulo.dibujo} color={organulo.color} tamano={26} />
+          <b>{organulo.nombre}</b>
+          <span aria-hidden>=</span>
+          <IconoOrganulo dibujo={equivalente.aspecto.dibujo} color={equivalente.aspecto.color} tamano={26} />
+          <b>{equivalente.aspecto.nombre}</b>
+          <span className="guia-equivale-vista">{rellenar(datos.juego.textos.guiadaEnVista, { vista: `${equivalente.vista.icono} ${equivalente.vista.nombre.toLowerCase()}` })}</span>
+        </p>
+      )}
       <p className="panel-texto">{texto}</p>
       <div className="panel-botones">
         {fase === "hecho" && <button className="boton-principal" onClick={alSiguiente}>{t.guiadaSiguiente} →</button>}
