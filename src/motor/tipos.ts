@@ -134,6 +134,8 @@ export interface TipoCelula {
   icono: string;
   /** Mensaje al elegirla (sin dar pistas de qué orgánulos lleva). */
   intro: string;
+  /** Grupo al que pertenece («Eucariota · con núcleo»), en la tarjeta para elegirla. */
+  grupo?: { nombre: string; detalle?: string; color?: string };
   /** Aviso de escala u otra nota que se añade a la intro. */
   nota?: string;
   /** Forma que toma cuando está puesto el orgánulo que la hace rígida (sin él, es redondeada). */

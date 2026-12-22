@@ -5,7 +5,12 @@
       "nombre": "Célula animal",
       "enPlural": "las células animales",
       "icono": "🐾",
-      "intro": "Construye una célula animal, como las de tu cuerpo."
+      "intro": "Construye una célula animal, como las de tu cuerpo.",
+      "grupo": {
+        "nombre": "Eucariota",
+        "detalle": "con núcleo",
+        "color": "#7B61FF"
+      }
     },
     {
       "id": "vegetal",
@@ -17,7 +22,12 @@
         "forma": "poligonal",
         "laDa": "pared"
       },
-      "hinchadaPor": "vacuola"
+      "hinchadaPor": "vacuola",
+      "grupo": {
+        "nombre": "Eucariota",
+        "detalle": "con núcleo",
+        "color": "#7B61FF"
+      }
     },
     {
       "id": "bacteria",
@@ -29,6 +39,11 @@
       "formaRigida": {
         "forma": "bacilo",
         "laDa": "pared"
+      },
+      "grupo": {
+        "nombre": "Procariota",
+        "detalle": "sin núcleo",
+        "color": "#1FA971"
       }
     }
   ]

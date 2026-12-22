@@ -729,7 +729,10 @@ export const Juego: FC<{ datos: Datos }> = ({ datos }) => {
         titulo={t.elegirCelulaTitulo}
         opciones={datos.celulas
           .filter((c) => modo !== "guiada" || pasosDe(datos, c.id).length > 0)
-          .map((c) => ({ id: c.id, icono: c.icono, nombre: c.nombre, texto: c.intro }))}
+          .map((c) => ({
+            id: c.id, icono: c.icono, nombre: c.nombre, texto: c.intro,
+            etiqueta: c.grupo && { texto: c.grupo.nombre, detalle: c.grupo.detalle, color: c.grupo.color },
+          }))}
         ultimo={modo === "guiada" ? progreso.guiada?.tipo ?? partida.actual : partida.actual}
         textoUltimo={t.ultimaVez}
         alElegir={(tipo) => {

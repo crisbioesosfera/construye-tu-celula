@@ -10,6 +10,8 @@ export interface OpcionJuego {
   texto: string;
   /** Dato pequeño debajo (estrellas, récord…). */
   extra?: string;
+  /** Etiqueta de grupo bajo el nombre (p. ej. «Eucariota · con núcleo»). */
+  etiqueta?: { texto: string; detalle?: string; color?: string };
 }
 
 interface Props {
@@ -38,6 +40,12 @@ export const ElegirJuego: FC<Props> = ({ titulo, opciones, ultimo, textoUltimo, 
             {o.id === ultimo && <span className="etiqueta-ultima">{textoUltimo}</span>}
             <span className="tarjeta-juego-icono" aria-hidden>{o.icono}</span>
             <strong>{o.nombre}</strong>
+            {o.etiqueta && (
+              <span className="tarjeta-juego-etiqueta" style={o.etiqueta.color ? { background: o.etiqueta.color } : undefined}>
+                {o.etiqueta.texto}
+                {o.etiqueta.detalle && <span className="tarjeta-juego-etiqueta-detalle"> · {o.etiqueta.detalle}</span>}
+              </span>
+            )}
             <span className="tarjeta-juego-texto">{o.texto}</span>
             {o.extra && <span className="tarjeta-juego-extra">{o.extra}</span>}
           </button>

@@ -742,6 +742,11 @@ button { font: inherit; color: inherit; }
 .tarjeta-juego-icono { font-size: 2.8rem; line-height: 1; }
 .tarjeta-juego strong { font-size: 1.35rem; font-weight: 800; }
 .tarjeta-juego-texto { font-size: 0.95rem; color: var(--tinta-suave); }
+.tarjeta-juego-etiqueta {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blanco);
+  background: var(--tinta); border-radius: 999px; padding: 0.1rem 0.7rem;
+}
+.tarjeta-juego-etiqueta-detalle { font-weight: 600; text-transform: none; letter-spacing: 0; }
 .tarjeta-juego-extra { font-size: 0.85rem; font-weight: 700; color: var(--tinta); }
 .etiqueta-ultima {
   position: absolute;
