@@ -30,7 +30,7 @@
           "nivel": 1,
           "organulo": "mitocondrias",
           "cuantos": 5,
-          "pide": "Fabricar todo eso gasta mucha energía. Añade mitocondrias: sacan la energía del alimento usando oxígeno (es la respiración celular). ¡Pon 5!",
+          "pide": "Fabricar todo eso gasta mucha energía. Añade mitocondrias: obtienen la energía que necesita la célula a partir del azúcar de los alimentos (la glucosa), usando el oxígeno que respiramos. A esto se le llama respiración celular. ¡Pon 5!",
           "bien": "¡Nivel 1 completado! Tu célula animal ya está viva: tiene límite, instrucciones, fábricas de proteínas y energía."
         },
         {
