@@ -6,7 +6,7 @@
           "nivel": 1,
           "organulo": "membrana",
           "pide": "¡Bienvenidos a la célula! Aunque todavía está vacía, no tiene nada que la separe del exterior. ¿Qué tal si añadimos la membrana para separar la célula de lo que hay fuera?",
-          "bien": "¡Ya hay célula! La membrana la rodea y decide qué entra y qué sale: fíjate en los nutrientes, que solo pasan por los transportadores."
+          "bien": "¡Ya hay célula! La membrana la rodea y decide qué entra y qué sale. Algunas sustancias muy pequeñas, como el agua o el oxígeno, pueden atravesarla; otras, como muchos nutrientes, solo pueden entrar por unas puertas llamadas transportadores. ¡Fíjate en cómo pasan!"
         },
         {
           "nivel": 1,
@@ -17,13 +17,13 @@
           "nivel": 1,
           "organulo": "nucleo",
           "pide": "Una célula necesita instrucciones para saber qué hacer. Añade el núcleo: dentro guarda el ADN, que tiene las instrucciones de todo.",
-          "bien": "¡Ya hay núcleo! Las células que tienen núcleo se llaman eucariotas, como las de tu cuerpo."
+          "bien": "¡Ya hay núcleo! El ADN está guardado dentro para protegerlo, porque si se estropea pueden aparecer fallos en sus instrucciones (mutaciones). Las células que tienen núcleo se llaman eucariotas, como las de tu cuerpo."
         },
         {
           "nivel": 1,
           "organulo": "ribosomas",
           "cuantos": 5,
-          "pide": "Con las instrucciones del núcleo hay que fabricar proteínas, que son las piezas con las que se construye y funciona la célula. Añade ribosomas: son las máquinas que las montan. ¡Pon 5!",
+          "pide": "Con las instrucciones del núcleo ya se pueden empezar a fabricar las proteínas, que son las piezas con las que se construye y funciona la célula. Añade ribosomas: son las máquinas que las montan. ¡Pon 5!",
           "bien": "¡Muy bien! Mira las proteínas que salen de los ribosomas: son esas cadenitas azules. Las proteínas son las piezas y las herramientas de la célula: con ellas se construyen partes del cuerpo (como el pelo o los músculos), llevan cosas de un sitio a otro (como el oxígeno en la sangre) y ayudan a que todo funcione."
         },
         {
@@ -31,7 +31,7 @@
           "organulo": "mitocondrias",
           "cuantos": 5,
           "pide": "Fabricar todo eso gasta mucha energía. Añade mitocondrias: obtienen la energía que necesita la célula a partir del azúcar de los alimentos (la glucosa), usando el oxígeno que respiramos. A esto se le llama respiración celular. ¡Pon 5!",
-          "bien": "¡Nivel 1 completado! Tu célula animal ya está viva: tiene límite, instrucciones, fábricas de proteínas y energía."
+          "bien": "¡Nivel 1 completado! Tu célula animal ya está viva: tiene límite, instrucciones, fábricas de proteínas y obtiene la energía necesaria para funcionar."
         },
         {
           "nivel": 2,
@@ -44,7 +44,7 @@
           "organulo": "golgi",
           "cuantos": 2,
           "pide": "Las proteínas ya salen preparadas del retículo, pero no tienen adónde ir. Añade el aparato de Golgi justo al lado: les da los últimos retoques, las empaqueta en bolsitas (vesículas) y las envía a su destino. ¡Pon 2!",
-          "bien": "¡Ya fluye todo! Ribosomas → retículo → Golgi → vesículas que salen por la membrana."
+          "bien": "¡Ya fluye todo! Las proteínas viajan desde los ribosomas, donde se construyen, al retículo, donde se terminan de preparar, y de ahí al Golgi, donde se empaquetan en vesículas que se fusionan con la membrana y salen al exterior."
         },
         {
           "nivel": 2,
@@ -56,7 +56,8 @@
         {
           "nivel": 3,
           "organulo": "centrosoma",
-          "pide": "¡Nivel 3, para expertos! Empezamos por el centrosoma: está junto al núcleo y tiene dos centriolos. Es clave cuando la célula animal se divide, porque reparte el material del núcleo entre las dos células hijas."
+          "pide": "¡Nivel 3, para expertos! Empezamos por el centrosoma: está junto al núcleo y tiene dos centriolos. Es clave cuando la célula animal se va a dividir, porque ayuda a repartir el ADN del núcleo a partes iguales entre las dos células hijas.",
+          "bien": "Ya tienes centrosoma: cuando la célula se divida, ayudará a repartir el material del núcleo entre las dos células hijas. También ayudará a ordenar las fibras del citoesqueleto."
         },
         {
           "nivel": 3,
@@ -90,13 +91,14 @@
         {
           "nivel": 1,
           "organulo": "membrana",
-          "pide": "¡Bienvenidos a la célula vegetal, como las de una hoja! Todavía no tiene nada que la separe del exterior. ¿Qué tal si empezamos por la membrana?"
+          "pide": "¡Bienvenidos a la célula vegetal, como las de una hoja! Todavía no tiene nada que la separe del exterior. ¿Qué tal si empezamos por la membrana?",
+          "bien": "¡Ya hay célula! La membrana la rodea y decide qué entra y qué sale. Algunas sustancias muy pequeñas, como el agua o el oxígeno, pueden atravesarla; otras, como muchos nutrientes, solo pueden entrar por unas puertas llamadas transportadores. ¡Fíjate en cómo pasan!"
         },
         {
           "nivel": 1,
           "organulo": "pared",
           "pide": "Las células de las plantas tienen algo más por fuera de la membrana: la pared celular. Es rígida, está hecha de celulosa y les da forma de cajita. ¡Añádela!",
-          "bien": "¡Mira cómo cambia de forma! La pared hace que la célula vegetal sea rígida."
+          "bien": "¡Mira cómo cambia de forma! La pared hace que la célula vegetal sea rígida. Más adelante, cuando la vacuola se llene de agua, empujará contra la pared y la célula quedará firme, como un globo dentro de una caja: a esto se le llama turgencia, y es lo que mantiene tiesos los tallos y las hojas."
         },
         {
           "nivel": 1,
@@ -106,34 +108,35 @@
         {
           "nivel": 1,
           "organulo": "nucleo",
-          "pide": "Añade el núcleo: guarda el ADN, con las instrucciones de todo lo que hace la célula. Las plantas también son eucariotas."
+          "pide": "Añade el núcleo: guarda el ADN, con las instrucciones de todo lo que hace la célula.",
+          "bien": "¡Ya hay núcleo! El ADN está guardado dentro para protegerlo, porque si se estropea pueden aparecer fallos en sus instrucciones (mutaciones). Las células con núcleo se llaman eucariotas: las plantas también lo son."
         },
         {
           "nivel": 1,
           "organulo": "mitocondrias",
           "cuantos": 3,
-          "pide": "Como cualquier célula, la célula vegetal necesita energía para funcionar. La sacan las mitocondrias a partir del alimento, igual que en las células animales. ¡Pon 3!",
+          "pide": "Como cualquier célula, la célula vegetal necesita energía para funcionar. Las mitocondrias la obtienen a partir del azúcar del alimento (la glucosa), usando oxígeno, igual que en las células animales. A esto se le llama respiración celular. ¡Pon 3!",
           "bien": "¡Mira cómo se iluminan! Las mitocondrias usan el alimento, junto con el oxígeno, para obtener energía. Y sí: las células vegetales también tienen mitocondrias, no solo cloroplastos."
         },
         {
           "nivel": 1,
           "organulo": "vacuola",
           "pide": "Las células vegetales tienen una vacuola enorme. Guarda agua y mantiene la célula hinchada y firme. Y tiene otro trabajo muy importante: es la encargada de la limpieza. Guarda las sustancias de desecho y digiere los restos, como hacen los lisosomas en las células animales. ¡Añádela!",
-          "bien": "¡Qué grande! Mira la barra de limpieza: la vacuola ya se encarga de los desechos. Y por eso las plantas sin agua se marchitan: su vacuola se vacía."
+          "bien": "¡Qué grande! Mira la barra de limpieza: la vacuola ya se encarga de los desechos. Y, llena de agua, empuja contra la pared y mantiene la célula firme (turgencia). Por eso las plantas sin agua se marchitan: sus vacuolas se vacían."
         },
         {
           "nivel": 1,
           "organulo": "cloroplastos",
           "cuantos": 5,
-          "pide": "Y ahora, lo especial de las plantas: fabrican su propio alimento con la luz del sol. Añade cloroplastos: son verdes y hacen la fotosíntesis. Ese alimento es el que usan las mitocondrias para sacar energía. ¡Pon 5!",
+          "pide": "Y ahora, lo especial de las plantas: fabrican su propio alimento. Añade cloroplastos: son verdes porque tienen clorofila, que capta la luz del sol. Con esa energía, a partir del dióxido de carbono, el agua y las sales minerales, fabrican materia orgánica, como la glucosa: es la fotosíntesis. Esa glucosa es la que usan las mitocondrias para obtener energía. ¡Pon 5!",
           "bien": "¡Mira cómo sube el alimento! Fíjate: la célula vegetal tiene cloroplastos para fabricar el alimento y mitocondrias para usar ese alimento, junto con el oxígeno, y obtener energía."
         },
         {
           "nivel": 1,
           "organulo": "ribosomas",
           "cuantos": 3,
-          "pide": "Faltan las fábricas de proteínas. Las proteínas son las piezas y las herramientas de la célula: con ellas se construye y funciona todo. Añade ribosomas: son las máquinas que las montan siguiendo las instrucciones del núcleo. ¡Pon 3!",
-          "bien": "¡Nivel 1 completado! Tu célula vegetal ya está viva y fabrica su propio alimento."
+          "pide": "Con las instrucciones del núcleo ya se pueden empezar a fabricar las proteínas, que son las piezas y las herramientas con las que se construye y funciona la célula. Añade ribosomas: son las máquinas que las montan. ¡Pon 3!",
+          "bien": "¡Nivel 1 completado! Tu célula vegetal ya está viva: fabrica su propio alimento y obtiene la energía necesaria para funcionar."
         },
         {
           "nivel": 2,
@@ -145,7 +148,7 @@
           "nivel": 2,
           "organulo": "golgi",
           "pide": "Las proteínas ya salen preparadas del retículo, pero no tienen adónde ir. Añade el aparato de Golgi justo al lado: les da los últimos retoques, las empaqueta en bolsitas (vesículas) y las envía a su destino.",
-          "bien": "¡Nivel 2 completado! Las proteínas ya viajan del retículo al Golgi y salen de la célula."
+          "bien": "¡Nivel 2 completado! Las proteínas viajan desde los ribosomas, donde se construyen, al retículo, donde se terminan de preparar, y de ahí al Golgi, donde se empaquetan en vesículas que se fusionan con la membrana y salen al exterior."
         },
         {
           "nivel": 3,
@@ -173,7 +176,8 @@
         {
           "nivel": 1,
           "organulo": "membrana",
-          "pide": "¡Bienvenidos a la bacteria, la célula más sencilla que existe! Empecemos por lo primero: la membrana que la separa del exterior."
+          "pide": "¡Bienvenidos a la bacteria, la célula más sencilla que existe! Empecemos por lo primero: la membrana que la separa del exterior.",
+          "bien": "¡Ya hay bacteria! Algunas sustancias muy pequeñas, como el agua o el oxígeno, atraviesan la membrana; otras, como muchos nutrientes, solo entran por unas puertas llamadas transportadores. En las bacterias, la membrana también se encarga de obtener energía del alimento."
         },
         {
           "nivel": 1,

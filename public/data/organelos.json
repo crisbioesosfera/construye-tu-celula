@@ -927,7 +927,7 @@
       "articulo": "el",
       "texto": "Clave para que la célula animal se divida. También organiza el citoesqueleto.",
       "explicacion": "Está junto al núcleo y tiene dos centriolos: dos cilindros pequeños colocados en ángulo recto. Es fundamental cuando la célula animal se divide: se duplica, cada copia se va a un extremo de la célula y desde allí tiende unas fibras que separan el material del núcleo (los cromosomas) en dos partes iguales, una para cada célula hija. Además, organiza las fibras del citoesqueleto. Las células vegetales no tienen centrosoma con centriolos: se dividen de otra manera.",
-      "alPoner": "Ya tienes centrosoma: cuando la célula se divida, repartirá el material del núcleo entre las dos células hijas. Y ahora ordena las fibras del citoesqueleto.",
+      "alPoner": "Ya tienes centrosoma: cuando la célula se divida, ayudará a repartir el material del núcleo entre las dos células hijas. También ayudará a ordenar las fibras del citoesqueleto.",
       "porQueAntes": "está junto al núcleo, cuyo material reparte al dividirse la célula",
       "requisitos": [
         "nucleo"
