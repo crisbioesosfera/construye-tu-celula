@@ -37,6 +37,8 @@ export interface Aspecto {
   dibujo: string;
   color: string;
   texto: string;
+  /** Símil de la vista (construcción guiada), si lo hay. */
+  simil?: string;
   /** true si es el orgánulo de verdad (en la vista real, o porque no tiene equivalente). */
   real: boolean;
 }
@@ -45,7 +47,7 @@ export function aspecto(datos: Datos, organulo: string, vista: string, tipoCelul
   const o = version(datos, organulo, tipoCelula);
   const e = equivalente(datos, organulo, vista, tipoCelula);
   if (!e) return { id: o.id, articulo: o.articulo, nombre: o.nombre, dibujo: o.dibujo, color: o.color, texto: o.texto, real: true };
-  return { id: o.id, articulo: e.articulo, nombre: e.nombre, dibujo: e.dibujo, color: e.color, texto: e.texto, real: false };
+  return { id: o.id, articulo: e.articulo, nombre: e.nombre, dibujo: e.dibujo, color: e.color, texto: e.texto, simil: e.simil, real: false };
 }
 
 /** Las otras vistas de un orgánulo («🔬 Mitocondrias · 🏭 Generadores»), para tooltips. */

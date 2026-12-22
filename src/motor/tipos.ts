@@ -268,6 +268,13 @@ export interface Equivalente {
   color: string;
   /** Para qué sirve, con palabras de esa vista. */
   texto: string;
+  /**
+   * Lo que sale de esta pieza en esta vista en lugar de la partícula normal
+   * (p. ej. camiones de reparto en vez de vesículas). Dibujo del catálogo.
+   */
+  viajero?: { dibujo: string; color: string; tamano?: number };
+  /** Símil para la construcción guiada: el orgánulo contado con la historia de esta vista. */
+  simil?: string;
   alPoner?: string;
   alMaximo?: string;
   nombrePlural?: string;

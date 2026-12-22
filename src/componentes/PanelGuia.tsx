@@ -47,6 +47,9 @@ export const PanelGuia: FC<Props> = ({ datos, paso, total, nivel, organulo, equi
           <span className="guia-equivale-vista">{rellenar(datos.juego.textos.guiadaEnVista, { vista: `${equivalente.vista.icono} ${equivalente.vista.nombre.toLowerCase()}` })}</span>
         </p>
       )}
+      {equivalente?.aspecto.simil && organulo && fase !== "final" && (
+        <p className="guia-simil">{equivalente.vista.icono} {equivalente.aspecto.simil}</p>
+      )}
       <p className="panel-texto">{texto}</p>
       <div className="panel-botones">
         {fase === "hecho" && <button className="boton-principal" onClick={alSiguiente}>{t.guiadaSiguiente} →</button>}

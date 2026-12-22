@@ -459,12 +459,20 @@ export const Celula: FC<Props> = ({
               const m = destino ? Math.min(estado.unidades[destino.id] ?? 0, destino.posiciones?.length ?? 0) : 0;
               if (!D || !destino || !n || !m) return [];
               const sitios = Array.from({ length: m }, (_, k) => posicionPieza(destino.posiciones![k], k, t, arrugada));
-              return Array.from({ length: n }, (_, u) => {
-                const p = posicionPieza(o.posiciones![u], u, t, arrugada);
-                const h = sitios.reduce((a, b) => (Math.hypot(b.x - p.x, b.y - p.y) < Math.hypot(a.x - p.x, a.y - p.y) ? b : a));
+              const salidas = Array.from({ length: n }, (_, u) => posicionPieza(o.posiciones![u], u, t, arrugada));
+              const lejos = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+              const cerca = (lista: { x: number; y: number }[], p: { x: number; y: number }) =>
+                lista.reduce((mejor, x, i) => (lejos(x, p) < lejos(lista[mejor], p) ? i : mejor), 0);
+              // Cada unidad va a su destino más cercano, y a cada destino llega al menos un tramo
+              // (con un retículo y dos Golgi, las vías llegan a los dos).
+              const tramos = new Set<string>();
+              salidas.forEach((p, u) => tramos.add(`${u}-${cerca(sitios, p)}`));
+              sitios.forEach((h, k) => tramos.add(`${cerca(salidas, h)}-${k}`));
+              return [...tramos].map((par) => {
+                const [u, k] = par.split("-").map(Number);
                 return (
-                  <g key={`con-${c.vista}-${o.id}-${u}`} opacity={c.opacidad * c.pieza(0)} pointerEvents="none">
-                    <D desde={p} hasta={h} color={e!.color} t={t} />
+                  <g key={`con-${c.vista}-${o.id}-${par}`} opacity={c.opacidad * c.pieza(0)} pointerEvents="none">
+                    <D desde={salidas[u]} hasta={sitios[k]} color={e!.color} t={t} />
                   </g>
                 );
               });
@@ -513,7 +521,8 @@ export const Celula: FC<Props> = ({
             forma={forma} arrugada={arrugada} atasco={acumulado.current.atasco}
             formaPieza={(o) => {
               const a = aspectoEn(vista)(o);
-              return { largo: medidasDibujo[a.dibujo]?.rx ?? 70, girar: a.girar, conexion: !!equivalente(datos, o.id, vista, estado.tipoCelula)?.conexion };
+              const e = equivalente(datos, o.id, vista, estado.tipoCelula);
+              return { largo: medidasDibujo[a.dibujo]?.rx ?? 70, girar: a.girar, conexion: !!e?.conexion, viajero: e?.viajero };
             }} />
           {/* Apéndices (el flagelo): salen del borde hacia fuera, por debajo de él. */}
           {capas.map((c) =>

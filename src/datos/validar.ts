@@ -197,6 +197,10 @@ function validarVistas(datos: Datos, existe: (id: string) => boolean, celulas: S
         errores.push(`${donde}: las puertas usan el dibujo «${e.puertas.dibujo}», que no existe.`);
       if (datos.organelos.find((o) => o.id === organulo)?.puertas && !e.puertas)
         errores.push(`${donde}: «${organulo}» tiene puertas; falta cómo son en esta vista («puertas»).`);
+      if (organulo !== "adnLibre" && vista !== "celula" && datos.guiada && !e.simil && Object.values(datos.guiada.celulas).some((c) => c.pasos.some((p) => p.organulo === organulo)))
+        errores.push(`${donde}: «${organulo}» sale en la construcción guiada; falta su símil («simil»).`);
+      if (e.viajero && !dibujosDisponibles.includes(e.viajero.dibujo))
+        errores.push(`${donde}: el viajero usa el dibujo «${e.viajero.dibujo}», que no existe.`);
       if (e.linea && !LINEAS.includes(e.linea)) errores.push(`${donde}: la línea «${e.linea}» no existe (usa ${LINEAS.join(", ")}).`);
       if (e.patron && !PATRONES.includes(e.patron)) errores.push(`${donde}: el patrón «${e.patron}» no existe (usa ${PATRONES.join(", ")}).`);
     }

@@ -49,6 +49,7 @@ export const medidasDibujo: Record<string, { rx: number; ry: number }> = {
   aduana: { rx: 33, ry: 26 },
   centroReparto: { rx: 70, ry: 52 },
   camion: { rx: 32, ry: 22 },
+  cuboBasura: { rx: 22, ry: 24 },
   refineria: { rx: 60, ry: 52 },
   bidonToxico: { rx: 24, ry: 28 },
   grua: { rx: 48, ry: 54 },

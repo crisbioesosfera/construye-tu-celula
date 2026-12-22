@@ -191,13 +191,25 @@ const CentroReparto: FC<PropsDibujo> = ({ color }) => {
   );
 };
 
-/** Lisosomas → camión de la basura. */
+/** Lo que sale del Golgi → camión de reparto, con una caja dibujada en el lateral. */
 const Camion: FC<PropsDibujo> = ({ color }) => (
   <g strokeLinejoin="round">
     <rect x={-29} y={-17} width={38} height={27} rx={4} fill={color} stroke={TINTA} strokeWidth={3.5} />
-    <path d="M-20 -10 V4 M-10 -10 V4 M0 -10 V4" stroke={tono(color, -0.3)} strokeWidth={2.5} />
+    <rect x={-17} y={-9} width={14} height={12} fill={tono(color, 0.5)} stroke={TINTA} strokeWidth={2} />
+    <path d="M-10 -9 V3" stroke={TINTA} strokeWidth={2} />
     <path d="M9 -10 H20 L28 0 V10 H9 Z" fill="#FFFFFF" stroke={TINTA} strokeWidth={3.5} />
     {[-18, 18].map((x) => <circle key={x} cx={x} cy={12} r={6.5} fill={TINTA} />)}
+  </g>
+);
+
+/** Lisosomas → cubo de basura con ruedas: tapa, asa y el símbolo de reciclar. */
+const CuboBasura: FC<PropsDibujo> = ({ color }) => (
+  <g strokeLinejoin="round">
+    <path d="M-15 -12 L-12 17 H12 L15 -12 Z" fill={color} stroke={TINTA} strokeWidth={3.5} />
+    <path d="M-7 -6 L-6 11 M0 -6 V11 M7 -6 L6 11" stroke={tono(color, -0.3)} strokeWidth={2.2} strokeLinecap="round" />
+    <rect x={-19} y={-19} width={38} height={8} rx={3} fill={tono(color, -0.15)} stroke={TINTA} strokeWidth={3.5} />
+    <path d="M-5 -19 V-23 H5 V-19" fill="none" stroke={TINTA} strokeWidth={3} />
+    {[-9, 9].map((x) => <circle key={x} cx={x} cy={19} r={4} fill={TINTA} />)}
   </g>
 );
 
@@ -291,4 +303,5 @@ export const dibujosCiudad: Record<string, FC<PropsDibujo>> = {
   aduana: Aduana,
   centroReparto: CentroReparto,
   camion: Camion,
+  cuboBasura: CuboBasura,
 };

@@ -293,7 +293,7 @@
       ],
       "pistas": {
         "vaga": "Falta quien digiera los residuos.",
-        "ciudad": "Si fuera una ciudad: no pasan los camiones de la basura.",
+        "ciudad": "Si fuera una ciudad: no hay cubos de basura.",
         "ilumina": "lisosomas"
       },
       "alExito": "Los lisosomas son bolsitas llenas de sustancias que digieren los residuos y las piezas viejas de la célula. Lo que se puede aprovechar, se recicla."

@@ -43,6 +43,12 @@
           "nombre": "Aduanas",
           "color": "#E5484D",
           "tamano": 1.5
+        },
+        "simil": "La muralla rodea la ciudad. Algunas cosas pequeñas pasan sin problema, pero la mayoría tiene que entrar por las aduanas, que deciden qué entra y qué sale.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "La muralla rodea el pueblo. Algunas cosas pequeñas pasan sin problema, pero la mayoría tiene que entrar por las aduanas, que deciden qué entra y qué sale."
+          }
         }
       },
       "fabrica": {
@@ -58,6 +64,12 @@
           "nombre": "Barreras de acceso",
           "color": "#2F6FDB",
           "tamano": 1.5
+        },
+        "simil": "La valla rodea la fábrica. El azúcar, la harina y el resto de materias primas solo entran por las barreras de acceso, que controlan qué entra y qué sale.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "La valla rodea el taller. Las materias primas solo entran por las barreras de acceso, que controlan qué entra y qué sale."
+          }
         }
       }
     },
@@ -69,7 +81,13 @@
         "color": "#9C8F7A",
         "texto": "Un muro de piedra por fuera de la muralla: protege la ciudad y le da una forma fija.",
         "alPoner": "Con la muralla de piedra, la ciudad queda protegida y con una forma fija.",
-        "linea": "ladrillos"
+        "linea": "ladrillos",
+        "simil": "Un muro de piedra por fuera de la muralla: protege la ciudad y le da una forma fija, aunque no deja de pasar cosas.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "Un muro de piedra por fuera de la muralla: protege el pueblo y le da una forma fija."
+          }
+        }
       },
       "fabrica": {
         "articulo": "el",
@@ -78,7 +96,13 @@
         "color": "#8A9099",
         "texto": "Un muro duro por fuera de la valla: protege la fábrica y le da una forma fija.",
         "alPoner": "Con el muro reforzado, la fábrica queda protegida y con una forma fija.",
-        "linea": "ladrillos"
+        "linea": "ladrillos",
+        "simil": "Un muro duro por fuera de la valla: protege la fábrica y le da una forma fija.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "Un muro duro por fuera de la valla: protege el taller y le da una forma fija."
+          }
+        }
       }
     },
     "citoplasma": {
@@ -89,7 +113,13 @@
         "color": "#EDE3C8",
         "texto": "Por donde se mueve todo, y donde están los edificios.",
         "alPoner": "Ya hay calles y plazas: los edificios tienen dónde ponerse.",
-        "patron": "calles"
+        "patron": "calles",
+        "simil": "Las calles y plazas son el espacio donde están todos los edificios y por donde se mueve todo.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "Las calles y plazas son el espacio donde está todo y por donde se mueve todo."
+          }
+        }
       },
       "fabrica": {
         "articulo": "la",
@@ -98,7 +128,13 @@
         "color": "#E3E6EA",
         "texto": "El gran espacio donde están las máquinas y por donde se mueve todo.",
         "alPoner": "Ya hay nave: las máquinas tienen dónde ponerse.",
-        "patron": "baldosas"
+        "patron": "baldosas",
+        "simil": "La gran nave donde están todas las máquinas y por donde se mueve todo.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "La nave donde están las máquinas y por donde se mueve todo."
+          }
+        }
       }
     },
     "nucleo": {
@@ -108,15 +144,17 @@
         "dibujo": "ayuntamiento",
         "color": "#7A5AF8",
         "texto": "Guarda los planos de la ciudad, y desde allí se dirige todo.",
-        "alPoner": "Ya hay ayuntamiento: la ciudad tiene planos y alguien que la dirige."
+        "alPoner": "Ya hay ayuntamiento: la ciudad tiene planos y alguien que la dirige.",
+        "simil": "El ayuntamiento guarda los planos de la ciudad (el ADN) bien protegidos, y desde allí se dirige todo."
       },
       "fabrica": {
         "articulo": "el",
         "nombre": "Despacho de dirección",
         "dibujo": "despacho",
         "color": "#7A5AF8",
-        "texto": "Guarda los manuales de instrucciones, y desde allí se dirige la fábrica.",
-        "alPoner": "Ya hay despacho de dirección: la fábrica tiene instrucciones y alguien que la dirige."
+        "texto": "Guarda el libro de recetas, y desde allí se dirige la fábrica.",
+        "alPoner": "Ya hay despacho de dirección: la fábrica tiene instrucciones y alguien que la dirige.",
+        "simil": "El despacho guarda bajo llave el libro de recetas (el ADN), y desde allí se dirige la fábrica."
       }
     },
     "adnLibre": {
@@ -126,15 +164,17 @@
         "dibujo": "planos",
         "color": "#7A5AF8",
         "texto": "Los planos del pueblo, tirados en la plaza porque no hay ayuntamiento.",
-        "alPoner": "Ya hay planos: el pueblo sabe qué hacer, aunque no tenga ayuntamiento."
+        "alPoner": "Ya hay planos: el pueblo sabe qué hacer, aunque no tenga ayuntamiento.",
+        "simil": "En este pueblo no hay ayuntamiento: los planos están sueltos en la plaza."
       },
       "fabrica": {
-        "articulo": "los",
-        "nombre": "Manuales sobre la mesa",
+        "articulo": "las",
+        "nombre": "Recetas sobre la mesa",
         "dibujo": "manuales",
         "color": "#7A5AF8",
-        "texto": "Los manuales de instrucciones, encima de la mesa porque no hay despacho.",
-        "alPoner": "Ya hay manuales: el taller sabe qué hacer, aunque no tenga despacho."
+        "texto": "El libro de recetas, encima de la mesa porque no hay despacho.",
+        "alPoner": "Ya hay recetas: el taller sabe qué hacer, aunque no tenga despacho.",
+        "simil": "En este taller tan sencillo no hay despacho: el libro de recetas está encima de una mesa."
       }
     },
     "ribosomas": {
@@ -145,16 +185,28 @@
         "color": "#2F5FC4",
         "texto": "Sus obreros fabrican lo que dicen los planos.",
         "alPoner": "Las fábricas ya trabajan: mira las piezas azules que producen.",
-        "alMaximo": "No hacen falta más fábricas: con las que hay, se produce todo lo necesario."
+        "alMaximo": "No hacen falta más fábricas: con las que hay, se produce todo lo necesario.",
+        "simil": "Las fábricas de la ciudad, con sus obreros, construyen lo que la ciudad necesita siguiendo los planos del ayuntamiento.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "Las fábricas del pueblo, con sus obreros, construyen lo que el pueblo necesita siguiendo los planos de la plaza."
+          }
+        }
       },
       "fabrica": {
         "articulo": "las",
         "nombre": "Máquinas de montaje",
         "dibujo": "montaje",
         "color": "#2F5FC4",
-        "texto": "Montan piezas siguiendo los manuales de instrucciones.",
+        "texto": "Fabrican las golosinas siguiendo las recetas.",
         "alPoner": "Las máquinas de montaje ya trabajan: mira las piezas azules que montan.",
-        "alMaximo": "No hacen falta más máquinas de montaje: con las que hay, la producción está asegurada."
+        "alMaximo": "No hacen falta más máquinas de montaje: con las que hay, la producción está asegurada.",
+        "simil": "Las máquinas de montaje fabrican el producto (caramelos, pasteles, golosinas…) siguiendo las recetas del despacho.",
+        "porCelula": {
+          "bacteria": {
+            "simil": "Las máquinas de montaje fabrican el producto (caramelos, golosinas…) siguiendo las recetas de la mesa."
+          }
+        }
       }
     },
     "mitocondrias": {
@@ -165,7 +217,8 @@
         "color": "#E8743B",
         "texto": "Dan electricidad (energía) a toda la ciudad.",
         "alPoner": "Ya hay central eléctrica: la ciudad tiene energía.",
-        "alMaximo": "No hacen falta más centrales eléctricas: con las que hay, la energía está asegurada."
+        "alMaximo": "No hacen falta más centrales eléctricas: con las que hay, la energía está asegurada.",
+        "simil": "Las centrales queman combustible para dar electricidad (energía) a toda la ciudad."
       },
       "fabrica": {
         "articulo": "los",
@@ -174,7 +227,8 @@
         "color": "#E8743B",
         "texto": "Dan energía a todas las máquinas.",
         "alPoner": "Ya hay generador: las máquinas tienen energía.",
-        "alMaximo": "No hacen falta más generadores: con los que hay, la energía está asegurada."
+        "alMaximo": "No hacen falta más generadores: con los que hay, la energía está asegurada.",
+        "simil": "Los generadores dan la energía que mueve todas las máquinas de la fábrica."
       }
     },
     "cloroplastos": {
@@ -185,7 +239,8 @@
         "color": "#3FA34D",
         "texto": "Con la luz del sol fabrican la comida de la ciudad.",
         "alPoner": "Ya hay placas solares: la ciudad fabrica su propia comida con la luz.",
-        "alMaximo": "No hacen falta más placas solares: con las que hay, se produce todo lo necesario."
+        "alMaximo": "No hacen falta más placas solares: con las que hay, se produce todo lo necesario.",
+        "simil": "Con la luz del sol fabrican la comida de la ciudad, que luego las centrales usan para dar energía."
       },
       "fabrica": {
         "articulo": "los",
@@ -194,7 +249,8 @@
         "color": "#3FA34D",
         "texto": "Con la luz del sol fabrican lo que la fábrica consume.",
         "alPoner": "Ya hay paneles solares: la fábrica fabrica lo que consume con la luz.",
-        "alMaximo": "No hacen falta más paneles solares: con los que hay, se produce todo lo necesario."
+        "alMaximo": "No hacen falta más paneles solares: con los que hay, se produce todo lo necesario.",
+        "simil": "Con la luz del sol fabrican el azúcar que usa la fábrica, y que también sirve de combustible a los generadores."
       }
     },
     "vacuola": {
@@ -204,7 +260,8 @@
         "dibujo": "deposito",
         "color": "#7FC4E8",
         "texto": "Guarda agua y mantiene la ciudad firme. También recoge y trata las aguas sucias y los desechos.",
-        "alPoner": "El depósito se llena de agua: la ciudad queda firme."
+        "alPoner": "El depósito se llena de agua: la ciudad queda firme.",
+        "simil": "Guarda agua y mantiene la ciudad firme. También recoge y trata las aguas sucias y los desechos."
       },
       "fabrica": {
         "articulo": "el",
@@ -212,7 +269,8 @@
         "dibujo": "almacen",
         "color": "#7FC4E8",
         "texto": "Guarda agua y materiales y mantiene la fábrica firme. También guarda y trata los desechos.",
-        "alPoner": "El almacén se llena: la fábrica queda firme."
+        "alPoner": "El almacén se llena: la fábrica queda firme.",
+        "simil": "Guarda agua y materiales y mantiene la fábrica firme. También guarda y trata los restos y desechos."
       }
     },
     "reticulo": {
@@ -223,7 +281,8 @@
         "color": "#E58CB4",
         "texto": "Unas vías que se pliegan una y otra vez: el tren lleva lo que producen las fábricas hasta el centro de reparto.",
         "alPoner": "Ya hay vías de tren: lo que producen las fábricas viaja en tren hasta el centro de reparto.",
-        "conexion": "vias"
+        "conexion": "vias",
+        "simil": "Junto a las fábricas pasan las vías: lo que fabrican sube al tren, que lo va preparando por el camino y lo lleva hasta el centro de reparto."
       },
       "fabrica": {
         "articulo": "la",
@@ -232,19 +291,26 @@
         "color": "#E58CB4",
         "texto": "Lleva las piezas de las máquinas de montaje hasta la zona de empaquetado.",
         "alPoner": "Ya hay cinta transportadora: las piezas viajan por la fábrica.",
-        "conexion": "cinta"
+        "conexion": "cinta",
+        "simil": "Las máquinas de montaje están pegadas a la cinta: las golosinas recién hechas caen en ella y, mientras avanzan, se terminan (se les da forma, se bañan en chocolate…)."
       }
     },
     "golgi": {
       "ciudad": {
-        "articulo": "la",
+        "articulo": "el",
         "nombre": "Centro de reparto",
         "dibujo": "centroReparto",
         "color": "#E0A526",
         "texto": "Recibe lo que llega en tren, lo prepara, lo empaqueta en cajas y lo reparte a su destino.",
         "alPoner": "Ya hay centro de reparto: mira los paquetes que salen de la ciudad.",
         "alMaximo": "No hacen falta más centros de reparto: con los que hay, todos los paquetes salen a tiempo.",
-        "nombrePlural": "Centros de reparto"
+        "nombrePlural": "Centros de reparto",
+        "simil": "Recibe lo que llega en tren, le da los últimos retoques, lo empaqueta en cajas y lo reparte a su destino, también fuera de la ciudad.",
+        "viajero": {
+          "dibujo": "camion",
+          "color": "#F2A93B",
+          "tamano": 0.7
+        }
       },
       "fabrica": {
         "articulo": "la",
@@ -254,18 +320,25 @@
         "texto": "Mete las piezas en cajas y las envía fuera de la fábrica.",
         "alPoner": "Ya hay zona de empaquetado: mira las cajas que salen de la fábrica.",
         "alMaximo": "No hacen falta más zonas de empaquetado: con las que hay, todos los envíos salen a tiempo.",
-        "nombrePlural": "Zonas de empaquetado y envíos"
+        "nombrePlural": "Zonas de empaquetado y envíos",
+        "simil": "Las golosinas se envuelven, se meten en bolsas y cajas, y salen en camiones hacia las tiendas.",
+        "viajero": {
+          "dibujo": "camion",
+          "color": "#E86A92",
+          "tamano": 0.7
+        }
       }
     },
     "lisosomas": {
       "ciudad": {
         "articulo": "los",
-        "nombre": "Camiones de basura",
-        "dibujo": "camion",
+        "nombre": "Cubos de basura",
+        "dibujo": "cuboBasura",
         "color": "#C2455D",
-        "texto": "Recogen la basura y llevan lo que sirve al punto limpio.",
-        "alPoner": "Ya pasan los camiones de basura: la ciudad empieza a estar limpia.",
-        "alMaximo": "No hacen falta más camiones de basura: con los que hay, todo está limpio."
+        "texto": "Recogen la basura y los trastos viejos, y allí se deshacen para reciclar lo que sirve.",
+        "alPoner": "Ya hay cubos de basura: la ciudad empieza a estar limpia.",
+        "alMaximo": "No hacen falta más cubos de basura: con los que hay, todo está limpio.",
+        "simil": "Los cubos recogen la basura y los trastos viejos de la ciudad, y dentro se deshacen para reciclar lo que sirve."
       },
       "fabrica": {
         "articulo": "los",
@@ -274,7 +347,8 @@
         "color": "#C2455D",
         "texto": "Deshacen los restos y las piezas viejas para reciclarlas.",
         "alPoner": "Ya hay equipo de reciclaje: la fábrica empieza a estar limpia.",
-        "alMaximo": "No hacen falta más equipos de reciclaje: con los que hay, todo está limpio."
+        "alMaximo": "No hacen falta más equipos de reciclaje: con los que hay, todo está limpio.",
+        "simil": "Recogen los restos de masa, los envoltorios rotos y las piezas viejas de las máquinas, y los deshacen para reciclarlos."
       }
     },
     "citoesqueleto": {
@@ -285,7 +359,8 @@
         "color": "#7C8794",
         "patron": "vigas",
         "texto": "Vigas de acero que sostienen la ciudad y por las que se mueven las cosas.",
-        "alPoner": "Ya hay estructura de vigas: la ciudad está sostenida por dentro."
+        "alPoner": "Ya hay estructura de vigas: la ciudad está sostenida por dentro.",
+        "simil": "Vigas de acero que sostienen la ciudad por dentro y por las que se mueven las cosas de un sitio a otro."
       },
       "fabrica": {
         "articulo": "la",
@@ -294,7 +369,8 @@
         "color": "#7C8794",
         "patron": "vigas",
         "texto": "Vigas y raíles que sostienen la nave y por los que se mueven las cosas.",
-        "alPoner": "Ya hay estructura metálica: la nave está sostenida por dentro."
+        "alPoner": "Ya hay estructura metálica: la nave está sostenida por dentro.",
+        "simil": "Vigas y raíles que sostienen la nave por dentro y por los que se mueven las cosas."
       }
     },
     "reticuloLiso": {
@@ -304,7 +380,8 @@
         "dibujo": "refineria",
         "color": "#EBA3C6",
         "texto": "Fabrica aceites y grasas y limpia las sustancias tóxicas.",
-        "alPoner": "Ya hay refinería: se fabrican aceites y se limpian los tóxicos."
+        "alPoner": "Ya hay refinería: se fabrican aceites y se limpian los tóxicos.",
+        "simil": "Junto a las vías, la refinería fabrica aceites y grasas, entre ellos el material para reparar y ampliar la muralla. También limpia sustancias tóxicas que llegan de fuera."
       },
       "fabrica": {
         "articulo": "la",
@@ -312,7 +389,8 @@
         "dibujo": "lineaFiltros",
         "color": "#EBA3C6",
         "texto": "Prepara aceites y grasas, y filtra las sustancias tóxicas.",
-        "alPoner": "Ya hay línea de aceites y filtros: se preparan aceites y se filtran los tóxicos."
+        "alPoner": "Ya hay línea de aceites y filtros: se preparan aceites y se filtran los tóxicos.",
+        "simil": "Junto a la cinta, prepara aceites y grasas, entre ellos el material para reparar y ampliar la valla. También filtra sustancias tóxicas que llegan de fuera."
       }
     },
     "peroxisomas": {
@@ -324,7 +402,8 @@
         "texto": "Recogen y neutralizan los productos peligrosos.",
         "alPoner": "Ya hay contenedores de residuos tóxicos: los productos peligrosos se neutralizan.",
         "alMaximo": "No hacen falta más contenedores de tóxicos: con los que hay, todo se neutraliza a tiempo.",
-        "nombrePlural": "Contenedores de residuos tóxicos"
+        "nombrePlural": "Contenedores de residuos tóxicos",
+        "simil": "Al trabajar, algunas fábricas de la ciudad sueltan un producto peligroso; estos contenedores lo recogen y lo convierten en algo inofensivo."
       },
       "fabrica": {
         "articulo": "los",
@@ -334,7 +413,8 @@
         "texto": "Neutralizan los productos químicos peligrosos.",
         "alPoner": "Ya hay bidones neutralizadores: los productos peligrosos dejan de serlo.",
         "alMaximo": "No hacen falta más bidones neutralizadores: con los que hay, todo se neutraliza a tiempo.",
-        "nombrePlural": "Bidones neutralizadores"
+        "nombrePlural": "Bidones neutralizadores",
+        "simil": "Al trabajar, algunas máquinas sueltan un producto químico peligroso; los bidones lo neutralizan antes de que haga daño."
       }
     },
     "centrosoma": {
@@ -344,7 +424,8 @@
         "dibujo": "grua",
         "color": "#3BA8A0",
         "texto": "Organiza las vigas de la ciudad y, cuando la ciudad se divide en dos, dirige el reparto para que cada mitad reciba lo mismo.",
-        "alPoner": "Ya hay grúa de obras: las vigas de la ciudad están bien colocadas."
+        "alPoner": "Ya hay grúa de obras: las vigas de la ciudad están bien colocadas.",
+        "simil": "Organiza las vigas de la ciudad y, cuando la ciudad se divide en dos, dirige el reparto para que cada mitad reciba los mismos planos."
       },
       "fabrica": {
         "articulo": "el",
@@ -352,7 +433,8 @@
         "dibujo": "grua",
         "color": "#3BA8A0",
         "texto": "Organiza la estructura de la nave y, cuando la fábrica se divide en dos, reparte las piezas para que cada mitad reciba lo mismo.",
-        "alPoner": "Ya hay puente grúa: la estructura metálica está bien colocada."
+        "alPoner": "Ya hay puente grúa: la estructura metálica está bien colocada.",
+        "simil": "Organiza la estructura de la nave y, cuando la fábrica se divide en dos, reparte para que cada mitad tenga su copia del libro de recetas."
       }
     },
     "flagelo": {
@@ -362,7 +444,8 @@
         "dibujo": "helice",
         "color": "#C77DDB",
         "texto": "Mueve la ciudad entera de un sitio a otro.",
-        "alPoner": "Ya hay hélice: ¡la ciudad puede viajar!"
+        "alPoner": "Ya hay hélice: ¡la ciudad puede viajar!",
+        "simil": "Una hélice gigante que mueve el pueblo entero de un sitio a otro."
       },
       "fabrica": {
         "articulo": "el",
@@ -370,7 +453,8 @@
         "dibujo": "helice",
         "color": "#C77DDB",
         "texto": "Mueve la fábrica entera de un sitio a otro.",
-        "alPoner": "Ya hay motor de hélice: ¡la fábrica puede moverse!"
+        "alPoner": "Ya hay motor de hélice: ¡la fábrica puede moverse!",
+        "simil": "Un motor con hélice que mueve el taller entero de un sitio a otro."
       }
     }
   },

@@ -5,6 +5,7 @@ import type { Organulo, TipoParticulas } from "../motor/tipos";
 import { tono } from "./dibujos/comun";
 import { ANILLO, ANILLO_LISO } from "./dibujos/nombres";
 import { esAnillo } from "./envolver";
+import { dibujos } from "./dibujos";
 import { angulosPuertas, CENTRO, posicionPieza, puntoEnAngulo, type OpcionesBorde } from "./formaCelula";
 
 const TINTA = "#14213D";
@@ -32,6 +33,8 @@ export interface FormaPieza {
   girar: boolean;
   /** Hay un tramo (vías, cinta) hasta el destino: lo que viaja va en fila por él, sin curvas. */
   conexion?: boolean;
+  /** Dibujo que viaja en lugar de la partícula (camiones en vez de vesículas). */
+  viajero?: { dibujo: string; color: string; tamano?: number };
 }
 
 interface PropsTipo { o: Organulo; n: number; t: number; arrugada: number }
@@ -252,7 +255,8 @@ const tramo = (x: number, a: number, b: number) => Math.max(0, Math.min(1, (x - 
  * y se abre) y suelta su contenido (proteínas) fuera de la célula. «parte»: lo de dentro de la
  * célula (recortado por la membrana) o lo que sale fuera.
  */
-function Envio({ o, n, t, arrugada, forma, parte }: PropsTipo & { forma: OpcionesBorde; parte: "dentro" | "fuera" }) {
+function Envio({ o, n, t, arrugada, forma, parte, viajero }: PropsTipo & { forma: OpcionesBorde; parte: "dentro" | "fuera"; viajero?: FormaPieza["viajero"] }) {
+  const Viajero = viajero ? dibujos[viajero.dibujo]?.Dibujo : undefined;
   const cosas = [];
   const borde = { ...forma, arrugada };
   for (let u = 0; u < n; u++) {
@@ -269,6 +273,18 @@ function Envio({ o, n, t, arrugada, forma, parte }: PropsTipo & { forma: Opcione
         const viaje = suave(tramo(p, 0, 0.62)), funde = tramo(p, 0.62, 0.8);
         if (p >= 0.8) continue;
         const x = base.x + (ix - base.x) * viaje + (mx - ix) * funde, y = base.y + (iy - base.y) * viaje + (my - iy) * funde;
+        if (Viajero && viajero) {
+          // Un camión que va hacia la muralla o la valla, mirando hacia donde va (sin ponerse boca abajo),
+          // y que se encoge al llegar, como si saliera por ella.
+          const volteo = Math.cos(a) < 0 ? -1 : 1, e = (viajero.tamano ?? 0.6) * (1 - funde * 0.6);
+          cosas.push(
+            <g key={`${u}-${j}`} transform={`translate(${x} ${y}) rotate(${giro}) scale(${e} ${e * volteo})`}
+              opacity={Math.min(1, p * 8) * (1 - funde)}>
+              <Viajero color={viajero.color} />
+            </g>,
+          );
+          continue;
+        }
         cosas.push(
           <g key={`${u}-${j}`} transform={`translate(${x} ${y}) rotate(${giro}) scale(${1 - funde * 0.7} ${1 + funde * 0.8})`}
             opacity={Math.min(1, p * 8)}>
@@ -387,7 +403,7 @@ export const Particulas: FC<Props> = ({ organelos, activas, t, tipos, forma, arr
           );
         case "proteinas": return <Proteinas key={o.id} {...props} destinos={destinos()} />;
         case "transporte": return <Transporte key={o.id} {...props} destinos={destinos()} atasco={atasco[o.id] ?? 0} forma={formaPieza?.(o)} />;
-        case "envio": return <Envio key={o.id} {...props} forma={forma} parte="dentro" />;
+        case "envio": return <Envio key={o.id} {...props} forma={forma} parte="dentro" viajero={formaPieza?.(o).viajero} />;
         case "lipidos": return <Lipidos key={o.id} {...props} forma={forma} />;
         case "energia": return <Chispas key={o.id} {...props} forma="rayo" />;
         case "glucosa": return <Chispas key={o.id} {...props} forma="hexagono" />;
